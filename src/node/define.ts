@@ -4,6 +4,7 @@
  * plus catalog metadata and a zod params schema whose defaults come from the module.
  */
 import type { z } from 'zod';
+import type { IdentityKind } from '../identity/registry.js';
 import type { GeneratorMeta, GeneratorModule } from '../types.js';
 import { ManifestSchema, type Manifest } from './schema.js';
 import { PKG_NAME } from '../meta.js';
@@ -22,6 +23,8 @@ export interface BuiltinManifest {
   fixtures?: Fixture[];
   /** Generator refs this module can draw itself (an extra's fallback), given its effective params: counted by the budget and fingerprinted by the lock. */
   implies?: (params: Record<string, unknown>) => string[];
+  /** How the generator takes part in identity registries (`sigilsmith identity`), for illustrated generators that declare identity channels. */
+  identity?: IdentityKind;
 }
 
 export interface LoadContext {
@@ -37,6 +40,7 @@ export interface ManifestOptions {
   tier?: 'core' | 'extra';
   fixtures?: Fixture[];
   implies?: BuiltinManifest['implies'];
+  identity?: IdentityKind;
 }
 
 type Meta = Omit<Manifest, 'id' | 'version' | 'params' | 'implemented' | 'major' | 'ref' | 'importPath' | 'tier' | 'kind' | 'defaultInputs' | 'bundleSize' | 'determinism' | 'examples' | 'verdict' | 'verdictReason' | 'lazyLoadable'> & {
@@ -83,5 +87,5 @@ export function defineGeneratorManifest(module: GeneratorMeta<any>, loader: (ctx
     verdict: 'implemented',
     verdictReason: meta.verdictReason ?? 'Built in.',
   });
-  return { manifest, paramsSchema, meta: module, load: async (ctx) => (await loader(ctx)).default, ...(opts.fixtures ? { fixtures: opts.fixtures } : {}), ...(opts.implies ? { implies: opts.implies } : {}) };
+  return { manifest, paramsSchema, meta: module, load: async (ctx) => (await loader(ctx)).default, ...(opts.fixtures ? { fixtures: opts.fixtures } : {}), ...(opts.implies ? { implies: opts.implies } : {}), ...(opts.identity ? { identity: opts.identity } : {}) };
 }

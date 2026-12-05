@@ -1,0 +1,62 @@
+{
+  "synthetic": [
+    [
+      "a=y;s=;b=4",
+      "a=y;s=;b=3",
+      "a=z;s=;b=2",
+      "a=y;s=;b=1"
+    ],
+    [
+      "a=x;s=;b=4",
+      "a=z;s=;b=4",
+      "a=z;s=;b=4",
+      "a=y;s=;b=3"
+    ],
+    [
+      "a=z;s=;b=4",
+      "a=y;s=;b=2",
+      "a=z;s=;b=4",
+      "a=x;s=;b=1"
+    ]
+  ],
+  "people": [
+    [
+      "hair=bun;hairColour=blond;top=plum;beard=none;glasses=none;face=round;skin=s7;accessory=headphones",
+      "hair=long;hairColour=brown;top=navy;beard=none;glasses=bold;face=round;skin=s8;accessory=earrings",
+      "hair=headwrap;hairColour=brown;top=chocolate;beard=full;glasses=none;face=round;skin=s4;accessory=bowtie",
+      "hair=long;hairColour=black;top=olive;beard=none;glasses=none;face=oval;skin=s5;accessory=bowtie"
+    ],
+    [
+      "hair=crop;hairColour=silver;top=periwinkle;beard=full;glasses=none;face=square;skin=s1;accessory=none",
+      "hair=quiff;hairColour=blond;top=plum;beard=full;glasses=bold;face=square;skin=s7;accessory=bowtie",
+      "hair=quiff;hairColour=blond;top=chocolate;beard=full;glasses=none;face=round;skin=s6;accessory=none",
+      "hair=bun;hairColour=copper;top=plum;beard=none;glasses=none;face=square;skin=s7;accessory=none"
+    ],
+    [
+      "hair=headwrap;hairColour=blond;top=sky;beard=full;glasses=none;face=round;skin=s3;accessory=none",
+      "hair=bald;hairColour=brown;top=khaki;beard=none;glasses=none;face=square;skin=s2;accessory=bowtie",
+      "hair=ponytail;hairColour=blond;top=plum;beard=none;glasses=none;face=round;skin=s6;accessory=none",
+      "hair=afro;hairColour=black;top=cream;beard=none;glasses=bold;face=square;skin=s2;accessory=bowtie"
+    ]
+  ],
+  "buildings": [
+    [
+      "roof=modern;wall=brick;width=medium;extra=tree",
+      "roof=modern;wall=stone;width=narrow;extra=none",
+      "roof=fancy;wall=sand;width=medium;extra=lamp",
+      "roof=modern;wall=cream;width=narrow;extra=none"
+    ],
+    [
+      "roof=classic;wall=sage;width=narrow;extra=lamp",
+      "roof=fancy;wall=slate;width=medium;extra=lamp",
+      "roof=fancy;wall=slate;width=medium;extra=lamp",
+      "roof=modern;wall=brick;width=medium;extra=tree"
+    ],
+    [
+      "roof=fancy;wall=slate;width=wide;extra=lamp",
+      "roof=modern;wall=sand;width=wide;extra=flag",
+      "roof=fancy;wall=brick;width=medium;extra=tree",
+      "roof=classic;wall=cream;width=wide;extra=flag"
+    ]
+  ]
+}

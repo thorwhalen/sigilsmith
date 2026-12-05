@@ -32,12 +32,14 @@ const remote = await measure(`import { remoteFromSpec, progressive } from './rem
 const delivery = await measure(`import { deliver, onInputsChanged, memoryStore } from './delivery.js'; export { deliver, onInputsChanged, memoryStore };`);
 const features = await measure(`${KERNEL} import { planFeatures } from './features.js'; export { planFeatures };`);
 features.minBytes -= kernel.minBytes; features.gzipBytes -= kernel.gzipBytes; features.brotliBytes -= kernel.brotliBytes;
+// The identity tools (distance, assignment) apps use to keep illustrated identities distinct.
+const identity = await measure(`import { assign, setReport, capacity, parseCode, formatCode } from './identity/index.js'; export { assign, setReport, capacity, parseCode, formatCode };`);
 const react = await measure(`import { Sigil, SigilProvider } from './react/index.js'; export { Sigil, SigilProvider };`);
 // The picker (and the delivery code it uploads through), on top of the React adapter.
 const withPicker = await measure(`import { Sigil, SigilProvider, SigilPicker, useSigilPicker } from './react/index.js'; export { Sigil, SigilProvider, SigilPicker, useSigilPicker };`);
 const picker = { minBytes: withPicker.minBytes - react.minBytes, gzipBytes: withPicker.gzipBytes - react.gzipBytes, brotliBytes: withPicker.brotliBytes - react.brotliBytes };
 // Lock-screen art and the other browser-side target helpers.
 const targets = await measure(`import { mediaArtwork, browserPng, setMediaSessionArtwork } from './targets/index.js'; export { mediaArtwork, browserPng, setMediaSessionArtwork };`);
-const out = { measuredAt: new Date().toISOString().slice(0, 10), method: 'esbuild minify esm browser; generator = (kernel+generator) - kernel', kernel, generators, modules: { remote, delivery, react, picker, targets, features } };
+const out = { measuredAt: new Date().toISOString().slice(0, 10), method: 'esbuild minify esm browser; generator = (kernel+generator) - kernel', kernel, generators, modules: { remote, delivery, react, picker, targets, features, identity } };
 writeFileSync(new URL('../catalog/_sizes.json', import.meta.url), `${JSON.stringify(out, null, 2)}\n`);
 console.log(JSON.stringify(out, null, 2));

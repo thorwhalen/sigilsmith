@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-11-23",
+  "measuredAt": "2026-12-05",
   "method": "esbuild minify esm browser; generator = (kernel+generator) - kernel",
   "kernel": {
     "minBytes": 8927,
@@ -11,13 +11,13 @@
       "minBytes": 3547,
       "gzipBytes": 1530,
       "brotliBytes": 1402,
-      "standaloneGzipBytes": 1711
+      "standaloneGzipBytes": 1713
     },
     "badge@1": {
       "minBytes": 2614,
       "gzipBytes": 1193,
       "brotliBytes": 1066,
-      "standaloneGzipBytes": 1970
+      "standaloneGzipBytes": 1969
     },
     "emoji@1": {
       "minBytes": 3381,
@@ -35,37 +35,49 @@
       "minBytes": 1293,
       "gzipBytes": 626,
       "brotliBytes": 567,
-      "standaloneGzipBytes": 742
+      "standaloneGzipBytes": 740
     },
     "initials@1": {
       "minBytes": 1549,
       "gzipBytes": 784,
       "brotliBytes": 694,
-      "standaloneGzipBytes": 1597
+      "standaloneGzipBytes": 1595
     },
     "minidenticons@1": {
       "minBytes": 1480,
       "gzipBytes": 697,
       "brotliBytes": 615,
-      "standaloneGzipBytes": 1062
+      "standaloneGzipBytes": 1060
     },
     "rings@1": {
       "minBytes": 1261,
       "gzipBytes": 595,
       "brotliBytes": 535,
-      "standaloneGzipBytes": 717
+      "standaloneGzipBytes": 719
     },
     "shapes@1": {
       "minBytes": 1557,
       "gzipBytes": 697,
       "brotliBytes": 624,
-      "standaloneGzipBytes": 821
+      "standaloneGzipBytes": 819
+    },
+    "buildings@1": {
+      "minBytes": 9447,
+      "gzipBytes": 4060,
+      "brotliBytes": 3691,
+      "standaloneGzipBytes": 4605
+    },
+    "people@1": {
+      "minBytes": 10746,
+      "gzipBytes": 4418,
+      "brotliBytes": 3981,
+      "standaloneGzipBytes": 4960
     },
     "screenshot@1": {
       "minBytes": 4992,
-      "gzipBytes": 2229,
-      "brotliBytes": 2054,
-      "standaloneGzipBytes": 3950
+      "gzipBytes": 2228,
+      "brotliBytes": 2046,
+      "standaloneGzipBytes": 3946
     }
   },
   "modules": {
@@ -98,6 +110,11 @@
       "minBytes": 2992,
       "gzipBytes": 1090,
       "brotliBytes": 976
+    },
+    "identity": {
+      "minBytes": 6908,
+      "gzipBytes": 3199,
+      "brotliBytes": 2869
     }
   }
 }

@@ -1,0 +1,31 @@
+{
+  "ref": "buildings@1",
+  "fingerprint": "5195ef9cbec0d2fba10370e56a8f2ce6",
+  "hashes": {
+    "0": "efcc8d2edd9f871e0cb80f596702a924b86af63c4a303fc4b950ca67fb7b3084",
+    "a": "d6a51d38d247546623f805e6914284498e0f857b56a6d4086d7fb0e4429925e7",
+    "sigil": "04aa71f75a9022ecd2a625dedf40738c440aab7e88853a7c4e0c8f2b631bb4b8",
+    "Blue Monday": "fe486efc4718599c72f396806a3e05d3c98735f3a08f843e1f8489a61cfb8974",
+    "ada@example.com": "a2f3af96882b1779e54655f23a1a91241b88bfd26ccaa51ee678807734d4ffb4",
+    "Ωμέγα": "ab2bbfdeddf76c8d2f38feea0fdd0da5225367da2c451bd8be4b71cbb31c8e4e",
+    "🎵 song": "7bf285793acb9a62db39aa6e07a7441d3d531a1b5c47b844bbaaa938b2a16a75",
+    "f47ac10b-58cc-4372-a567-0e02b2c3d479": "cfaba25f24f9bbe23313ac5529d0fa2a75b392dbb3de8e3e1e5bb54013bdded4"
+  },
+  "altParams": {
+    "detail": 2,
+    "shopFrom": 2,
+    "officeFrom": 3,
+    "towerFrom": 4,
+    "emptyPlate": "none"
+  },
+  "alt": {
+    "0": "d808a9a1ef63950818f186d7ec0d66cd8c275a9f3760bb3797bfbe8de679f3e3",
+    "a": "1899161ec0029e73466662776ee773bc73a55e5f79aea36ee65da1208262f623",
+    "sigil": "dba2f94b73989b625d5ea4452f116c481748a770f025b748990cce2f73cb9746",
+    "Blue Monday": "4d00491891135c580c39c255d2bd0224c8820ed2a3ef78abdfce907a7b3b673d",
+    "ada@example.com": "2b2408f4cab95a1c505cca2df243236094eb88989ccf6dedb0fed162ab06a412",
+    "Ωμέγα": "bd4645ff76be5609b87bde507138cb864b0033ac628e2cb0712bf4326ff7ca9f",
+    "🎵 song": "6947afb3076a386f3ce65ed87e2c03dea2d63f93fb10e1c036569faeeda17efd",
+    "f47ac10b-58cc-4372-a567-0e02b2c3d479": "982de95755f2db2ad8c2cd333514e89b848c4e602c1a5d785c5d56cbe69f5a25"
+  }
+}

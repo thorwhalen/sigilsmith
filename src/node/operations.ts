@@ -16,6 +16,7 @@ import { init, detectKeyCmd } from './commands.js';
 import { loadConfig, loadSamples, type LoadedConfig } from './config.js';
 import { envelope, explainCode, type Envelope } from './diagnostics.js';
 import { explainItems } from './explain.js';
+import { DEFAULT_REGISTRY, identityCmd } from './identity.js';
 import { preview } from './preview.js';
 import { emitTargets, listTargetsCmd } from './targets.js';
 
@@ -162,6 +163,34 @@ export const OPERATIONS = [
       const path = i.samples ?? loaded.config?.samples;
       const samples = path ? loadSamples(ctx.cwd, path).items : [];
       return adoptCmd(ctx.cwd, { ...(i.dirs?.length ? { dirs: i.dirs } : {}), samples: samples as Array<Record<string, unknown>> });
+    },
+  }),
+  define({
+    name: 'identity',
+    title: 'Assign distinct illustrated identities',
+    description: `Give every item (from a JSON array) an identity for an illustrated generator (people@1 for members, buildings@1 for groups) that differs from every other item in at least minSalientDiffs channels readable at atPx, and colours for its groups (first-seen order; a member of every group gets "all"). One registry (${DEFAULT_REGISTRY}) serves every generator, so a group has one colour on its building and on its members; existing entries never change. Returns per item the fields to hand the generator, a distinctness report and the capacity of the space. With write=true, saves the registry.`,
+    input: {
+      items: z.union([z.string(), z.array(z.record(z.string(), z.unknown()))]).describe('Items: a JSON file (array of objects), or the array itself.'),
+      generator: z.string().optional().describe('people@1 (default) or buildings@1.'),
+      registry: z.string().optional().describe(`Registry path relative to the project (default ${DEFAULT_REGISTRY}).`),
+      keyField: z.string().optional().describe('Field holding the item key (default id).'),
+      groupsField: z.string().optional().describe('people@1: field holding the groups, primary first unless homeField is given (array or comma-separated; default groups). buildings@1: field naming the group the building is (default: its key).'),
+      homeField: z.string().optional().describe('people@1: field naming the home group (the plate). With it, an item without a home gets a neutral plate and every group as a ring arc.'),
+      roleField: z.string().optional().describe('Field holding the role badge: star, shield or diamond (default role).'),
+      atPx: z.number().int().positive().optional().describe('Smallest size the app renders (default 24).'),
+      minSalientDiffs: z.number().int().min(1).max(4).optional().describe('Channels that must clearly differ between any two items (default 2).'),
+      write: z.boolean().optional(),
+    },
+    annotations: WRITE,
+    run: async (i, ctx) => {
+      let items: unknown[];
+      if (typeof i.items === 'string') {
+        const loaded = loadSamples(ctx.cwd, i.items);
+        if (loaded.error) return envelope('identity', null, [{ code: 'SGS0702', severity: 'error', message: loaded.error }]);
+        items = loaded.items;
+      } else items = i.items;
+      const { items: _f, ...rest } = i;
+      return identityCmd(ctx.cwd, items as Array<Record<string, unknown>>, Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined)));
     },
   }),
   define({
