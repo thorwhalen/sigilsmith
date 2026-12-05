@@ -36,7 +36,7 @@ Commands
   identity <items.json> [--write]   distinct illustrated identities for a population (people@1;
                                     buildings@1 with --generator), kept in sigilsmith.identities.json
           [--generator ref] [--registry f] [--key-field f] [--groups-field f] [--home-field f]
-          [--role-field f] [--at-px N] [--min-salient-diffs N]
+          [--role-field f] [--kind-field f] [--at-px N] [--min-salient-diffs N]
   explain-code <SGSxxxx>            what a diagnostic means and how to fix it
   mcp [--cwd dir]                   the same operations as an MCP server over stdio
 
@@ -68,7 +68,7 @@ async function main(argv: string[]): Promise<number> {
       'min-px': { type: 'string' }, implemented: { type: 'boolean' }, 'mit-only': { type: 'boolean' }, ref: { type: 'string' }, presets: { type: 'boolean' },
       generators: { type: 'string' }, out: { type: 'string' }, item: { type: 'string' }, index: { type: 'string' }, all: { type: 'boolean' },
       accept: { type: 'boolean' }, emit: { type: 'boolean' }, ids: { type: 'string' }, only: { type: 'string' }, dirs: { type: 'string' }, 'include-legacy': { type: 'boolean' }, cwd: { type: 'string' },
-      items: { type: 'string' }, generator: { type: 'string' }, registry: { type: 'string' }, 'key-field': { type: 'string' }, 'groups-field': { type: 'string' }, 'home-field': { type: 'string' }, 'role-field': { type: 'string' }, 'at-px': { type: 'string' }, 'min-salient-diffs': { type: 'string' },
+      items: { type: 'string' }, generator: { type: 'string' }, registry: { type: 'string' }, 'key-field': { type: 'string' }, 'groups-field': { type: 'string' }, 'home-field': { type: 'string' }, 'role-field': { type: 'string' }, 'kind-field': { type: 'string' }, 'at-px': { type: 'string' }, 'min-salient-diffs': { type: 'string' },
     },
   });
   const json = Boolean(v.json);
@@ -103,7 +103,7 @@ async function main(argv: string[]): Promise<number> {
     check: () => ({ config, only: list(v.only) }),
     adopt: () => ({ config, dirs: list(v.dirs), samples: opt('samples', String) }),
     'explain-code': () => (arg ? { code: arg } : null),
-    identity: () => (arg ?? v.items ? { items: String(arg ?? v.items), generator: opt('generator', String), registry: opt('registry', String), keyField: opt('key-field', String), groupsField: opt('groups-field', String), homeField: opt('home-field', String), roleField: opt('role-field', String), atPx: opt('at-px', Number), minSalientDiffs: opt('min-salient-diffs', Number), write: opt('write', Boolean) } : null),
+    identity: () => (arg ?? v.items ? { items: String(arg ?? v.items), generator: opt('generator', String), registry: opt('registry', String), keyField: opt('key-field', String), groupsField: opt('groups-field', String), homeField: opt('home-field', String), roleField: opt('role-field', String), kindField: opt('kind-field', String), atPx: opt('at-px', Number), minSalientDiffs: opt('min-salient-diffs', Number), write: opt('write', Boolean) } : null),
   };
   if (cmd === 'mcp') {
     const { startMcpServer } = await import('../mcp/server.js');

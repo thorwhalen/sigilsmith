@@ -1,0 +1,1311 @@
+{
+  "cases": [
+    [
+      {
+        "key": "t0",
+        "identity": "object=wrench;body=coral;tilt=upright;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t1",
+        "identity": "object=wrench;body=teal;tilt=upright;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t2",
+        "identity": "object=wrench;body=sky;tilt=upright;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t3",
+        "identity": "object=wrench;body=amber;tilt=left;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t4",
+        "identity": "object=wrench;body=violet;tilt=left;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t5",
+        "identity": "object=wrench;body=slate;tilt=left;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t6",
+        "identity": "object=wrench;body=coral;tilt=right;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t7",
+        "identity": "object=wrench;body=teal;tilt=right;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t8",
+        "identity": "object=wrench;body=sky;tilt=right;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t9",
+        "identity": "object=gear;body=amber;tilt=upright;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t10",
+        "identity": "object=gear;body=violet;tilt=upright;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t11",
+        "identity": "object=gear;body=slate;tilt=upright;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t12",
+        "identity": "object=gear;body=coral;tilt=left;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t13",
+        "identity": "object=gear;body=teal;tilt=left;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t14",
+        "identity": "object=gear;body=sky;tilt=left;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t15",
+        "identity": "object=gear;body=amber;tilt=right;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t16",
+        "identity": "object=gear;body=violet;tilt=right;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t17",
+        "identity": "object=gear;body=slate;tilt=right;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t18",
+        "identity": "object=magnifier;body=coral;tilt=upright;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t19",
+        "identity": "object=magnifier;body=teal;tilt=upright;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t20",
+        "identity": "object=magnifier;body=sky;tilt=upright;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t21",
+        "identity": "object=magnifier;body=amber;tilt=left;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t22",
+        "identity": "object=magnifier;body=violet;tilt=left;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t23",
+        "identity": "object=magnifier;body=slate;tilt=left;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t24",
+        "identity": "object=magnifier;body=coral;tilt=right;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t25",
+        "identity": "object=magnifier;body=teal;tilt=right;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t26",
+        "identity": "object=magnifier;body=sky;tilt=right;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t27",
+        "identity": "object=pen;body=amber;tilt=upright;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t28",
+        "identity": "object=pen;body=violet;tilt=upright;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t29",
+        "identity": "object=pen;body=slate;tilt=upright;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t30",
+        "identity": "object=pen;body=coral;tilt=left;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t31",
+        "identity": "object=pen;body=teal;tilt=left;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t32",
+        "identity": "object=pen;body=sky;tilt=left;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t33",
+        "identity": "object=pen;body=amber;tilt=right;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t34",
+        "identity": "object=pen;body=violet;tilt=right;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t35",
+        "identity": "object=pen;body=slate;tilt=right;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t36",
+        "identity": "object=book;body=coral;tilt=upright;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t37",
+        "identity": "object=book;body=teal;tilt=upright;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t38",
+        "identity": "object=book;body=sky;tilt=upright;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t39",
+        "identity": "object=book;body=amber;tilt=left;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t40",
+        "identity": "object=book;body=violet;tilt=left;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t41",
+        "identity": "object=book;body=slate;tilt=left;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t42",
+        "identity": "object=book;body=coral;tilt=right;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t43",
+        "identity": "object=book;body=teal;tilt=right;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t44",
+        "identity": "object=book;body=sky;tilt=right;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t45",
+        "identity": "object=chart;body=amber;tilt=upright;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t46",
+        "identity": "object=chart;body=violet;tilt=upright;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t47",
+        "identity": "object=chart;body=slate;tilt=upright;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t48",
+        "identity": "object=chart;body=coral;tilt=left;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t49",
+        "identity": "object=chart;body=teal;tilt=left;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t50",
+        "identity": "object=chart;body=sky;tilt=left;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t51",
+        "identity": "object=chart;body=amber;tilt=right;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t52",
+        "identity": "object=chart;body=violet;tilt=right;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t53",
+        "identity": "object=chart;body=slate;tilt=right;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t54",
+        "identity": "object=chat;body=coral;tilt=upright;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t55",
+        "identity": "object=chat;body=teal;tilt=upright;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t56",
+        "identity": "object=chat;body=sky;tilt=upright;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t57",
+        "identity": "object=chat;body=amber;tilt=left;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t58",
+        "identity": "object=chat;body=violet;tilt=left;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t59",
+        "identity": "object=chat;body=slate;tilt=left;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t60",
+        "identity": "object=chat;body=coral;tilt=right;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t61",
+        "identity": "object=chat;body=teal;tilt=right;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t62",
+        "identity": "object=chat;body=sky;tilt=right;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t63",
+        "identity": "object=globe;body=amber;tilt=upright;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t64",
+        "identity": "object=globe;body=violet;tilt=upright;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t65",
+        "identity": "object=globe;body=slate;tilt=upright;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t66",
+        "identity": "object=globe;body=coral;tilt=left;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t67",
+        "identity": "object=globe;body=teal;tilt=left;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t68",
+        "identity": "object=globe;body=sky;tilt=left;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t69",
+        "identity": "object=globe;body=amber;tilt=right;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t70",
+        "identity": "object=globe;body=violet;tilt=right;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t71",
+        "identity": "object=globe;body=slate;tilt=right;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t72",
+        "identity": "object=database;body=coral;tilt=upright;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t73",
+        "identity": "object=database;body=teal;tilt=upright;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t74",
+        "identity": "object=database;body=sky;tilt=upright;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t75",
+        "identity": "object=database;body=amber;tilt=left;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t76",
+        "identity": "object=database;body=violet;tilt=left;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t77",
+        "identity": "object=database;body=slate;tilt=left;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t78",
+        "identity": "object=database;body=coral;tilt=right;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t79",
+        "identity": "object=database;body=teal;tilt=right;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t80",
+        "identity": "object=database;body=sky;tilt=right;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t81",
+        "identity": "object=clock;body=amber;tilt=upright;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t82",
+        "identity": "object=clock;body=violet;tilt=upright;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t83",
+        "identity": "object=clock;body=slate;tilt=upright;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t84",
+        "identity": "object=clock;body=coral;tilt=left;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t85",
+        "identity": "object=clock;body=teal;tilt=left;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t86",
+        "identity": "object=clock;body=sky;tilt=left;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t87",
+        "identity": "object=clock;body=amber;tilt=right;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t88",
+        "identity": "object=clock;body=violet;tilt=right;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t89",
+        "identity": "object=clock;body=slate;tilt=right;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t90",
+        "identity": "object=envelope;body=coral;tilt=upright;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t91",
+        "identity": "object=envelope;body=teal;tilt=upright;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t92",
+        "identity": "object=envelope;body=sky;tilt=upright;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t93",
+        "identity": "object=envelope;body=amber;tilt=left;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t94",
+        "identity": "object=envelope;body=violet;tilt=left;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t95",
+        "identity": "object=envelope;body=slate;tilt=left;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t96",
+        "identity": "object=envelope;body=coral;tilt=right;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t97",
+        "identity": "object=envelope;body=teal;tilt=right;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t98",
+        "identity": "object=envelope;body=sky;tilt=right;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t99",
+        "identity": "object=bulb;body=amber;tilt=upright;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t100",
+        "identity": "object=bulb;body=violet;tilt=upright;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t101",
+        "identity": "object=bulb;body=slate;tilt=upright;tag=spark",
+        "group": "purple"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t102",
+        "identity": "object=bulb;body=coral;tilt=left;tag=dot",
+        "group": "none"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t103",
+        "identity": "object=bulb;body=teal;tilt=left;tag=star",
+        "group": "team-y"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t104",
+        "identity": "object=bulb;body=sky;tilt=left;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t105",
+        "identity": "object=bulb;body=amber;tilt=right;tag=spark",
+        "group": "gold"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t106",
+        "identity": "object=bulb;body=violet;tilt=right;tag=dot",
+        "group": "green"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t107",
+        "identity": "object=bulb;body=slate;tilt=right;tag=star",
+        "group": "pink"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "free"
+      },
+      {
+        "detail": 2
+      }
+    ]
+  ],
+  "hashes": [
+    "c4c869be98ba9fd93ab1807a6d8f3a5a4b195429f848d64da7b93a41b254d102",
+    "6fa08fcfa31e5ecc8f585add6ae60aadb3bad92bb63a3948a6f1345bbf70077b",
+    "6e85bf211795386f0dd012d0662da51360130a37b99cf3acf2c9c88413db244d",
+    "47bbc919f8cf59ee0ace9504c1c5b7258264b815ef7b2aaf3f857370b1c8b4dd",
+    "1928afcce58f22cb813740f0d49b2bfc1d59ed0c52a8828ed53ee54af48191d4",
+    "78850653575337b24c5eb5b8c3a05293c6c73a5037d744c32bb5cd18ff216e3e",
+    "de660db707fed79e79544d70d6fe8cbbc5090d148f74edb2ba771eedb33765f9",
+    "71d26c345c86b76e45ab68ade284a35805b343bc531740d1e81b80d57a4b1883",
+    "3e38093a93fde16349012bbaea5dc95a6dae019dee4e40fbe5939d0e1a8ab71d",
+    "932bb588356ffcff20fb80bd18f95d3c2b6169e0826fd9a63a78102da0c47e4e",
+    "eb7d42d1bdbae1a107104338dd123838f3f6ab6b6040d64bead46d329fae59cf",
+    "7de80f06ee4a9e5dde766b2bcf20428632a4ec7c8bb682d25d5f7c9d5cafc580",
+    "d2c37290f2231f3f25715ee727d2d1bcfa7f3ef2b56d353d45d67a750902969c",
+    "bca3b86806bf9ec40c7cf4ee44d9e198ad2b37affb1cee3d018980c4ad875fdd",
+    "94957ef324768a3c645679dbdb852d005066b9963145d1d187d8c69d532c8ae4",
+    "879fd08f095b356460b776756265a33ca770f4d3e73748f3e850747619d7ef3a",
+    "ddb1fa6d2f22baf21238aac87f8d07d97392a1dfc1b6c4009ec4f11da59bde68",
+    "1a074ad2d2fdd694f0ba7a682b1c8918c185affbaebf47e4e858568d7fe80a87",
+    "557cde1822c01908d834dbd25f443e437d418639d35a3fda9f85a6d0cdc596a1",
+    "c76f8cb61814c1a488e7b32608ecfff9b83d5284f295acf982839b12fba88952",
+    "575d4ec47ee456febdaf6634d9e913dfd3c23f931c6bb4259e06e0da8fbd47a7",
+    "d194bf373d6164675e0ca26e9b322ee377f6ac414fff7a730293b054b09a3303",
+    "7a66b5faf12e09d72f427285f8b1841a34fed9879ec3e28d1fe43c19303d2beb",
+    "acf20dbdfc09fbedfbe70ffe6ec0f06fa59cce6779bbcc6d0f765eb990287551",
+    "be2cae338bb7a58e0b5cd37457c6a715a73ecece12269f118ae0a99a4aa48c7b",
+    "6f77181e26b265ea778eeca1954eac5299bad13a6d1b6609b4fd299cec45713f",
+    "ebf54de8a01b3b5bc2c6bba7e2d7b73b76611322e42d527d110c2067cb166e85",
+    "5a9ff9548606786b48e2ff8f4284835c4296a50192b82053cd52addba30b96e4",
+    "fec3d53b93268fc567fb07d695ee1ae25731c2ae527304117ef5e4b183a36077",
+    "5442e3136de158b982c2a15f0cd4dd8e0b20cfbf21887139562793a061557395",
+    "bb674576cfec99b5502c1448d166b5ad46272f30728a9bd44d9156bf4537b3ec",
+    "2df223dfdaf891a1955b0df755db6ff8a7a5e4316ce81b0a6181132ef0f8eb83",
+    "fe1ae0505734b261dd78fc54e7799c93cf42365e6c848c88d6b035f59d4d8b40",
+    "122a0bbe3f213eec5cf6aa4dddb4348583e8d99ea848cb6a8179de578e87e32e",
+    "bf1b34be8fd5826663e3c2d0b2a3e499bffcbf44e56fee1ea0b8ec1905363f5f",
+    "51839749fcb59019d6eb4cca46c1028d7ebd71dc06a7413260686edd79139f46",
+    "67d1fe96bb41ac1a622307dee5600c34af2c1e3b248b5f5710c38fd9a2f11364",
+    "90bbe5e293dd6e24772b24249dfa302397f98b9a9100c32ae28c61c4e509d45b",
+    "5c3effa799e110ff53983a21d06125e86f79c543021fa9adc39d7e7c38e15993",
+    "d3f410cd415a8c1c17a46737cb162d26fd34d58913378d907f84e9630e44ebeb",
+    "1f05526209eee238127723b71606a8ea6e5549d81c89319afc7797f89dc67969",
+    "0f2da1973e2f3614d95e07a4b1dbeb75d46954f0f80c022337e59440eee73db6",
+    "5407851806711ae76f2ec4be1746090795021874022fb614caf36f1808119916",
+    "53be8393da6167a065dcfb7ed63499b5f17637ecfaf79484488ae311ba22f38e",
+    "21db27f3052b55ad86ca4d94571c743bd505c181ac5322cd97cf3303eaac21af",
+    "428f12c5e65a2f279c6f5520a37ef70141ce3bbf747b897e9cd207100fe2010b",
+    "6c3922a64bc8aa8b83218e5de3bbf147caa8bea09d386402c1390914faf34d7b",
+    "5bcca2cfaea489a1d8da49f0ef9b023ebbe5e2fe3d4f9c2a189589d0e2e2d342",
+    "5fc7424c618f38620661146dc342bc4b9f1a47d3fcf2627d93de22c3f9082b8c",
+    "e503d9bd55d34ae058e8033188add86b312d4c5c1d079e3ca40aa3b3c38a1bcf",
+    "43ed16edb91fe0e8cdd7b6316791ad470b0c5c2ed0d871b38aa78d4ddc9153c2",
+    "ebb571a853e5c6f16f343fc579f3005c1b84b8c149c58c27acdeb9d512bc7deb",
+    "29ed55abff0f94ecf74eaf4cc8ab1fa1565baa05e39e697ef96bc9124f27f876",
+    "3b7d4424a9a0e86064223bc7552ddf0c6031caa4991bd4b4bfe64abc94efcb6b",
+    "fb15a929c92088e5cf028f917e7622fa8ed89be8f536ded826099643b1b10cd0",
+    "961af6e4dd9f57676bfb90281ce181838fddddd51970cde0844bf5b7df8d1afe",
+    "e95368d7b5c053d02326c90b5df391ff3c25a18f463329a1f90816949d6b40e7",
+    "c385ace6ee1cb6e62f15825d81c5a27642d21b6bccc122c85fd5afdbb31c3d68",
+    "263f787a61d4841e140e3eaaa7473e192d18d2194097807d77ecc3b158ce3f9e",
+    "3b8e4d483eecb50df71843304038d35dde4790e92cb58ea1ea642931ccff4c3a",
+    "27001056b35d0abdd61b3abddd39255032cdb8a6723956bb81f59271afb6f47a",
+    "7b9db571438083e4073b30550cc6493ee7c1d0a76f7a4b82a8cd4a1fe9aa31ec",
+    "e4227468dfdba05ea86da34dd4e29e7dd5ff10ef9f482b1417a98ba120b226c9",
+    "4416d2b8d37428e010e1fd17ab3a75a0bb43ac5f996f275ba448d5c5666ab336",
+    "e5d20260e6fc792acc2c8b415a57e187a55bad646fc66ef6f64d8afb16b05ee4",
+    "a5817ebb8288f7326a42a3c4fdbe3d5679dd163490bc36bd2fbdef2a3d6a5f09",
+    "9352cc423881c917ed4187a3cc07663ab13c12bfe4b47767218281927227c409",
+    "38afd9b0bccb3aad6b060215f5fd36bd5bedca37f2bf1acd39f88c2d0944d32e",
+    "4d09ba2da7e593de3f86787594637ce12c7c2811794adfa7e8bff432f5f6a01d",
+    "e34da2511fb2f8ec9d392316800ab4498b71fa973a226b058bf56196f2b01683",
+    "59e0e1180d13d43a1abd07fad0ce00176df50e928381b0f9a13d31f3abf1c3be",
+    "c28ffc50b4b6b1e29a4ca044d1f86988c8a056e3d3c16b07596f136dbb125ac7",
+    "45082421621a628327af69d7e924b6c06138c1cc439d63a989a20b813cb3e10b",
+    "fb83b5d2750fe743cc5b82017dbb166fac94cf68afe8e8b0a3e4f686d9cbbf6e",
+    "283b02e11e398826e8a65e92cd117c7e2d02f7efe85e547b38b6bfb660c21633",
+    "43c34e22f6a21bfd0aa0ee3f473f1da6c552ff207bfc588e65f3b66c99ad6d1b",
+    "fa1134e750a6238ab3cd8755b85fed27e00097630a149c6da9d1fd118a651a7b",
+    "f7cc90d1338ddb100dfd7313eb0846a4984ec93fc0c256e0222d5c92eb339fa1",
+    "0e64e28dd3fbc500a485333c1da5d251b02481558b5295af3a1f83683630fc46",
+    "3d63a6f77a262f44d450b93d3fd7977409322a745a68da50d509f932d8252085",
+    "760295f6c5e0a20cec9f83ec4a5246b4866f24bf69a0f5c4fb6e9d95f0342a95",
+    "b7ce738b6cc47f6fcb6deeb27e4527b701c19c99523fe1e07e6b3e4220e8eb6f",
+    "95d6b33257e6c6920fca17aa0df7015df6742edbd69b852288ac8028f992e94a",
+    "057c6f5bef35ae917e3c1de91182c85768cd03323ebf343fc1472e1752032382",
+    "bbd9bdd753e887e3ed648b2e2402cbf8c5b4c52f2f14fbc37cfaa1f72101d718",
+    "c77767499ef8ab986c9393adc578110c7ad693b67d8182749e575e21ef982e31",
+    "08535e9b5d7289001fdefd7ee4349ca4dbe16347ab72fe655d7a434c81e9627d",
+    "3f2fd407f314ea1febaa5eb74d02f27b49954376d41841df85cec841979c8a56",
+    "1f9daace44fd7e47a48bb8bae5cb93f9d32d099e95b668f54d05dd49183023d7",
+    "89de9b1bbd2646bea943ec55daedbeb31d8299219d556cb69e5eaa31b00e1541",
+    "288ea9acd27671cb9a5ec49630a0ac15ce76b76119af1339f88f65a2b2c01d33",
+    "70c62641c12057ae00cc702f87617d0dff4c3432c11c40b1a174d1a3199f5663",
+    "487543d9ecef840ade21f03729143f8be3060d70d7e0b8dabfaee62ea7dce9b6",
+    "f00c4acf75c628a03ac9439944efba87ae0ae374706b5dedb98dd914bb36a170",
+    "9964ba2b58193d4035e502b0a30220ac5d1fb85b7bfdb609778ea02508b6a72f",
+    "602fc71d59f4d975fde6f7eadb5fc4a13521c739cad710fcda96b7ac0dd36a5a",
+    "e57fa7d060aedf4e6490b32ad50119d26633f84551c560df96db24438f9db531",
+    "643cb7fb21759485cb19f2e335a37dbc03cafeccfa5d5ba8b583b2eba671a7e6",
+    "ba3206dd93373811a29b9759b35b036cf951680641ddc1199e2638c0c16b86ee",
+    "9b53d9c1a00202f0cdda9ddf9adc7b8df3b0a0e678fc4031032bec1f782234d4",
+    "db9f4dfb5bc4fc8dec5d813514d58516b74cd027ef73daa0ae883c8b5ce56cc9",
+    "e7a3e89a3c94ef1f71ca24a2defa96942e6659160cd6d58f02f2dce0fdda9737",
+    "54afd6ecdfb45d18cee7d0fa1eebe2ef04c5ddcf9ef69b5ca21df3be3ae83884",
+    "c8d17a64dde8ddaea25872cfeeeb2b84f660f5c559d3d7b85fe025348731dbd0",
+    "2682a0007709c4427e9d6957b33e7a446356662b8c512d65929e3ead3314adb8",
+    "2eb99129ce4b050924fe36f24f3044b194c12cd28a4170577c82ec44ad27dfb0",
+    "b3d334dd09a321dcb7bebd17361175fbd8cf69b2dd8e10a8cf08377d20a9597f",
+    "c9a8ccee096db8ee4c2290481717415c45595d20babf9155c4e3b4aff8fb5e4f",
+    "87171b9e6ebccc2d968f8f01ba516da17e8e31a7438d6eaf879829ea29644ba5"
+  ]
+}

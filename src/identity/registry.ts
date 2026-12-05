@@ -34,6 +34,8 @@ export interface IdentityKind {
   everywhere: boolean;
   /** Fields to hand the generator, besides `identity`. */
   fieldsOf(item: Record<string, unknown>, placement: Placement, o: { roleField?: string }, warn: (p: IdentityProblem) => void): Record<string, string>;
+  /** Identity channels the item's meaning decides (a tool's kind → its object); the search never changes them. Read for new items only: a stored identity is kept. */
+  fixedOf?(item: Record<string, unknown>, o: { kindField?: string }, warn: (p: IdentityProblem) => void): Params;
 }
 
 export interface RegistryEntry {
@@ -57,6 +59,8 @@ export interface AssignIdentitiesOptions {
   /** Field naming the home group (the plate). With it, an item without a home gets a neutral plate and every group as an arc. */
   homeField?: string;
   roleField?: string;
+  /** Field holding the item's kind, for generators whose kind decides a channel (objects@1: `search` → magnifier; default `kind`). */
+  kindField?: string;
   /** Smallest size the app renders (default 24). */
   atPx?: number;
   /** Channels that must clearly differ between any two items (default 2). */
@@ -204,7 +208,8 @@ export function assignIdentities(registry: Registry, items: ReadonlyArray<Record
     const isNew = !entry;
     let nearest: AssignedItem['nearest'];
     if (!entry) {
-      const a = assign(row.key, identity, { peers: peers.map((p) => p.params), atPx, minSalientDiffs, accept: (p) => !clashes(p, placement.plate) });
+      const fixed = kind.fixedOf?.(row.item, o, warn) ?? {};
+      const a = assign(row.key, identity, { peers: peers.map((p) => p.params), atPx, minSalientDiffs, fixed, accept: (p) => !clashes(p, placement.plate) });
       entry = { identity: formatCode(a.params, identity), probe: a.probe, ...(a.ok ? {} : { ok: false as const }) };
       entries[row.key] = entry;
       if (a.nearest) nearest = { key: peers[a.nearest.index]!.key, salientDiffs: a.nearest.salientDiffs, distance: Math.round(a.nearest.distance * 1000) / 1000 };

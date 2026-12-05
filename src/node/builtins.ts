@@ -16,11 +16,12 @@ import aura from '../generators/aura/manifest.js';
 import badge from '../generators/badge/manifest.js';
 import screenshot from '../extras/screenshot/manifest.js';
 import buildings from '../extras/buildings/manifest.js';
+import objects from '../extras/objects/manifest.js';
 import people from '../extras/people/manifest.js';
 import type { BuiltinManifest } from './define.js';
 
 /** Generators, then extras (`tier: 'extra'`, under `src/extras/`). */
-export const BUILTINS: BuiltinManifest[] = [grid, rings, shapes, initials, emoji, minidenticons, glyph, aura, badge, screenshot, people, buildings];
+export const BUILTINS: BuiltinManifest[] = [grid, rings, shapes, initials, emoji, minidenticons, glyph, aura, badge, screenshot, people, buildings, objects];
 
 /**
  * Every generator the tools know: the built-ins, plus the extensions the loaded config names

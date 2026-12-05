@@ -3,13 +3,14 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import buildings, { BUILDINGS_CHANNELS, memberCount, signText, sizeClass } from '../src/extras/buildings/v1.js';
+import objects, { OBJECTS, OBJECTS_CHANNELS, objectFor } from '../src/extras/objects/v1.js';
 import people, { PEOPLE_CHANNELS } from '../src/extras/people/v1.js';
 import { sha256Hex } from '../src/hash.js';
 import { capacity, formatCode, parseCode, setReport } from '../src/identity/index.js';
 import { runOperation } from '../src/node/operations.js';
 import { makeProject } from './project.js';
 
-async function render(module: typeof people | typeof buildings, fields: Record<string, string>, params: Record<string, unknown> = {}): Promise<string> {
+async function render(module: typeof people | typeof buildings | typeof objects, fields: Record<string, string>, params: Record<string, unknown> = {}): Promise<string> {
   const img = await module.render({ fields: { key: 'k', ...fields }, seed: fields.key ?? 'k', hash: 0, rng: () => 0, palette: undefined as never, params: { ...module.defaults, ...params } as never, size: 64 });
   if (img.type !== 'svg') throw new Error('expected svg');
   return img.svg;
@@ -23,7 +24,7 @@ function matchGolden(name: string, value: unknown) {
   if (!existsSync(file)) throw new Error(`missing golden file tests/golden/${name}.json; write it deliberately with UPDATE_GOLDEN=1`);
   expect(value).toEqual(JSON.parse(readFileSync(file, 'utf8')));
 }
-async function matrix(module: typeof people | typeof buildings, cases: Array<[Record<string, string>, Record<string, unknown>]>) {
+async function matrix(module: typeof people | typeof buildings | typeof objects, cases: Array<[Record<string, string>, Record<string, unknown>]>) {
   return { cases, hashes: await Promise.all(cases.map(async ([f, p]) => sha256Hex(await render(module, f, p)))) };
 }
 
@@ -152,6 +153,68 @@ describe('buildings@1', () => {
     expect(roles.lastIndexOf('identity')).toBeLessThan(roles.indexOf('encode'));
     const p = PEOPLE_CHANNELS.map((c) => c.role);
     expect(p.lastIndexOf('identity')).toBeLessThan(p.indexOf('encode'));
+  });
+});
+
+describe('objects@1', () => {
+  it('chooses an object from a tool kind, word by word, with simple word endings', () => {
+    expect(['search_docs', 'sendEmail', 'Web fetcher', 'queries', 'cron-schedule', 'globe', 'writes notes', 'deploying', 'frobnicate', ''].map((k) => objectFor(k))).toEqual(['magnifier', 'envelope', 'globe', 'magnifier', 'clock', 'globe', 'pen', 'gear', undefined, undefined]);
+  });
+  it('draws the owner colour on a rounded-square plate, neutral or nothing without one', async () => {
+    expect(await render(objects, { group: 'green', identity: 'object=book' })).toContain('fill="#009059"');
+    expect(await render(objects, { group: 'none' })).toContain('#E6E9EF');
+    expect(await render(objects, { group: 'none' }, { emptyPlate: 'none' })).not.toContain('#E6E9EF');
+    const proto = await render(objects, { group: 'constructor', identity: 'object=book' });
+    expect(proto).not.toContain('undefined');
+  });
+  it('shows the tag only from detail 2', async () => {
+    const id = 'object=gear;body=teal;tilt=upright;tag=star';
+    expect(await render(objects, { identity: id }, { detail: 1 })).not.toContain('#FFD23F');
+    expect(await render(objects, { identity: id }, { detail: 2 })).toContain('#FFD23F');
+  });
+  it('freezes every object, body, tilt and tag at every tier (tests/golden/objects-v1-matrix.json)', async () => {
+    const bodies = ['coral', 'teal', 'sky', 'amber', 'violet', 'slate'];
+    const cases: Array<[Record<string, string>, Record<string, unknown>]> = [];
+    let i = 0;
+    for (const object of OBJECTS)
+      for (const tilt of ['upright', 'left', 'right'])
+        for (const detail of [1, 2, 3]) {
+          const identity = `object=${object};body=${bodies[i % 6]};tilt=${tilt};tag=${['none', 'spark', 'dot', 'star'][i % 4]}`;
+          cases.push([{ key: `t${i}`, identity, group: ['blue', 'gold', 'green', 'pink', 'yellow', 'purple', 'none', 'team-y'][i % 8]! }, { detail, emptyPlate: i % 7 ? 'neutral' : 'none' }]);
+          i++;
+        }
+    cases.push([{ key: 'free' }, { detail: 2 }]);
+    matchGolden('objects-v1-matrix', await matrix(objects, cases));
+  });
+  it('declares identity channels first', () => {
+    const roles = OBJECTS_CHANNELS.map((c) => c.role);
+    expect(roles.lastIndexOf('identity')).toBeLessThan(roles.indexOf('encode'));
+  });
+  it('lets a tool kind choose the object, keeps it on rerun, and shares group colours with people', async () => {
+    const dir = makeProject({}, [{ id: 'a', groups: ['lab'] }, { id: 'b', groups: ['ops'] }]);
+    await runOperation('identity', { items: 'items.json', write: true }, { cwd: dir });
+    const tools = [{ id: 'grep', kind: 'search', owner: 'ops' }, { id: 'mailer', kind: 'send_email', owner: 'lab' }, { id: 'cron', kind: 'schedule' }, { id: 'odd', kind: 'frobnicate', owner: 'design' }, ...Array.from({ length: 8 }, (_, i) => ({ id: `s${i}`, kind: 'search', owner: 'ops' }))];
+    writeFileSync(join(dir, 'tools.json'), JSON.stringify(tools));
+    // At 24 px a fixed object leaves body and tilt: about 3 tools per kind keep 2 clear differences, so 9 search tools are flagged as crowded.
+    const small = await runOperation('identity', { items: 'tools.json', generator: 'objects@1' }, { cwd: dir });
+    expect(small.diagnostics.map((d: { code: string }) => d.code)).toContain('SGS0905');
+    // From 48 px the tag counts too: about 12 per kind.
+    const env = await runOperation('identity', { items: 'tools.json', generator: 'objects@1', atPx: 48, write: true }, { cwd: dir });
+    expect(env.ok).toBe(true);
+    const by = Object.fromEntries(env.data.items.map((x: { key: string; fields: Record<string, string> }) => [x.key, x.fields]));
+    expect(parseCode(by.grep.identity).object).toBe('magnifier');
+    expect(parseCode(by.mailer.identity).object).toBe('envelope');
+    expect(parseCode(by.cron.identity).object).toBe('clock');
+    expect([by.grep.group, by.mailer.group, by.cron.group, by.odd.group]).toEqual(['gold', 'blue', 'none', 'green']);
+    expect(env.diagnostics.map((d: { code: string }) => d.code)).toContain('SGS0910');
+    // Nine search tools: all magnifiers, and pairwise distinct at 48 px.
+    const mags = env.data.items.filter((x: { key: string }) => x.key === 'grep' || x.key.startsWith('s')).map((x: { fields: { identity: string } }) => x.fields.identity);
+    expect(new Set(mags).size).toBe(9);
+    expect(env.data.items.every((x: { ok: boolean }) => x.ok)).toBe(true);
+    // A rerun with a new kind keeps the stored identity: kinds choose only for newcomers.
+    writeFileSync(join(dir, 'tools.json'), JSON.stringify([{ id: 'grep', kind: 'mail', owner: 'ops' }]));
+    const again = await runOperation('identity', { items: 'tools.json', generator: 'objects@1', atPx: 48 }, { cwd: dir });
+    expect(again.data.items[0].fields.identity).toBe(by.grep.identity);
   });
 });
 

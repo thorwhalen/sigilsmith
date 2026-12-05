@@ -21,6 +21,7 @@
 import { hash32 } from '../../hash.js';
 import { candidate, parseCode } from '../../identity/index.js';
 import { svgImage } from '../../svg.js';
+import { GLASS, INK, NEUTRAL_PLATE, PLATE_EDGE, POLE, WHITE, circle, clean, esc, path, pickOf, r2, rect, stickerize } from '../_shared/sticker.js';
 import type { GeneratorModule } from '../../types.js';
 import { BUILDINGS_CHANNELS, CLASSES, EXTRAS, GROUPS, ROOFS, WALLS, WIDTHS, meta, type BuildingClass, type BuildingsParams, type Roof, type Wall } from './meta.js';
 
@@ -30,20 +31,13 @@ export type { BuildingsParams };
 export { BUILDINGS_CHANNELS, CLASSES, EXTRAS, GROUPS, ROOFS, WALLS, WIDTHS } from './meta.js';
 
 type Group = keyof typeof GROUPS;
-const WHITE = '#FFFFFF';
-const INK = '#2A2433';
-const NEUTRAL_PLATE = '#E6E9EF';
-const GLASS = '#CFE3EC';
 const DOOR = '#6B4A3A';
 const LEAF = '#5E9E6E';
 const TRUNK = '#8A5A3B';
 const LAMP = '#F2C94C';
-const POLE = '#3C4558';
 const HALO = 4.4;
 /** Roof and canopy: each group colour with OKLCH L − 0.12 (precomputed: no colour maths in the output). */
 const ROOF: Record<Group | 'neutral', string> = { blue: '#3111bc', gold: '#b78200', green: '#006d36', pink: '#cd2e96', yellow: '#d5b800', purple: '#430264', neutral: '#6E7788' };
-/** Plate edge and ground: each plate colour with OKLCH L − 0.2. */
-const EDGE: Record<Group | 'neutral', string> = { blue: '#25009b', gold: '#9c6a00', green: '#005422', pink: '#ae107c', yellow: '#ba9f00', purple: '#2d004a', neutral: '#a6a9ae' };
 /** Wall shade (OKLCH L − 0.08), for chimneys, side faces and top boards. */
 const WALL_SHADE: Record<Wall, string> = { cream: '#d6ccb7', sand: '#c3ad85', stone: '#a9a49b', brick: '#915847', slate: '#6f7e90', sage: '#909c7d' };
 /** Sign text on light roof shades is ink; on the others, white. */
@@ -52,14 +46,6 @@ const WIDTH_SCALE = { narrow: 0.86, medium: 1, wide: 1.12 } as const;
 const ARCH = 'M2,58 V28 A30,26 0 0 1 62,28 V58 A4,4 0 0 1 58,62 H6 A4,4 0 0 1 2,58 Z';
 const FONT = "'Fredoka','Nunito','Arial Rounded MT Bold',system-ui,sans-serif";
 
-const rect = (x: number, y: number, w: number, h: number, fill: string, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"/>`;
-const path = (d: string, fill: string) => `<path d="${d}" fill="${fill}"/>`;
-const circle = (cx: number, cy: number, r: number, fill: string) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/>`;
-/** Round to 2 decimals for coordinates computed from inputs, so output never depends on float printing. */
-const r2 = (x: number) => Math.round(x * 100) / 100;
-/** Characters XML forbids, and UTF-16 halves without their pair (a cut emoji), never reach the markup. */
-const clean = (s: string) => s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g, '').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /**
  * The sign text: the whole name when it fits; else whole words that fit (detail 3) or the
  * initials (detail 2, several words); else the first letters.
@@ -78,7 +64,6 @@ export function signText(name: string, max: number): string {
   }
   return out || chars(n).slice(0, max).join('');
 }
-const pickOf = <T extends string>(list: readonly T[], v: unknown, fallback: T): T => (typeof v === 'string' && (list as readonly string[]).includes(v) ? (v as T) : fallback);
 
 const GROUP_NAMES = Object.keys(GROUPS) as Group[];
 /** Identity channels only: they come first in the table and draw in its order (see meta). */
@@ -207,16 +192,6 @@ function tower(roof: Roof, wall: string, ws: string, top: string, tier: number, 
   return { body: s, flag: [20.5, roof === 'fancy' ? 15 : 7.5], ...(roof === 'fancy' ? {} : { sign: { x: 18, y: 7.5, w: 28, h: 8, board: false } }) };
 }
 
-/** White die-cut contour: the figure once more beneath itself, every fill and stroke white, strokes widened. */
-function stickerize(body: string, halo: number): string {
-  const under = body
-    .replace(/fill="(?!none)[^"]*"/g, `fill="${WHITE}"`)
-    .replace(/stroke="[^"]*"/g, `stroke="${WHITE}"`)
-    .replace(/stroke-width="[^"]*"/g, `stroke-width="${halo}"`)
-    .replace(/ (fill-)?opacity="[^"]*"/g, '');
-  return `<g stroke="${WHITE}" stroke-width="${halo}" stroke-linejoin="round" stroke-linecap="round">${under}</g>${body}`;
-}
-
 const buildings: GeneratorModule<BuildingsParams> = {
   ...meta,
   render({ fields, seed, params }) {
@@ -251,8 +226,8 @@ const buildings: GeneratorModule<BuildingsParams> = {
     if (tier >= 2) out += `<path d="${ARCH}" transform="translate(0.8 1.4)" fill="${INK}" opacity=".18"/>`;
     if (plateKey) {
       const fill = plateKey === 'neutral' ? NEUTRAL_PLATE : GROUPS[plateKey];
-      out += `<path d="${ARCH}" fill="none" stroke="${WHITE}" stroke-width="2.8"/><path d="${ARCH}" fill="${fill}" stroke="${EDGE[plateKey]}" stroke-width="1.2"/>`;
-      out += `<path d="M2.6,59 H61.4 V58 A3.4,3.4 0 0 1 58,61.4 H6 A3.4,3.4 0 0 1 2.6,58 Z" fill="${EDGE[plateKey]}"/>`;
+      out += `<path d="${ARCH}" fill="none" stroke="${WHITE}" stroke-width="2.8"/><path d="${ARCH}" fill="${fill}" stroke="${PLATE_EDGE[plateKey]}" stroke-width="1.2"/>`;
+      out += `<path d="M2.6,59 H61.4 V58 A3.4,3.4 0 0 1 58,61.4 H6 A3.4,3.4 0 0 1 2.6,58 Z" fill="${PLATE_EDGE[plateKey]}"/>`;
     }
     out += stickerize(fig, tier === 3 ? 5.2 : HALO);
 
