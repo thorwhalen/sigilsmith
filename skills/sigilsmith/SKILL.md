@@ -48,3 +48,7 @@ When each item has a screenshot a user would recognise (a game's signature momen
 ## When to stop and ask the user
 
 A key that is not an immutable id; a change that `check identity` says alters existing images; a remote/paid generator (cost, terms); anything that uploads client-generated images to their server (validation is theirs to own).
+
+## People, teams and tools as characters: illustrated identity sets
+
+When the items are people-like (agents, users, members) and a view shows many of them small (an org chart, a roster), use `people@1` (an extra: a friendly cartoon bust; group on the plate, other groups as ring arcs, a role badge) and run `npx sigilsmith identity <items.json> --groups-field teams --write` so every face differs clearly from every other one and never changes when items are added. What goes on the face and what never does, the command, the wiring and the checks: [references/identity-sets.md](references/identity-sets.md).

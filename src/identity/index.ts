@@ -36,8 +36,10 @@ export interface Channel {
   /** The param this channel sets (`hair`, `hairColour`, `scarf`). */
   name: string;
   kind: ChannelKind;
-  /** The values it can take; for `colour`, `#rrggbb` hex. For `set`, the possible members. */
+  /** The values it can take (names). For `set`, the possible members. */
   levels: readonly string[];
+  /** For `colour`: the `#rrggbb` of each level, in order. Default: the levels are themselves hex. */
+  colours?: readonly string[];
   /** `identity`: who the item is (never changes once assigned). `encode`: what it means (may change with the item's groups). */
   role: 'identity' | 'encode';
   /** How much the channel shows, relative to the others (a large colour area weighs more than an earring). */
@@ -100,6 +102,7 @@ export function channelDistance(c: Channel, x: Params[string] | undefined, y: Pa
   const j = c.levels.indexOf(ys);
   if (c.kind === 'colour') {
     if (i >= 0 && j >= 0) return levelMatrix(c, o)[i]![j]!;
+    if (!/^#?[0-9a-fA-F]{3,6}$/.test(xs) || !/^#?[0-9a-fA-F]{3,6}$/.test(ys)) return 1;
     return Math.min(1, worstCaseDeltaE(xs, ys, o.visions ?? DEFAULT_VISIONS) / (o.colourTau ?? DEFAULTS.colourTau));
   }
   if (i < 0 || j < 0) return 1;
@@ -117,7 +120,8 @@ function levelMatrix(c: Channel, o: DistanceOptions): number[][] {
   if (!byOpts) MATRICES.set(c, (byOpts = new Map()));
   let m = byOpts.get(id);
   if (!m) {
-    m = c.levels.map((a) => c.levels.map((b) => (a === b ? 0 : Math.min(1, worstCaseDeltaE(a, b, visions) / tau))));
+    const hex = c.colours ?? c.levels;
+    m = hex.map((a, i) => hex.map((b, j) => (i === j ? 0 : Math.min(1, worstCaseDeltaE(a, b, visions) / tau))));
     byOpts.set(id, m);
   }
   return m;
@@ -219,6 +223,8 @@ export interface AssignOptions extends SalientOptions {
   minSalientDiffs?: number;
   /** Smallest `distance` allowed to any peer. Default 0 (only the salient count decides). */
   minDistance?: number;
+  /** Rejects a candidate on its own (e.g. a top colour too close to the item's group colour). */
+  accept?: (candidate: Params) => boolean;
 }
 
 export interface Nearest {
@@ -273,13 +279,19 @@ export function assign(key: string, channels: readonly Channel[], o: AssignOptio
   let best: { params: Params; probe: number; nearest?: Nearest } | undefined;
   for (let probe = 0; probe < probes; probe++) {
     const params = candidate(key, probe, channels, o.fixed);
+    if (o.accept && !o.accept(params)) continue;
     // Stop scanning once this candidate both fails and cannot beat the best failure so far.
     const fails = (n: Nearest) => n.salientDiffs < minS || n.distance < minD;
     const nearest = nearestOf(params, peers, prep, (n) => fails(n) && !!best?.nearest && !nearer(best.nearest, n));
     if (!nearest || !fails(nearest)) return { params, probe, assigner: ASSIGNER, ok: true, ...(nearest ? { nearest } : {}) };
     if (!best || !best.nearest || nearer(best.nearest, nearest)) best = { params, probe, nearest };
   }
-  return { params: best!.params, probe: best!.probe, assigner: ASSIGNER, ok: false, ...(best!.nearest ? { nearest: best!.nearest } : {}) };
+  if (!best) {
+    // Every candidate was rejected by `accept`: fall back to the first, flagged.
+    const params = candidate(key, 0, channels, o.fixed);
+    return { params, probe: 0, assigner: ASSIGNER, ok: false };
+  }
+  return { params: best.params, probe: best.probe, assigner: ASSIGNER, ok: false, ...(best.nearest ? { nearest: best.nearest } : {}) };
 }
 
 /**
@@ -398,4 +410,31 @@ export function capacity(channels: readonly Channel[], population: number, o: Sa
     population,
     fits: (q.length < d ? 1 : maxDistinct) >= population,
   };
+}
+
+/**
+ * Parse an identity code, `hair=afro;hairColour=black;also=blue,gold`, into params.
+ * Lenient: blank parts are skipped; a value with a comma is a list. Use `formatCode` to write one.
+ */
+export function parseCode(code: string | undefined): Record<string, string | string[]> {
+  const out: Record<string, string | string[]> = {};
+  for (const part of (code ?? '').split(';')) {
+    const eq = part.indexOf('=');
+    if (eq <= 0) continue;
+    const k = part.slice(0, eq).trim();
+    const v = part.slice(eq + 1).trim();
+    if (k) out[k] = v.includes(',') ? v.split(',').map((x) => x.trim()).filter(Boolean) : v;
+  }
+  return out;
+}
+
+/** Write params as an identity code, in the channels' order (only the channels given, or all of `params`). */
+export function formatCode(params: Params, channels?: readonly Channel[]): string {
+  const keys = channels ? channels.map((c) => c.name).filter((k) => k in params) : Object.keys(params);
+  return keys
+    .map((k) => {
+      const v = params[k]!;
+      return `${k}=${typeof v === 'string' ? v : v.join(',')}`;
+    })
+    .join(';');
 }

@@ -33,6 +33,9 @@ Commands
   check [--only a,b]                verify: ${SECTIONS.join(', ')}
   adopt [--dirs src,app] [--samples f]   find the app's own thumbnail code and images;
                                     findings with call sites + a migration recipe
+  identity <items.json> [--write]   distinct illustrated identities (people@1) for a population;
+          [--groups-field f] [--role-field f] [--key-field f] [--at-px N] [--min-salient-diffs N]
+                                    keeps them in sigilsmith.identities.json
   explain-code <SGSxxxx>            what a diagnostic means and how to fix it
   mcp [--cwd dir]                   the same operations as an MCP server over stdio
 
@@ -64,6 +67,7 @@ async function main(argv: string[]): Promise<number> {
       'min-px': { type: 'string' }, implemented: { type: 'boolean' }, 'mit-only': { type: 'boolean' }, ref: { type: 'string' }, presets: { type: 'boolean' },
       generators: { type: 'string' }, out: { type: 'string' }, item: { type: 'string' }, index: { type: 'string' }, all: { type: 'boolean' },
       accept: { type: 'boolean' }, emit: { type: 'boolean' }, ids: { type: 'string' }, only: { type: 'string' }, dirs: { type: 'string' }, 'include-legacy': { type: 'boolean' }, cwd: { type: 'string' },
+      items: { type: 'string' }, generator: { type: 'string' }, registry: { type: 'string' }, 'key-field': { type: 'string' }, 'groups-field': { type: 'string' }, 'role-field': { type: 'string' }, 'at-px': { type: 'string' }, 'min-salient-diffs': { type: 'string' },
     },
   });
   const json = Boolean(v.json);
@@ -85,6 +89,7 @@ async function main(argv: string[]): Promise<number> {
     check: (d) => Object.entries(d.sections).map(([x, r]) => `${r === 'pass' ? '✓' : r === 'fail' ? '✗' : r === 'warn' ? '!' : '-'} ${x}`).join('\n') + (d.budget?.totalGzip != null ? `\nbudget: ${d.budget.totalGzip} B gzip${d.budget.maxGzipBytes ? ` of ${d.budget.maxGzipBytes}` : ''}` : ''),
     adopt: (d) => [`scanned ${d.scanned.files} files in ${d.scanned.dirs.join(', ')}, ${d.scanned.samples} sample items`, ...d.findings.map((f: any) => `${f.kind.padEnd(13)} ${f.file ? `${f.file}:${f.line} ` : ''}${f.name}: ${f.detail}${f.uses?.length ? ` (${f.uses.length} call sites)` : ''}\n    → ${f.suggestion}`), 'recipe:', ...d.recipe.map((r: string, i: number) => `  ${i + 1}. ${r}`)].join('\n'),
     explain_code: (d) => (d ? `${d.code}: ${d.title}\ncause: ${d.cause}\nfix: ${d.fix}` : ''),
+    identity: (d) => [`${d.items.length} items (${d.items.filter((x: any) => x.isNew).length} new), groups ${Object.entries(d.groups).map(([g, c]) => `${g}=${c}`).join(' ')}`, `near-duplicates ${d.report.nearDuplicateCount}, min distance ${d.report.minDistance}; space holds ${d.capacity.maxDistinct} at this size`, `registry ${d.registry}${d.written ? ' (written)' : ' (not written: add --write)'}`].join('\n'),
   };
   const inputs: Record<string, () => Record<string, unknown> | null> = {
     init: () => ({ samples: opt('samples', String), force: opt('force', Boolean) }),
@@ -97,6 +102,7 @@ async function main(argv: string[]): Promise<number> {
     check: () => ({ config, only: list(v.only) }),
     adopt: () => ({ config, dirs: list(v.dirs), samples: opt('samples', String) }),
     'explain-code': () => (arg ? { code: arg } : null),
+    identity: () => (arg ?? v.items ? { items: String(arg ?? v.items), generator: opt('generator', String), registry: opt('registry', String), keyField: opt('key-field', String), groupsField: opt('groups-field', String), roleField: opt('role-field', String), atPx: opt('at-px', Number), minSalientDiffs: opt('min-salient-diffs', Number), write: opt('write', Boolean) } : null),
   };
   if (cmd === 'mcp') {
     const { startMcpServer } = await import('../mcp/server.js');
@@ -114,7 +120,7 @@ async function main(argv: string[]): Promise<number> {
   }
   const input = make();
   if (!input) {
-    process.stderr.write(`usage: ${PKG_NAME} ${cmd} <${cmd === 'explain-code' ? 'SGSxxxx' : 'samples.json'}>\n`);
+    process.stderr.write(`usage: ${PKG_NAME} ${cmd} <${cmd === 'explain-code' ? 'SGSxxxx' : cmd === 'identity' ? 'items.json' : 'samples.json'}>\n`);
     return 2;
   }
   const clean = Object.fromEntries(Object.entries(input).filter(([, x]) => x !== undefined));

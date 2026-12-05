@@ -16,6 +16,7 @@ import { init, detectKeyCmd } from './commands.js';
 import { loadConfig, loadSamples, type LoadedConfig } from './config.js';
 import { envelope, explainCode, type Envelope } from './diagnostics.js';
 import { explainItems } from './explain.js';
+import { DEFAULT_REGISTRY, identityCmd } from './identity.js';
 import { preview } from './preview.js';
 import { emitTargets, listTargetsCmd } from './targets.js';
 
@@ -162,6 +163,29 @@ export const OPERATIONS = [
       const path = i.samples ?? loaded.config?.samples;
       const samples = path ? loadSamples(ctx.cwd, path).items : [];
       return adoptCmd(ctx.cwd, { ...(i.dirs?.length ? { dirs: i.dirs } : {}), samples: samples as Array<Record<string, unknown>> });
+    },
+  }),
+  define({
+    name: 'identity',
+    title: 'Assign distinct illustrated identities',
+    description: `Give every item (from a JSON array) an identity for an illustrated generator (people@1) that differs from every other item in at least minSalientDiffs channels readable at atPx, and colours for its groups (first-seen order; an item in every group gets "all"). Existing entries in the registry (${DEFAULT_REGISTRY}) never change. Returns per item the fields to hand the generator (identity, group, groups, role), a distinctness report and the capacity of the space. With write=true, saves the registry.`,
+    input: {
+      items: z.string().describe('Items JSON file (array of objects).'),
+      generator: z.string().optional().describe('Default people@1.'),
+      registry: z.string().optional().describe(`Registry path relative to the project (default ${DEFAULT_REGISTRY}).`),
+      keyField: z.string().optional().describe('Field holding the item key (default id).'),
+      groupsField: z.string().optional().describe('Field holding the groups, primary first (array or comma-separated; default groups).'),
+      roleField: z.string().optional().describe('Field holding the role badge: star, shield or diamond (default role).'),
+      atPx: z.number().int().positive().optional().describe('Smallest size the app renders (default 24).'),
+      minSalientDiffs: z.number().int().min(1).max(4).optional().describe('Channels that must clearly differ between any two items (default 2).'),
+      write: z.boolean().optional(),
+    },
+    annotations: WRITE,
+    run: async (i, ctx) => {
+      const { items, error } = loadSamples(ctx.cwd, i.items);
+      if (error) return envelope('identity', null, [{ code: 'SGS0702', severity: 'error', message: error }]);
+      const { items: _f, ...rest } = i;
+      return identityCmd(ctx.cwd, items as Array<Record<string, unknown>>, Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined)));
     },
   }),
   define({

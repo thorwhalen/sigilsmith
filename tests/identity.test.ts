@@ -118,3 +118,14 @@ describe('capacity', () => {
     expect(withTop.fits).toBe(true);
   });
 });
+
+describe('frozen candidate sequence (maximin@1)', () => {
+  it('draws the same candidates as when released', () => {
+    const ch: Channel[] = [
+      { name: 'a', kind: 'category', levels: ['x', 'y', 'z'], role: 'identity', weight: 1 },
+      { name: 'b', kind: 'ordinal', levels: ['1', '2', '3', '4'], role: 'identity', weight: 1, prior: [1, 2, 3, 4] },
+    ];
+    const seq = [0, 1, 2, 3].map((p) => candidate('agent-1', p, ch));
+    expect(seq).toMatchSnapshot();
+  });
+});

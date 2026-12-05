@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`frozen candidate sequence (maximin@1) > draws the same candidates as when released 1`] = `
+[
+  {
+    "a": "y",
+    "b": "4",
+  },
+  {
+    "a": "y",
+    "b": "3",
+  },
+  {
+    "a": "z",
+    "b": "2",
+  },
+  {
+    "a": "z",
+    "b": "3",
+  },
+]
+`;

@@ -29,6 +29,7 @@ export default defineConfig({
     'generators/aura/v1': 'src/generators/aura/v1.ts',
     'generators/badge/v1': 'src/generators/badge/v1.ts',
     'extras/screenshot/v1': 'src/extras/screenshot/v1.ts',
+    'extras/people/v1': 'src/extras/people/v1.ts',
   },
   format: ['esm'],
   dts: true,
