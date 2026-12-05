@@ -45,6 +45,7 @@ const ALT_PARAMS: Record<string, Record<string, unknown>> = {
   'badge@1': { icon: 'film', shape: 'circle', tone: 'soft', maxCaption: 3 },
   'people@1': { detail: 3, emptyPlate: 'none' },
   'buildings@1': { detail: 2, shopFrom: 2, officeFrom: 3, towerFrom: 4, emptyPlate: 'none' },
+  'objects@1': { detail: 2, emptyPlate: 'none' },
   'glyph@1': { hue: 200, chroma: 0.2, tone: 'dark', shape: 'star', size: 0.7, fill: 'stripes', rings: 2, orbit: 5, mark: 'pulse', rotation: 15, jitter: 0.5, tile: 'circle', accentShift: 30 },
 };
 

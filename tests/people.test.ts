@@ -3,13 +3,14 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import buildings, { BUILDINGS_CHANNELS, memberCount, signText, sizeClass } from '../src/extras/buildings/v1.js';
+import objects, { OBJECTS, OBJECTS_CHANNELS, objectFor } from '../src/extras/objects/v1.js';
 import people, { PEOPLE_CHANNELS } from '../src/extras/people/v1.js';
 import { sha256Hex } from '../src/hash.js';
 import { capacity, formatCode, parseCode, setReport } from '../src/identity/index.js';
 import { runOperation } from '../src/node/operations.js';
 import { makeProject } from './project.js';
 
-async function render(module: typeof people | typeof buildings, fields: Record<string, string>, params: Record<string, unknown> = {}): Promise<string> {
+async function render(module: typeof people | typeof buildings | typeof objects, fields: Record<string, string>, params: Record<string, unknown> = {}): Promise<string> {
   const img = await module.render({ fields: { key: 'k', ...fields }, seed: fields.key ?? 'k', hash: 0, rng: () => 0, palette: undefined as never, params: { ...module.defaults, ...params } as never, size: 64 });
   if (img.type !== 'svg') throw new Error('expected svg');
   return img.svg;
@@ -23,7 +24,7 @@ function matchGolden(name: string, value: unknown) {
   if (!existsSync(file)) throw new Error(`missing golden file tests/golden/${name}.json; write it deliberately with UPDATE_GOLDEN=1`);
   expect(value).toEqual(JSON.parse(readFileSync(file, 'utf8')));
 }
-async function matrix(module: typeof people | typeof buildings, cases: Array<[Record<string, string>, Record<string, unknown>]>) {
+async function matrix(module: typeof people | typeof buildings | typeof objects, cases: Array<[Record<string, string>, Record<string, unknown>]>) {
   return { cases, hashes: await Promise.all(cases.map(async ([f, p]) => sha256Hex(await render(module, f, p)))) };
 }
 
@@ -152,6 +153,105 @@ describe('buildings@1', () => {
     expect(roles.lastIndexOf('identity')).toBeLessThan(roles.indexOf('encode'));
     const p = PEOPLE_CHANNELS.map((c) => c.role);
     expect(p.lastIndexOf('identity')).toBeLessThan(p.indexOf('encode'));
+  });
+});
+
+describe('objects@1', () => {
+  it('chooses an object from a tool kind: object names first, then listed words in order, with simple endings', () => {
+    const table: Array<[string, string | undefined]> = [
+      ['search_docs', 'magnifier'], ['sendEmail', 'envelope'], ['Web fetcher', 'globe'], ['queries', 'magnifier'], ['cron-schedule', 'clock'], ['globe', 'globe'], ['writes notes', 'pen'], ['deploying', 'gear'],
+      ['writing', 'pen'], ['writer', 'pen'], ['scheduler', 'clock'], ['scheduling', 'clock'], ['scheduled', 'clock'], ['stored', 'database'], ['storing', 'database'], ['saved', 'database'], ['caching', 'database'], ['browsing', 'magnifier'],
+      ['planner', 'bulb'], ['planning', 'bulb'], ['scanner', 'magnifier'], ['debugger', 'wrench'], ['chatting', 'chat'], ['messaging', 'chat'], ['noted', 'pen'], ['jobs', 'gear'], ['urls', 'globe'], ['dbs', 'database'], ['pens', 'pen'],
+      ['read_email', 'envelope'], ['readEmail', 'envelope'], ['search_book', 'book'], ['data-viz', 'chart'], ['run-sql', 'database'],
+      ['booking', undefined], ['booked', undefined], ['booking-api', undefined], ['tool', undefined], ['api', undefined], ['run', undefined], ['frobnicate', undefined], ['', undefined],
+    ];
+    expect(table.map(([k]) => [k, objectFor(k)])).toEqual(table);
+  });
+  it('draws no shadow without a plate', async () => {
+    expect(await render(objects, { group: 'none' }, { detail: 2, emptyPlate: 'none' })).not.toContain('opacity=".18"');
+    expect(await render(objects, { group: 'blue' }, { detail: 2 })).toContain('opacity=".18"');
+  });
+  it('draws the owner colour on a rounded-square plate, neutral or nothing without one', async () => {
+    expect(await render(objects, { group: 'green', identity: 'object=book' })).toContain('fill="#009059"');
+    expect(await render(objects, { group: 'none' })).toContain('#E6E9EF');
+    expect(await render(objects, { group: 'none' }, { emptyPlate: 'none' })).not.toContain('#E6E9EF');
+    const proto = await render(objects, { group: 'constructor', identity: 'object=book' });
+    expect(proto).not.toContain('undefined');
+  });
+  it('shows the tag only from detail 2', async () => {
+    const id = 'object=gear;body=sky;tilt=upright;tag=star';
+    expect(await render(objects, { identity: id }, { detail: 1 })).not.toContain('#FFD23F');
+    expect(await render(objects, { identity: id }, { detail: 2 })).toContain('#FFD23F');
+    expect(await render(objects, { identity: 'object=gear;tag=heart' }, { detail: 2 })).toContain('#FF5C8A');
+  });
+  it('freezes every object, body, tilt and tag at every tier (tests/golden/objects-v1-matrix.json)', async () => {
+    const bodies = ['tomato', 'amber', 'sky', 'plum', 'snow', 'ink'];
+    const cases: Array<[Record<string, string>, Record<string, unknown>]> = [];
+    let i = 0;
+    for (const object of OBJECTS)
+      for (const tilt of ['upright', 'left', 'right'])
+        for (const detail of [1, 2, 3]) {
+          const identity = `object=${object};body=${bodies[i % 6]};tilt=${tilt};tag=${['none', 'dot', 'star', 'heart'][i % 4]}`;
+          cases.push([{ key: `t${i}`, identity, group: ['blue', 'gold', 'green', 'pink', 'yellow', 'purple', 'none', 'team-y'][i % 8]! }, { detail, emptyPlate: i % 7 ? 'neutral' : 'none' }]);
+          i++;
+        }
+    cases.push([{ key: 'free' }, { detail: 2 }]);
+    matchGolden('objects-v1-matrix', await matrix(objects, cases));
+  });
+  it('declares identity channels first', () => {
+    const roles = OBJECTS_CHANNELS.map((c) => c.role);
+    expect(roles.lastIndexOf('identity')).toBeLessThan(roles.indexOf('encode'));
+  });
+  it('lets a tool kind choose the object, keeps it on rerun, and shares group colours with people', async () => {
+    const dir = makeProject({}, [{ id: 'a', groups: ['lab'] }, { id: 'b', groups: ['ops'] }]);
+    await runOperation('identity', { items: 'items.json', write: true }, { cwd: dir });
+    const tools = [{ id: 'grep', kind: 'search', owner: 'ops' }, { id: 'mailer', kind: 'send_email', owner: 'lab' }, { id: 'cron', kind: 'schedule' }, { id: 'odd', kind: 'frobnicate', owner: 'design' }, ...Array.from({ length: 8 }, (_, i) => ({ id: `s${i}`, kind: 'search', owner: 'ops' }))];
+    writeFileSync(join(dir, 'tools.json'), JSON.stringify(tools));
+    // At 24 px a fixed object leaves body and tilt: about 3 tools per kind keep 2 clear differences, so 9 search tools are flagged as crowded.
+    const small = await runOperation('identity', { items: 'tools.json', generator: 'objects@1' }, { cwd: dir });
+    expect(small.diagnostics.map((d: { code: string }) => d.code)).toContain('SGS0905');
+    // From 48 px the tag counts too: about 12 per kind.
+    const env = await runOperation('identity', { items: 'tools.json', generator: 'objects@1', atPx: 48, write: true }, { cwd: dir });
+    expect(env.ok).toBe(true);
+    const by = Object.fromEntries(env.data.items.map((x: { key: string; fields: Record<string, string> }) => [x.key, x.fields]));
+    expect(parseCode(by.grep.identity).object).toBe('magnifier');
+    expect(parseCode(by.mailer.identity).object).toBe('envelope');
+    expect(parseCode(by.cron.identity).object).toBe('clock');
+    expect([by.grep.group, by.mailer.group, by.cron.group, by.odd.group]).toEqual(['gold', 'blue', 'none', 'green']);
+    expect(env.diagnostics.map((d: { code: string }) => d.code)).toContain('SGS0910');
+    // Nine search tools: all magnifiers, and pairwise distinct at 48 px.
+    const mags = env.data.items.filter((x: { key: string }) => x.key === 'grep' || x.key.startsWith('s')).map((x: { fields: { identity: string } }) => x.fields.identity);
+    expect(new Set(mags).size).toBe(9);
+    expect(env.data.items.every((x: { ok: boolean }) => x.ok)).toBe(true);
+    // A rerun with a new kind keeps the stored identity: kinds choose only for newcomers.
+    writeFileSync(join(dir, 'tools.json'), JSON.stringify([{ id: 'grep', kind: 'mail', owner: 'ops' }]));
+    const again = await runOperation('identity', { items: 'tools.json', generator: 'objects@1', atPx: 48 }, { cwd: dir });
+    expect(again.data.items[0].fields.identity).toBe(by.grep.identity);
+  });
+});
+
+describe('identity seams', () => {
+  it('drops fixed values that are not identity levels, so the registry still reads back', async () => {
+    const { assignIdentities, emptyRegistry, readRegistry } = await import('../src/identity/registry.js');
+    const { OBJECTS_KIND } = await import('../src/extras/objects/kind.js');
+    const { GROUPS } = await import('../src/extras/_shared/groups.js');
+    const bad = { ...OBJECTS_KIND, fixedOf: () => ({ object: 'Magnifier', nope: 'x' }) };
+    const res = assignIdentities(emptyRegistry(), [{ id: 't' }], 'objects@1', bad, { palette: GROUPS });
+    expect(res.problems.map((p) => p.code)).toEqual(['SGS0911', 'SGS0911']);
+    expect(readRegistry(JSON.parse(JSON.stringify(res.registry)), { palette: GROUPS, channelsOf: () => OBJECTS_KIND.channels }).registry).toBeDefined();
+  });
+  it('reads an owner only from text or a number, and warns on a kind that is not text', async () => {
+    const { OBJECTS_KIND } = await import('../src/extras/objects/kind.js');
+    const o = { keyField: 'id' };
+    expect([{ owner: { a: 1 } }, { owner: true }, { owner: ['', 'b'] }, { owner: 7 }].map((it) => OBJECTS_KIND.groupsOf(it, o).groups)).toEqual([[], [], ['b'], ['7']]);
+    const warned: string[] = [];
+    expect(OBJECTS_KIND.fixedOf!({ kind: ['search'] }, {}, (p) => warned.push(p.code))).toEqual({ object: 'magnifier' });
+    expect(OBJECTS_KIND.fixedOf!({ kind: 42 }, {}, (p) => warned.push(p.code))).toEqual({});
+    expect(warned).toEqual(['SGS0910']);
+  });
+  it('keeps clean() dropping noncharacters and lone surrogates (shared by released generators)', async () => {
+    const { clean } = await import('../src/extras/_shared/sticker.js');
+    expect(clean('a\uFFFEb\uFFFFc\uD800d\u0007')).toBe('abcd');
   });
 });
 

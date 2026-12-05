@@ -1,0 +1,1311 @@
+{
+  "cases": [
+    [
+      {
+        "key": "t0",
+        "identity": "object=wrench;body=tomato;tilt=upright;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t1",
+        "identity": "object=wrench;body=amber;tilt=upright;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t2",
+        "identity": "object=wrench;body=sky;tilt=upright;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t3",
+        "identity": "object=wrench;body=plum;tilt=left;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t4",
+        "identity": "object=wrench;body=snow;tilt=left;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t5",
+        "identity": "object=wrench;body=ink;tilt=left;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t6",
+        "identity": "object=wrench;body=tomato;tilt=right;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t7",
+        "identity": "object=wrench;body=amber;tilt=right;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t8",
+        "identity": "object=wrench;body=sky;tilt=right;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t9",
+        "identity": "object=gear;body=plum;tilt=upright;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t10",
+        "identity": "object=gear;body=snow;tilt=upright;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t11",
+        "identity": "object=gear;body=ink;tilt=upright;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t12",
+        "identity": "object=gear;body=tomato;tilt=left;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t13",
+        "identity": "object=gear;body=amber;tilt=left;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t14",
+        "identity": "object=gear;body=sky;tilt=left;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t15",
+        "identity": "object=gear;body=plum;tilt=right;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t16",
+        "identity": "object=gear;body=snow;tilt=right;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t17",
+        "identity": "object=gear;body=ink;tilt=right;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t18",
+        "identity": "object=magnifier;body=tomato;tilt=upright;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t19",
+        "identity": "object=magnifier;body=amber;tilt=upright;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t20",
+        "identity": "object=magnifier;body=sky;tilt=upright;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t21",
+        "identity": "object=magnifier;body=plum;tilt=left;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t22",
+        "identity": "object=magnifier;body=snow;tilt=left;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t23",
+        "identity": "object=magnifier;body=ink;tilt=left;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t24",
+        "identity": "object=magnifier;body=tomato;tilt=right;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t25",
+        "identity": "object=magnifier;body=amber;tilt=right;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t26",
+        "identity": "object=magnifier;body=sky;tilt=right;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t27",
+        "identity": "object=pen;body=plum;tilt=upright;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t28",
+        "identity": "object=pen;body=snow;tilt=upright;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t29",
+        "identity": "object=pen;body=ink;tilt=upright;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t30",
+        "identity": "object=pen;body=tomato;tilt=left;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t31",
+        "identity": "object=pen;body=amber;tilt=left;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t32",
+        "identity": "object=pen;body=sky;tilt=left;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t33",
+        "identity": "object=pen;body=plum;tilt=right;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t34",
+        "identity": "object=pen;body=snow;tilt=right;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t35",
+        "identity": "object=pen;body=ink;tilt=right;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t36",
+        "identity": "object=book;body=tomato;tilt=upright;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t37",
+        "identity": "object=book;body=amber;tilt=upright;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t38",
+        "identity": "object=book;body=sky;tilt=upright;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t39",
+        "identity": "object=book;body=plum;tilt=left;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t40",
+        "identity": "object=book;body=snow;tilt=left;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t41",
+        "identity": "object=book;body=ink;tilt=left;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t42",
+        "identity": "object=book;body=tomato;tilt=right;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t43",
+        "identity": "object=book;body=amber;tilt=right;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t44",
+        "identity": "object=book;body=sky;tilt=right;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t45",
+        "identity": "object=chart;body=plum;tilt=upright;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t46",
+        "identity": "object=chart;body=snow;tilt=upright;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t47",
+        "identity": "object=chart;body=ink;tilt=upright;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t48",
+        "identity": "object=chart;body=tomato;tilt=left;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t49",
+        "identity": "object=chart;body=amber;tilt=left;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t50",
+        "identity": "object=chart;body=sky;tilt=left;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t51",
+        "identity": "object=chart;body=plum;tilt=right;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t52",
+        "identity": "object=chart;body=snow;tilt=right;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t53",
+        "identity": "object=chart;body=ink;tilt=right;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t54",
+        "identity": "object=chat;body=tomato;tilt=upright;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t55",
+        "identity": "object=chat;body=amber;tilt=upright;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t56",
+        "identity": "object=chat;body=sky;tilt=upright;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t57",
+        "identity": "object=chat;body=plum;tilt=left;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t58",
+        "identity": "object=chat;body=snow;tilt=left;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t59",
+        "identity": "object=chat;body=ink;tilt=left;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t60",
+        "identity": "object=chat;body=tomato;tilt=right;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t61",
+        "identity": "object=chat;body=amber;tilt=right;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t62",
+        "identity": "object=chat;body=sky;tilt=right;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t63",
+        "identity": "object=globe;body=plum;tilt=upright;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t64",
+        "identity": "object=globe;body=snow;tilt=upright;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t65",
+        "identity": "object=globe;body=ink;tilt=upright;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t66",
+        "identity": "object=globe;body=tomato;tilt=left;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t67",
+        "identity": "object=globe;body=amber;tilt=left;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t68",
+        "identity": "object=globe;body=sky;tilt=left;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t69",
+        "identity": "object=globe;body=plum;tilt=right;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t70",
+        "identity": "object=globe;body=snow;tilt=right;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t71",
+        "identity": "object=globe;body=ink;tilt=right;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t72",
+        "identity": "object=database;body=tomato;tilt=upright;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t73",
+        "identity": "object=database;body=amber;tilt=upright;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t74",
+        "identity": "object=database;body=sky;tilt=upright;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t75",
+        "identity": "object=database;body=plum;tilt=left;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t76",
+        "identity": "object=database;body=snow;tilt=left;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t77",
+        "identity": "object=database;body=ink;tilt=left;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t78",
+        "identity": "object=database;body=tomato;tilt=right;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t79",
+        "identity": "object=database;body=amber;tilt=right;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t80",
+        "identity": "object=database;body=sky;tilt=right;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t81",
+        "identity": "object=clock;body=plum;tilt=upright;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t82",
+        "identity": "object=clock;body=snow;tilt=upright;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t83",
+        "identity": "object=clock;body=ink;tilt=upright;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t84",
+        "identity": "object=clock;body=tomato;tilt=left;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t85",
+        "identity": "object=clock;body=amber;tilt=left;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t86",
+        "identity": "object=clock;body=sky;tilt=left;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t87",
+        "identity": "object=clock;body=plum;tilt=right;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t88",
+        "identity": "object=clock;body=snow;tilt=right;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t89",
+        "identity": "object=clock;body=ink;tilt=right;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t90",
+        "identity": "object=envelope;body=tomato;tilt=upright;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t91",
+        "identity": "object=envelope;body=amber;tilt=upright;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t92",
+        "identity": "object=envelope;body=sky;tilt=upright;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t93",
+        "identity": "object=envelope;body=plum;tilt=left;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t94",
+        "identity": "object=envelope;body=snow;tilt=left;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t95",
+        "identity": "object=envelope;body=ink;tilt=left;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t96",
+        "identity": "object=envelope;body=tomato;tilt=right;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t97",
+        "identity": "object=envelope;body=amber;tilt=right;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t98",
+        "identity": "object=envelope;body=sky;tilt=right;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t99",
+        "identity": "object=bulb;body=plum;tilt=upright;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t100",
+        "identity": "object=bulb;body=snow;tilt=upright;tag=none",
+        "group": "yellow"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t101",
+        "identity": "object=bulb;body=ink;tilt=upright;tag=dot",
+        "group": "purple"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t102",
+        "identity": "object=bulb;body=tomato;tilt=left;tag=star",
+        "group": "none"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t103",
+        "identity": "object=bulb;body=amber;tilt=left;tag=heart",
+        "group": "team-y"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t104",
+        "identity": "object=bulb;body=sky;tilt=left;tag=none",
+        "group": "blue"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t105",
+        "identity": "object=bulb;body=plum;tilt=right;tag=dot",
+        "group": "gold"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "t106",
+        "identity": "object=bulb;body=snow;tilt=right;tag=star",
+        "group": "green"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "t107",
+        "identity": "object=bulb;body=ink;tilt=right;tag=heart",
+        "group": "pink"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "free"
+      },
+      {
+        "detail": 2
+      }
+    ]
+  ],
+  "hashes": [
+    "f77d34ef281ae057913132bf7b66c2953215270d498d691faea581a1aa3c6609",
+    "7c429ce1726971b58dcf3bd348c5aea31c2806717a53e28b7719953b8e65f6f3",
+    "eb1f4f2c880b91674dcd681f6ceae9c56ecc9e05a0d7373a13d219a112b9eb8a",
+    "efe45ba8f787f43ba3a991b642eb693ba3e5cebdb338a852847061d12cafad79",
+    "26dcbe50934a92ecd6eb4de547177a9ce743b9529d74b4f9460ffe5a70b13786",
+    "afb5fdf24b093162fde0b2f5d57d34c4a0741e66131d36232ad5dfb41ca0ba11",
+    "84e954bc92d17f9ec57edfe213e25292e9540a281da37ff9f3072df5c2d14834",
+    "8d57796551d6ec5eb098addd0e2151b1dac2c5a2e130a1c28458993942b59da2",
+    "ff2389358e763fbbbf5572ca942b5793f9e96fc90687a94df48c67423e2d48e4",
+    "e6747991d5183a11e84a943e4264611037f0e03bce355e4b176b19dd1ae81b80",
+    "b24182904c7905c8afe51e20053052de76b990bc93e9ed3fbe38ca0b7b850302",
+    "84c1f241787741e74a1112fada26a95cee6ede0e8ae1f453a742507d5fb2d8d5",
+    "15cc8f2baf9aae5902c16140ef64d8829cd3004bbda678cad3d7b41c4e20ded5",
+    "9761a6d2138274e73e023a30b2cc127402793a5f38cb8f82404072dc7e539530",
+    "e24e76ba9b458fe6f95dfe4f4eefebedc66284e5c14a6cada4717a49b46d621e",
+    "e6b9ca82f2130622b3493ed58123aa5224b72380a96e53800c88da6528faf178",
+    "8b04ec313d09058fb0a9dc4936835923f52997b3d27a682d5056b180a73df407",
+    "8fdf60dd3e0dd607a4c542cac31fe28c462acf8a07d142ab15a3b5c4331b50a4",
+    "e18b1ff02f1948e786f89e189091286c857b5ea384d922815dcd23f095308457",
+    "f5633a67896506742a6c24c576791463675bdbefce117c73a087d1aab25b6b9e",
+    "575d4ec47ee456febdaf6634d9e913dfd3c23f931c6bb4259e06e0da8fbd47a7",
+    "8f4b1ff9924d4e26c976f0ac17fa26b3c8ae1a31c9c76aa3ce2f89a1e9755581",
+    "941b3813f8202aaea2b9babe284822bb7a706cb3a1d35abb57d35334d073a1d4",
+    "5069d27da4ec07f42200399897e581b179906eab273a50956ac3eea2e67b3de4",
+    "61c516b5ebb3c3332c6d9d2d987a7750f2a5df4ea3c40772053d2780d41f84ae",
+    "3e45ab645e50f820fc98b5d8bb275433a947f692050f57ec542d96efc625e8ec",
+    "1d23f0dee9084f2a30348be81fa42a4c5e39de052c7d4b2a73223b3c52a02f93",
+    "753cfcc885db5ecadc20e405a8fc79fde6e4353412cbec7163bf59770121809d",
+    "855326d4c6bcfa08e81a05c25d044dc7e56011239d7cabb6dd2d3ce82bb202f4",
+    "7d3d0eb8a7da829bc32206871b43085ba21192041da23a12d80c86b3b1f41914",
+    "8bbe4cff76fcbf4d1c1b621268d69ddf2ecc12a1c70cf5c51d9cb8bf6201e0d0",
+    "67108171463bbdca3b40f1cb167c2f731ef4ad795bbdb4dac188c23c47fa5092",
+    "fc94ec77ed7583297e2d22ff06dd67c8634c41f20ef8a38f8ea788bd6ee1e171",
+    "93608aac9f04b8ce25b92b4b8b3d27ddafbff386949e29354f9c8c5f3319733b",
+    "5cf20a5be3f59e5a1b430fd687db56b91e82991cd2757800884b97430d9b61fb",
+    "9f4c29bb35bf0c0a7a7f6c2a79143afc0f0894cd0863cefc1ff971812144dd91",
+    "585212e2855681378e489f3d260661a43e8efe8aa4346c8d8e451055fa363d6e",
+    "4c9b8683add9a5373b9dd82581de459cf805a52b75c3038bb627ebc4aeda97f5",
+    "97cae2e15d8ae4b31ba5a817c5fb9388e4c8d3a721e02b3ddd966e80ce3b0059",
+    "06bc44c8535bcdf938ccc2b1e49cc23aa3c7584b98e1ec2edc34bfebf372fcbf",
+    "1e8468334440406eb9965360c55c42ac00ff335f5d1589ef1d704c2c37f2f28f",
+    "2679a16e8394e76f581ccb0da5d374d2d786ddf5b5ee5776bf5b918ccf784c09",
+    "2411b65871a9b856a70b82653161bf31846a5ae678daa087b7603facf18113a4",
+    "667e5ae71b3dbb11f5d50b0a98ad8f6ced741eaeb632a288ab8f29217fbe776b",
+    "35872440ad5cb7d1cd417c4cc398b44b9562f3e44046b72fbad5fd7aa0c30086",
+    "040a75f8069abbc3e005fc1f6718c2ef637ef9141afdbddc78d75f7305d51a45",
+    "499aaca29407814b8cb994bb176e433bb46cc065feb52e97dc4de4c835a36063",
+    "c74186d508f0707beae6763cea735423469b2c39afe13ae62b491b9cbee5b55d",
+    "1361ac36433dd2c8fcfc8ad5df530b2ee972c4f0ab42cdd5ed445db9462dea30",
+    "efe34ec7c10c49bef54d75cbaf07afc2ee9d4443460e920f5a97aad51ee665bb",
+    "780cbcd473872021e8d4fc95d5b228af110dbdeffb46b2e9812fc8d7a2478681",
+    "ec798ecf7b04f88780caa9392f086b79ff139a7fc5fe4a5e2589ada51101001e",
+    "3c1f5dd26bc557110e9080132ea81e75644019e6c27c2118d88e9c218addf9b4",
+    "55e94f1ade999b551c334cc03b25deb418a3c038b2f1c4413aa53bccc0f09de1",
+    "0dcb5bf82a01ae8ed9a30a99ef2fe98fb8d27d43d0fa3f4cf1452ba56b8810b0",
+    "7ed8f47a5b08bbafc16bf2cff4c9771084a3c3810406542df2fffa96e3f73e7a",
+    "e95368d7b5c053d02326c90b5df391ff3c25a18f463329a1f90816949d6b40e7",
+    "20d5f4c5681983f680bd890e81380e632f6e1f5c8b5d93fc1c1732550f63b804",
+    "3ef413e30ef16752b70a60072345b166f81cf1bab00d9f4719f4f0c2de0be4a4",
+    "f185c3d06002fab5d26832196337d5ab6ea99530690cb6b059eb764e4682e467",
+    "35a5d759d71c43aa9a7ab3c52f7684faac7ce58ba9f61991d1ff0b657be7520f",
+    "30a76023d57bc19079edc4d084c40ca1a267eb0dc28a494fc8ef74f0b6410070",
+    "1434151b8313b0be3cb1580133bbeddff9a444818121b8f28001c39e17e61844",
+    "96a66606ae3d0e9f93910f35c7da3cf652cb24013d36d6af762783e625a27f3a",
+    "99b9028018f9146bc19af236d4d874a63a7e1e8cd82b0a9d55b9925f172d6f63",
+    "a2fa3d53a9869779a73c1ffc705eb1030b158579c06cc0794577f1f44db1e68b",
+    "3986a8ea56476c283853f975c5258dba5276f45ad05e15f56660a8bf6c5d2782",
+    "552f03414dc887c126bc277a124d90fc3441085a96510c3d3d817014aad5eb86",
+    "24172e98077ef56b02a3b884a3246eb894e9c89d376c4374d40f54dd5782a8c7",
+    "b30908f993656b8c06381ef778b2a031296e8156ea6f0e89e89fdf36b1739f9d",
+    "4f5075ff96d5d25ae5a1e1c8b35b4b2e6f53b62bfaf3963dd2eb1b9aaf48721d",
+    "e45786ad53fc1549b0d58d5ed08a053eb3701505eda6e241341c63896950bc11",
+    "d5bd3da0ff6164a81783481587215d154ce2c8868c745e509b07f290d18005a3",
+    "65f13de38fd02b2b4eeecaf454adc1f917cee48476bf7051e2ce537e7ce63cf1",
+    "59f473d7b58c732bd15710cda289b3b191fb767e896662d342d52aa68f25e414",
+    "ef5efcd19571a09b5441723d9890b7154e97389cbf0ab30160630020fe8f0666",
+    "129022b805fc6c3a043c891cb76e46cf5e8535046617961cc0fb4e5ba262fdba",
+    "e77299021f7754f766840741c5ca0f0f93f04e0382891e3838a612e03cddd2b9",
+    "aba9b9d0c63700f481bc454e1f936ffe45939fe0be05793d443b4d667b17a8e1",
+    "25e044339417be9b3619fa2071ccb03ff48a1f934fa487047f385f1867b5fa19",
+    "d1533b3153abae51f95d3f0f834274cacc525d42cbd918bf28aa5b2b51906bd8",
+    "e8627f77047058ee51bca4a031a2f1bd7478242dafc9bff06e0b30b630334b56",
+    "0985e09492c9ef040dfa1de0daa66cb55dba3f8650dc1561134cb7e1c6cc0c8f",
+    "bc97edda4056e53565be4877540ff4512eb1acb56035f6cd032d37e9665c5319",
+    "2ff7c42d8d402fff45fafbe4e08ed61551db0cd45fffb9b063d99a36aa0573c4",
+    "68228bbb74976c3d3d8b0f4403483af44b8d003a2e19370992f87ef208cbc1d1",
+    "a2445188e6fcc68d86fb84d5a656abc3734609aa62bbc3b081019b6a8d3cf086",
+    "023b79e87a4961bce02e596db1e886fdd959589ac663af3d395e49343f48c729",
+    "940f75191ff7ceb1b57643df1206da8421311e4bc4ff34c70fbcb96e8e4c2f07",
+    "7fc18103c1746e46328e8c1a9b9b44ec9e6f89d3181bddd5b016de354210627f",
+    "b5968ffb3a7545a058f2bfe46c8a3828b9a45604f495d567aa550ae58c2f5e94",
+    "2b90977c36eb15f60fbb6c72a4447f27f4a1b82e870ba5417da9791999de43f0",
+    "487543d9ecef840ade21f03729143f8be3060d70d7e0b8dabfaee62ea7dce9b6",
+    "ae0cffbba69cc52f69b5cb1e3bd7df1a6bd3dc54d5d6ab3faca07d898920ae4e",
+    "1c46084263570410758c83f561942c56fa2c7701549db47e3e657267c3744ad4",
+    "eafe6654b4f81ddaeec66133e56eedc31ee2b3e6b6abc026027e8fcbcbd050b9",
+    "9e063257d72808bb6f161a29f6630db0f459efb113a8a22578e059a9bdd35225",
+    "61752a4e0e164ce5f0dfd0d342f26152753a38947d7a6ff0fa7fa78001dace1b",
+    "a892596f89a23cda80498b23a58ff45e5536bfa20166a2d366d6d4c3526f8504",
+    "efc1392e19cfa9e23e4d9e2719b2f2f1f26bf745242bd1441d38108b5eabfc30",
+    "8deae0889a6ecfe5bdb6ad32355567bb34604e89cd68213e994d056c4872b5e5",
+    "1718cb11aefbf67c6685452aec7fc7d82451a7e348280b8e08ffdff90cbd5f64",
+    "82720b2fd8d2f535228fcf9896b49b35f11f47d4f281f00cabe271afcac1a616",
+    "52615b955c30296b243371300d64905d23a625d10d773e3008a68628aad8d40f",
+    "e8f45867b17a41c6172a80823dd4a85e43bc8757a8aefee3644a3efed106c66b",
+    "15decfea87240773f65a48b9231493076c9cf60b9f22573447208a275c3f6895",
+    "199a839804fb2f64f40925e3165ae771788b8875cf3961b64ecf70886d96bf91",
+    "64a3f47a84aaa562b428d1359723e3e76ed55efd3b40bb0e3ce6afd9665a519b",
+    "ec910ebf2838b8f12375551440b77db82d8cf0794cecf91ec6c55a24554725b2"
+  ]
+}

@@ -62,16 +62,22 @@
       "standaloneGzipBytes": 819
     },
     "buildings@1": {
-      "minBytes": 9447,
-      "gzipBytes": 4060,
-      "brotliBytes": 3691,
-      "standaloneGzipBytes": 4605
+      "minBytes": 9451,
+      "gzipBytes": 4066,
+      "brotliBytes": 3705,
+      "standaloneGzipBytes": 4611
+    },
+    "objects@1": {
+      "minBytes": 7076,
+      "gzipBytes": 3053,
+      "brotliBytes": 2757,
+      "standaloneGzipBytes": 3557
     },
     "people@1": {
       "minBytes": 10746,
-      "gzipBytes": 4418,
-      "brotliBytes": 3981,
-      "standaloneGzipBytes": 4960
+      "gzipBytes": 4417,
+      "brotliBytes": 3964,
+      "standaloneGzipBytes": 4957
     },
     "screenshot@1": {
       "minBytes": 4992,
@@ -114,7 +120,7 @@
     "identity": {
       "minBytes": 6908,
       "gzipBytes": 3199,
-      "brotliBytes": 2869
+      "brotliBytes": 2872
     }
   }
 }

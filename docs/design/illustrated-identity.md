@@ -45,7 +45,7 @@ The kernel (`src/index.ts`) does not change.
 1. `sigilsmith/identity` (done in this branch: channels, distance, assign, capacity, report, tests).
 2. Art direction (visual-design options, then a choice), then `src/kit/` and `people@1` with an in-house flat-colour kit.
 3. Builder operation: `identity` (assigns, writes the registry with `write`, and reports distinctness and capacity); the contact sheet is `preview`. Done in 0.6.0, with `people@1` and `buildings@1`.
-4. `buildings@1` (floors × bays, size class, sign), `objects@1` (framed icons; vendored Fluent Emoji subset as fallback).
+4. `buildings@1` (floors × bays, size class, sign), done in 0.6.0. `objects@1`, done in 0.7.0: twelve objects drawn in-house in the sticker style (no vendored emoji, so one style across the three), on a rounded-square plate; identity is object, body colour, tilt and a tag from 48 px. A tool's kind can fix the object through `IdentityKind.fixedOf` (assignment's `fixed`), which costs a channel: at 24 px about 3 tools per kind keep two clear differences. The drawing helpers the sticker generators share live in `src/extras/_shared/sticker.ts` (frozen with them).
 5. `markCustom` and its check.
 
 ## Open questions
