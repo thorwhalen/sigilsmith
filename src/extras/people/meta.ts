@@ -21,7 +21,9 @@ export const TOPS = { navy: '#1F2A44', periwinkle: '#7486B7', olive: '#7D6C29', 
 export const SKINS = { s1: '#F7DCCB', s2: '#EFC3A4', s3: '#E0A985', s4: '#C98E66', s5: '#AD7450', s6: '#8C5A3C', s7: '#6B432D', s8: '#4A2E21' } as const;
 export const FACES = ['oval', 'round', 'square'] as const;
 /**
- * Group colours, in prefix order: adding a group never recolours the earlier ones.
+ * Group colours, in prefix order: the builder gives them first seen first, so a new group never
+ * recolours an earlier one. Frozen: a name not in this table is hashed onto it, and `all`
+ * draws one arc per entry, so the table never changes within a major.
  * Worst-case ΔEOK 0.145 across normal, deutan and protan vision.
  */
 export const GROUPS = { blue: '#4A4AE0', gold: '#DCA828', green: '#009059', pink: '#F45FBA', yellow: '#FBE000', purple: '#633086' } as const;
@@ -58,7 +60,11 @@ export const meta: GeneratorMeta<PeopleParams> = {
   defaultInputs: ['$key', { field: 'identity', as: 'identity' }, { field: 'group', as: 'group' }, { field: 'groups', as: 'also' }, { field: 'role', as: 'role' }],
 };
 
-/** What the identity tools (`sigilsmith/identity`) need to keep a population of people distinct. */
+/**
+ * Identity channels come first and draw in this order (`candidate`, `maximin@1`), so the
+ * order is frozen: a new identity channel, or a reordering, is a new major. Encode channels
+ * after them only describe meaning for the identity tools and draw nothing.
+ */
 export const PEOPLE_CHANNELS: readonly Channel[] = [
   { name: 'hair', kind: 'category', levels: HAIRS, role: 'identity', weight: 5 },
   { name: 'hairColour', kind: 'colour', levels: Object.keys(HAIR_COLOURS), colours: Object.values(HAIR_COLOURS), role: 'identity', weight: 3 },

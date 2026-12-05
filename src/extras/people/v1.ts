@@ -142,7 +142,21 @@ function groupOf(name: string): Group | undefined {
   if (!name || name === 'none' || name === 'all') return undefined;
   return GROUP_NAMES[hash32(`group\u0000${name}`) % GROUP_NAMES.length]!;
 }
-const listOf = (v: string | undefined) => (v ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+/** A comma-separated list, or a JSON list (how an array field reaches a generator). */
+function listOf(v: string | undefined): string[] {
+  const s = (v ?? '').trim();
+  if (s.startsWith('[')) {
+    try {
+      const a: unknown = JSON.parse(s);
+      if (Array.isArray(a)) return a.map((x) => String(x).trim()).filter(Boolean);
+    } catch {
+      /* not JSON: read as a comma-separated list */
+    }
+  }
+  return s.split(',').map((x) => x.trim()).filter(Boolean);
+}
+/** Identity channels only: they come first in the table and draw in its order (see meta). */
+const IDENTITY_CHANNELS = PEOPLE_CHANNELS.filter((c) => c.role === 'identity');
 
 /** White die-cut contour: the figure once more beneath itself, every fill and stroke white, strokes widened. */
 function stickerize(body: string, halo: number): string {
@@ -159,7 +173,7 @@ const people: GeneratorModule<PeopleParams> = {
   render({ fields, seed, params }) {
     const tier = params.detail === 3 ? 3 : params.detail === 2 ? 2 : 1;
     // Identity: the assigned code, completed from the key (the identity tools' first candidate).
-    const drawn = candidate(fields.key ?? seed, 0, PEOPLE_CHANNELS);
+    const drawn = candidate(fields.key ?? seed, 0, IDENTITY_CHANNELS);
     const code = parseCode(fields.identity);
     const get = (k: string) => (typeof code[k] === 'string' ? code[k] : drawn[k]);
     const hair = pickOf(HAIRS, get('hair'), 'crop');
@@ -229,8 +243,10 @@ const people: GeneratorModule<PeopleParams> = {
     const arcs = everywhere ? GROUP_NAMES.map((g, i) => [ALL_ARCS[i]!, g] as const) : others.slice(0, tier === 1 ? 3 : 5).map((g, i) => [OTHER_ARCS[i]!, g] as const);
     for (const [d, g] of arcs) out += `<path d="${d}" fill="none" stroke="${WHITE}" stroke-width="6.4"/><path d="${d}" fill="none" stroke="${GROUPS[g]}" stroke-width="4.2"/>`;
     const halo = tier === 3 ? 5.6 : HALO;
-    out += `<clipPath id="sgs-people-figure"><circle cx="32" cy="32" r="${FIGURE_R}"/></clipPath>`;
-    out += `<g clip-path="url(#sgs-people-figure)"><g transform="${FIGURE}">${stickerize(body, halo)}</g></g>`;
+    // A clip id unique to the drawing, so several inline sigils on one page never share one.
+    const clip = `sgs-p${hash32(body).toString(36)}`;
+    out += `<clipPath id="${clip}"><circle cx="32" cy="32" r="${FIGURE_R}"/></clipPath>`;
+    out += `<g clip-path="url(#${clip})"><g transform="${FIGURE}">${stickerize(body, halo)}</g></g>`;
     out += `<circle cx="32" cy="32" r="${FIGURE_R}" fill="none" stroke="${WHITE}" stroke-width="1.4"/>`;
     if (role !== 'none') out += `<circle cx="8" cy="8" r="6.8" fill="${WHITE}" stroke="${INK}" stroke-width="0.8"/><path d="${ROLE_SHAPE[role]}" fill="${INK}"/>`;
     return svgImage(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${out}</svg>`);

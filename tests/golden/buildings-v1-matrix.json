@@ -1,0 +1,901 @@
+{
+  "cases": [
+    [
+      {
+        "key": "g0",
+        "identity": "roof=classic;wall=cream;width=narrow;extra=none",
+        "group": "blue",
+        "members": "1",
+        "name": "Ops"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "g1",
+        "identity": "roof=classic;wall=sand;width=medium;extra=flag",
+        "group": "gold",
+        "members": "1",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g2",
+        "identity": "roof=classic;wall=stone;width=wide;extra=tree",
+        "group": "green",
+        "members": "1",
+        "name": "R&D"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g3",
+        "identity": "roof=modern;wall=brick;width=narrow;extra=lamp",
+        "group": "pink",
+        "members": "1",
+        "name": ""
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g4",
+        "identity": "roof=modern;wall=slate;width=medium;extra=none",
+        "group": "yellow",
+        "members": "1",
+        "name": "Ops"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g5",
+        "identity": "roof=modern;wall=sage;width=wide;extra=flag",
+        "group": "purple",
+        "members": "1",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g6",
+        "identity": "roof=fancy;wall=cream;width=narrow;extra=tree",
+        "group": "none",
+        "members": "1",
+        "name": "R&D"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g7",
+        "identity": "roof=fancy;wall=sand;width=medium;extra=lamp",
+        "group": "team-y",
+        "members": "1",
+        "name": ""
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "g8",
+        "identity": "roof=fancy;wall=stone;width=wide;extra=none",
+        "group": "blue",
+        "members": "1",
+        "name": "Ops"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g9",
+        "identity": "roof=classic;wall=brick;width=narrow;extra=flag",
+        "group": "gold",
+        "members": "6",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g10",
+        "identity": "roof=classic;wall=slate;width=medium;extra=tree",
+        "group": "green",
+        "members": "6",
+        "name": "R&D"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g11",
+        "identity": "roof=classic;wall=sage;width=wide;extra=lamp",
+        "group": "pink",
+        "members": "6",
+        "name": ""
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g12",
+        "identity": "roof=modern;wall=cream;width=narrow;extra=none",
+        "group": "yellow",
+        "members": "6",
+        "name": "Ops"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g13",
+        "identity": "roof=modern;wall=sand;width=medium;extra=flag",
+        "group": "purple",
+        "members": "6",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g14",
+        "identity": "roof=modern;wall=stone;width=wide;extra=tree",
+        "group": "none",
+        "members": "6",
+        "name": "R&D"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "g15",
+        "identity": "roof=fancy;wall=brick;width=narrow;extra=lamp",
+        "group": "team-y",
+        "members": "6",
+        "name": ""
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g16",
+        "identity": "roof=fancy;wall=slate;width=medium;extra=none",
+        "group": "blue",
+        "members": "6",
+        "name": "Ops"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g17",
+        "identity": "roof=fancy;wall=sage;width=wide;extra=flag",
+        "group": "gold",
+        "members": "6",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g18",
+        "identity": "roof=classic;wall=cream;width=narrow;extra=tree",
+        "group": "green",
+        "members": "12",
+        "name": "R&D"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g19",
+        "identity": "roof=classic;wall=sand;width=medium;extra=lamp",
+        "group": "pink",
+        "members": "12",
+        "name": ""
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g20",
+        "identity": "roof=classic;wall=stone;width=wide;extra=none",
+        "group": "yellow",
+        "members": "12",
+        "name": "Ops"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g21",
+        "identity": "roof=modern;wall=brick;width=narrow;extra=flag",
+        "group": "purple",
+        "members": "12",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "g22",
+        "identity": "roof=modern;wall=slate;width=medium;extra=tree",
+        "group": "none",
+        "members": "12",
+        "name": "R&D"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g23",
+        "identity": "roof=modern;wall=sage;width=wide;extra=lamp",
+        "group": "team-y",
+        "members": "12",
+        "name": ""
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g24",
+        "identity": "roof=fancy;wall=cream;width=narrow;extra=none",
+        "group": "blue",
+        "members": "12",
+        "name": "Ops"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g25",
+        "identity": "roof=fancy;wall=sand;width=medium;extra=flag",
+        "group": "gold",
+        "members": "12",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g26",
+        "identity": "roof=fancy;wall=stone;width=wide;extra=tree",
+        "group": "green",
+        "members": "12",
+        "name": "R&D"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g27",
+        "identity": "roof=classic;wall=brick;width=narrow;extra=lamp",
+        "group": "pink",
+        "members": "20",
+        "name": ""
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g28",
+        "identity": "roof=classic;wall=slate;width=medium;extra=none",
+        "group": "yellow",
+        "members": "20",
+        "name": "Ops"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "g29",
+        "identity": "roof=classic;wall=sage;width=wide;extra=flag",
+        "group": "purple",
+        "members": "20",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g30",
+        "identity": "roof=modern;wall=cream;width=narrow;extra=tree",
+        "group": "none",
+        "members": "20",
+        "name": "R&D"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g31",
+        "identity": "roof=modern;wall=sand;width=medium;extra=lamp",
+        "group": "team-y",
+        "members": "20",
+        "name": ""
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g32",
+        "identity": "roof=modern;wall=stone;width=wide;extra=none",
+        "group": "blue",
+        "members": "20",
+        "name": "Ops"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g33",
+        "identity": "roof=fancy;wall=brick;width=narrow;extra=flag",
+        "group": "gold",
+        "members": "20",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g34",
+        "identity": "roof=fancy;wall=slate;width=medium;extra=tree",
+        "group": "green",
+        "members": "20",
+        "name": "R&D"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g35",
+        "identity": "roof=fancy;wall=sage;width=wide;extra=lamp",
+        "group": "pink",
+        "members": "20",
+        "name": ""
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "g36",
+        "identity": "roof=classic;wall=cream;width=narrow;extra=none",
+        "group": "yellow",
+        "members": "29",
+        "name": "Ops"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g37",
+        "identity": "roof=classic;wall=sand;width=medium;extra=flag",
+        "group": "purple",
+        "members": "29",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g38",
+        "identity": "roof=classic;wall=stone;width=wide;extra=tree",
+        "group": "none",
+        "members": "29",
+        "name": "R&D"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g39",
+        "identity": "roof=modern;wall=brick;width=narrow;extra=lamp",
+        "group": "team-y",
+        "members": "29",
+        "name": ""
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g40",
+        "identity": "roof=modern;wall=slate;width=medium;extra=none",
+        "group": "blue",
+        "members": "29",
+        "name": "Ops"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g41",
+        "identity": "roof=modern;wall=sage;width=wide;extra=flag",
+        "group": "gold",
+        "members": "29",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g42",
+        "identity": "roof=fancy;wall=cream;width=narrow;extra=tree",
+        "group": "green",
+        "members": "29",
+        "name": "R&D"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "g43",
+        "identity": "roof=fancy;wall=sand;width=medium;extra=lamp",
+        "group": "pink",
+        "members": "29",
+        "name": ""
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g44",
+        "identity": "roof=fancy;wall=stone;width=wide;extra=none",
+        "group": "yellow",
+        "members": "29",
+        "name": "Ops"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g45",
+        "identity": "roof=classic;wall=brick;width=narrow;extra=flag",
+        "group": "purple",
+        "members": "31",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g46",
+        "identity": "roof=classic;wall=slate;width=medium;extra=tree",
+        "group": "none",
+        "members": "31",
+        "name": "R&D"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g47",
+        "identity": "roof=classic;wall=sage;width=wide;extra=lamp",
+        "group": "team-y",
+        "members": "31",
+        "name": ""
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g48",
+        "identity": "roof=modern;wall=cream;width=narrow;extra=none",
+        "group": "blue",
+        "members": "31",
+        "name": "Ops"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g49",
+        "identity": "roof=modern;wall=sand;width=medium;extra=flag",
+        "group": "gold",
+        "members": "31",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "g50",
+        "identity": "roof=modern;wall=stone;width=wide;extra=tree",
+        "group": "green",
+        "members": "31",
+        "name": "R&D"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g51",
+        "identity": "roof=fancy;wall=brick;width=narrow;extra=lamp",
+        "group": "pink",
+        "members": "31",
+        "name": ""
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g52",
+        "identity": "roof=fancy;wall=slate;width=medium;extra=none",
+        "group": "yellow",
+        "members": "31",
+        "name": "Ops"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g53",
+        "identity": "roof=fancy;wall=sage;width=wide;extra=flag",
+        "group": "purple",
+        "members": "31",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g54",
+        "identity": "roof=classic;wall=cream;width=narrow;extra=tree",
+        "group": "none",
+        "members": "120",
+        "name": "R&D"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g55",
+        "identity": "roof=classic;wall=sand;width=medium;extra=lamp",
+        "group": "team-y",
+        "members": "120",
+        "name": ""
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g56",
+        "identity": "roof=classic;wall=stone;width=wide;extra=none",
+        "group": "blue",
+        "members": "120",
+        "name": "Ops"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "g57",
+        "identity": "roof=modern;wall=brick;width=narrow;extra=flag",
+        "group": "gold",
+        "members": "120",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g58",
+        "identity": "roof=modern;wall=slate;width=medium;extra=tree",
+        "group": "green",
+        "members": "120",
+        "name": "R&D"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g59",
+        "identity": "roof=modern;wall=sage;width=wide;extra=lamp",
+        "group": "pink",
+        "members": "120",
+        "name": ""
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g60",
+        "identity": "roof=fancy;wall=cream;width=narrow;extra=none",
+        "group": "yellow",
+        "members": "120",
+        "name": "Ops"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g61",
+        "identity": "roof=fancy;wall=sand;width=medium;extra=flag",
+        "group": "purple",
+        "members": "120",
+        "name": "Research Lab"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "g62",
+        "identity": "roof=fancy;wall=stone;width=wide;extra=tree",
+        "group": "none",
+        "members": "120",
+        "name": "R&D"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "p",
+        "members": "12"
+      },
+      {
+        "detail": 1,
+        "shopFrom": 2,
+        "officeFrom": 3,
+        "towerFrom": 4
+      }
+    ]
+  ],
+  "hashes": [
+    "c357eae8795d60d6e738ce50500a8903fafab72839aacc08eb14628a684a6d3b",
+    "ec38cec8d3a89ffee0f183a5c7b2f8ea9d4cc31bfa94109468d7005b2f1a8203",
+    "d7186ca13ef5041f4d4d008cc0392c8f4ae87a72435ee94a7733df49c549850d",
+    "3bc03a4d02f1d8915e5dd91dd959c9e0345cb2a64d183c86d16f71cb217f3ad8",
+    "575368e3e37fba8dde0458ceb67d52d6beff5e8b02525d4dea44862fe416a909",
+    "c74eb0e1a2eb35dd457f12b43c34f490303ef3f0a3f7dbaf8feb1a48b6ed8794",
+    "b0a153f45afed96b98facc2ac229d3757d8f9c897e01005cdd35ae8d834210ee",
+    "cd0c20ab00274792b313c168e459a44a3e17e9503fc0c1a9f20ad0a9bb3f4cee",
+    "f9a8f059156e28c7f147bd864f3da11d535dfc392dab9ed1b0abf2fe5969828f",
+    "a4f81833f3e4b66ecd0c60ec51ccc0630c2b477d54ea47c439872d2f64625d7c",
+    "3904fa6c43f0799687f25c2ecdbe8ddf912dab6084f72f3e1fd164fadcd7f6a1",
+    "76c7d40c64dce20cacaf88b0baf9bedf10bb41d7e161efba13ae7c1e07455c2e",
+    "c1b111454420560e4c3e821be6005af6c20db71d9e40efa32cd9fa1e009627f8",
+    "163d987920e247226039bc713ece4e358f7650d6de56f45eaa60bca99f1ef37b",
+    "769c5330f564e70fc9c314ca89363ae9be3bd058e1fc229c69bbeb402c207bc5",
+    "94b80a4367f9467817b89fc691a892847600d131309ed9aadf852d6bfd0d301b",
+    "7b6d9cb58c65329c53ab7d6c5d8bc6779cf327db7bc825bf8408f26a20d057d1",
+    "524bb055e67a390708c082b835a12d7b362120b23f52137479640dda8b20341d",
+    "02199cd7a06fe057eff34a780cc54e6038f7c51695d0dc9738cacb936254a34d",
+    "8f3a2399088b32bb37fe6e17737e681dcb09d511fd17947ceb17e765c1f88ffa",
+    "8ca27ff603ddc9850ef457c93aa4f25ac387287150a0ce53c36c7a6fbbf0e830",
+    "14fd999d4723d94fcc016d3e3f4c2178831a1d9099fd96ee5374a9b7b9ac8f04",
+    "b680028f4b45baa57a0bca80c21e92de23b5b5fb4c9c5f3f2393ff17bf751e8e",
+    "eafae99f604360e9bb47a46e8c7dfd9ba623ba92b097e96d08363ce312b6ea89",
+    "ad481fed9c42631f0fd7e36d010c410c53a1e4f497ea91549cb53a6c2ef205c5",
+    "f72e236e2eb4d3ef71d64c0d17e7cd45c21626e197f18a06b387113c7faaf950",
+    "4c3becdd4ea9375ac13509ec76eab5c84f640f13f6e6566049180d1a5c559ecd",
+    "ff6b491fbbe68bbf6d0f144be6b8b6a5060a7ffeab710d2a5b08c73dcdb9349d",
+    "258dc3bbdb20d3e207d758fede9cf6e7d7d0093b6edb114128aeccc75fb334be",
+    "b1438a0c913f8a9435ad23d8277f3bb818a83e1af0344bc0644778b9235145e8",
+    "1a1638c74e69fd4394c79427dbe4a51722560194ff96cd682b89be615ed0ceb6",
+    "30da60eee88ac0d88ca0dc423c15ea0438557e1742e7d450d1facafbefb3b747",
+    "fda0feeb55ff6601343800715afbf2fccf2af66ec429724b47e3309897a25b07",
+    "748dce13167043026a91a52dcd03ca9b0db2b2e2bfc78a5c5bc8b669dbe669b1",
+    "6650d2588756738d77b826943aa037ec15d174707b1bb7801242c29c7c7fe414",
+    "130330a5093543f0b732fe1ee7306cedc70304844ae48ab2dab8f9bf422f103d",
+    "2c9a05fadd66be4a7ce4eee6d0d8f1593d86f4557e6ccacc7a68bcc50d0eca92",
+    "6b1ad07d6cb76b318f1cfd204e92c122e34c1dfac8ec11fe4061b14a591178be",
+    "d99b537e7f553ae99f2fff62096ac63abce8a7abe59c28851d58ef9813452f6d",
+    "3bee874c613b8f7ffcccf7e038bc6cab16e1fa31d0fcf101c7f4706a8cd30fa0",
+    "d076d0c09c5d1d044de664d77ad40a25dcde97eb9f902fe538644f6c41407cd2",
+    "a9518cedc38da0fc5f0020fc528409c8856dc24e5c0d53d0bc4fff54065e88e7",
+    "d520fd661c22da76a0fbb0beba6b4e276ae799d73eb4b1a485b97057a994ef48",
+    "ffaa49b9addbfa977895e7c0fefb1da9aa6cbc825852bb41c083e1e12fa11013",
+    "f48b00cdf205879b61e326e2f4ac6171b7982fc9b401906358b7e2081324c7a7",
+    "2d357933da0f345ca1df07063087802ab8f52158024da4eee717176ad1796c64",
+    "289e48f39248e18cd5bae841cef4e828ec567e9a9b1ce9b5c252f7947a28dea1",
+    "a07fa826c9ce4dda1a14bff82b8975d83508145f947f8441529b91ff2434306d",
+    "b7abbb4ed4984e145cbf9c6fae3bedd7a8919c67586186454135d97aeb1b6f00",
+    "bb54ba52aea89bc3378e62e988db97f2dc443b9e194a6384c69b40423d7f126e",
+    "b92be9d3f344f35b24eb83e5c1202ed6db7fabae79f73d0dc5709fcf8b1d53a5",
+    "2ddb66f2a9f74c31bd5bc309015d8f46b6833b4bfe82c4aca77e11b90ca2b7f0",
+    "0df49a095843f7ea62661353a356dba0936c796eeb3b369681c4619496b7c485",
+    "e66ab8378cc26dd9b11ae3b86224af046f8fd58048482cbac74f78446131e861",
+    "4b54686fbb84fb6a022f6ef0adf5981dd70cdeb5597868bfa8c0c6298688ee04",
+    "6386504b8f84892c2a66a13a60064e616d9f43f2c0b7da0a103d9e4145acfcb0",
+    "222e20c76e1bb518b47695acdf2dff5cfc4c993be68ed31cdc7c824eb3fc3a04",
+    "2014c0dd9db51a6a00c2062ac7a60e4e8231b686be2bcf1d0eb9c6cec57ade1f",
+    "fbb72baffe0f81f1926283b7f18f54f9d4bc3165302ed67734b1c05e24690244",
+    "02c80111b4b349ce7956639d3444f87aea01b6cfba7c160c11c48170461e4140",
+    "56a6d1f7740b7ad93e1856ac6070fbb6c9efc3e8dca1e368587551f90a704155",
+    "4c837affd1146a0017534307b4b5355f6bbf053f6437542655d3e43d90681b1d",
+    "430e9b1e21b6c28f1b4516afdc44223384e1019c8e8b9b1be9e002f14459ea7d",
+    "c090f29a47b97f462da20043a8d2417ef7d243386753bdcd0c69f334830dc80d"
+  ]
+}

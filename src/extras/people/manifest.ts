@@ -17,7 +17,7 @@ export default defineGeneratorManifest(
     style: 'illustrative', semanticLevel: 'metadata',
     sizeRange: { minPx: 24, maxPx: 256, basis: 'estimate' }, outputFormat: ['svg'],
     latency: { typicalMs: 0.1, basis: 'estimate' },
-    usage: 'Inputs `identity` (a code from `sigilsmith identity assign`), `group` (a group colour name, `all` or `none`), `groups` (others, comma-separated), `role`. Set `detail` per surface: 1 for lists (≤ 47 px), 2 for 48-95 px, 3 for 96 px and up.',
+    usage: 'Inputs `identity` (a code from `sigilsmith identity`), `group` (a group colour name, `all` or `none`), `groups` (others, comma-separated), `role`. Set `detail` per surface: 1 for lists (≤ 47 px), 2 for 48-95 px, 3 for 96 px and up.',
   },
   z.object({
     detail: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(mod.defaults.detail).describe('Level of detail: 1 for 47 px and below, 2 for 48-95 px, 3 for 96 px and up.'),

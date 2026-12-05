@@ -9,7 +9,7 @@ Cartoon people, buildings and objects that read at 24 to 128 px, drawn from decl
 | Layer | Where | Runs in | What it does |
 |---|---|---|---|
 | Identity maths | `src/identity/` → `sigilsmith/identity` | browser and Node, no dependencies | channels, distance, near-duplicates, maximin `assign`, `capacity`, `setReport` |
-| Kit renderer | `src/kit/` | browser and Node | renders a part kit (DiceBear-schema subset + `x-` sidecar) with sigilsmith's RNG; frozen like `svg.ts` once a kit generator ships |
+| Kit renderer | not built (see below) | browser and Node | planned: renders a part kit (DiceBear-schema subset + `x-` sidecar) with sigilsmith's RNG. v1 generators draw their own parts in code; a shared renderer earns its place when a second art style (another kit) arrives |
 | Generators | `src/extras/{people,buildings,objects}/` → `people@1`, `buildings@1`, `objects@1` | browser and Node, lazy subpaths | each declares its channels and draws from its kit |
 | Builder surface | `src/node/` operations (CLI and MCP) + `skills/sigilsmith/references/identity-sets.md` | Node | analyse a set of items, propose a mapping, assign and persist identities, report distinctness, render a contact sheet |
 
@@ -19,7 +19,7 @@ The kernel (`src/index.ts`) does not change.
 
 1. **The channel table** (per generator, in `meta.ts`): name, kind (`colour`, `category`, `ordinal`, `set`), levels, role (`identity` or `encode`), weight, `minPx`. Everything in the identity layer reads only this. A new generator plugs in by declaring one.
 2. **The kit** (per generator major): frozen part data. Another art style is another kit and another major, with the same renderer.
-3. **The assignment registry** (per app): a JSON file next to the config, `{ assigner, generator, entries: { <key>: { params, probe } } }`. The default store is that file; an app can keep the same records elsewhere. The registry is what makes "adding items never changes existing ones" true; rendering stays a pure function of stored params.
+3. **The assignment registry** (per app): a JSON file next to the config, `{ assigner, groups: { <group>: <colour> }, entries: { <generator ref>: { <key>: { identity, probe, ok? } } } }`, one file for every illustrated generator so a group has one colour on its building and on its members. Per generator, an `IDENTITY_KINDS` entry (`src/node/identity.ts`) says where an item's groups come from and which fields to hand the generator. The default store is that file; an app can keep the same records elsewhere. The registry is what makes "adding items never changes existing ones" true; rendering stays a pure function of stored params.
 4. **The mark** (custom images): a frozen `markCustom` wrapper applied wherever a display `src` is made for a `source: 'custom'` record, with no option to disable it. Default scope: user uploads only, not an app's own pictures (open question below).
 
 ## Channel roles (from the research)
@@ -44,7 +44,7 @@ The kernel (`src/index.ts`) does not change.
 
 1. `sigilsmith/identity` (done in this branch: channels, distance, assign, capacity, report, tests).
 2. Art direction (visual-design options, then a choice), then `src/kit/` and `people@1` with an in-house flat-colour kit.
-3. Builder operations: `identity assign` (writes the registry), `identity report`, and the contact sheet in `preview`.
+3. Builder operation: `identity` (assigns, writes the registry with `write`, and reports distinctness and capacity); the contact sheet is `preview`. Done in 0.6.0, with `people@1` and `buildings@1`.
 4. `buildings@1` (floors × bays, size class, sign), `objects@1` (framed icons; vendored Fluent Emoji subset as fallback).
 5. `markCustom` and its check.
 

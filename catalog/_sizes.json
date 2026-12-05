@@ -61,11 +61,17 @@
       "brotliBytes": 624,
       "standaloneGzipBytes": 819
     },
+    "buildings@1": {
+      "minBytes": 10558,
+      "gzipBytes": 4428,
+      "brotliBytes": 3984,
+      "standaloneGzipBytes": 4963
+    },
     "people@1": {
-      "minBytes": 9902,
-      "gzipBytes": 4111,
-      "brotliBytes": 3727,
-      "standaloneGzipBytes": 4639
+      "minBytes": 10707,
+      "gzipBytes": 4397,
+      "brotliBytes": 3956,
+      "standaloneGzipBytes": 4938
     },
     "screenshot@1": {
       "minBytes": 4992,

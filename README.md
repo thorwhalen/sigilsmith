@@ -34,7 +34,7 @@ sigilsmith is a *builder* package. You (or, more often, your coding agent) use i
 | `build [--accept]` | writes the wiring module and the lock |
 | `targets [--emit]` | favicon, Apple touch icon, manifest icons, og:image, Media Session art: files and snippets |
 | `check` | config, freshness, data drift, identity, determinism, budget, peers, bypass, target registration |
-| `identity` | distinct illustrated identities (people@1) for a population, kept in `sigilsmith.identities.json` |
+| `identity` | distinct illustrated identities (people@1, buildings@1) for a population, kept in `sigilsmith.identities.json` with one colour per group |
 | `adopt [--dirs src]` | finds an app's own thumbnail code (hand-rolled orbs and identicons, avatar libraries, hand-set lock-screen art) and per-item image URLs, with call sites, and returns the migration recipe |
 | `mcp` | the same operations as MCP tools over stdio (`claude mcp add sigilsmith -- npx sigilsmith mcp`); `preview` returns the sheet as an image |
 
@@ -52,7 +52,8 @@ sigilsmith is a *builder* package. You (or, more often, your coding agent) use i
 | `glyph@1` | geometric × metadata | ~2.1 kB | feature glyph: hue, shape, fill, rings, orbit, mark, tone and size are params a feature mapping drives |
 | `minidenticons@1` | geometric × hash | 695 B | adapter over the MIT `minidenticons` (peer, pinned 4.2.1) |
 | `screenshot@1` (extra) | illustrative × metadata | 2.3 kB | the item's key screenshot, cropped to the region that identifies it (`screenshotFocus`), with a sigil when there is none; `sigilsmith/extras/screenshot/v1`, [details](skills/sigilsmith/references/screenshot.md) |
-| `people@1` (extra) | illustrative × metadata | 4.1 kB | friendly cartoon busts for people-like items (agents, members): group on the plate, other groups as ring arcs, a role badge; `sigilsmith identity` keeps a population distinct at 24 px and stable as it grows; [details](skills/sigilsmith/references/identity-sets.md) |
+| `people@1` (extra) | illustrative × metadata | 4.4 kB | friendly cartoon busts for people-like items (agents, members): group on the plate, other groups as ring arcs, a role badge; `sigilsmith identity` keeps a population distinct at 24 px and stable as it grows; [details](skills/sigilsmith/references/identity-sets.md) |
+| `buildings@1` (extra) | illustrative × metadata | 4.4 kB | a group as a cartoon building: house, shop, office or tower by member count, the group colour on its arch plate and roof, a name sign from 48 px; [details](skills/sigilsmith/references/identity-sets.md) |
 | remote (`proxy`, `module`/BYOK, `dicebear`, `mock`) | any | 2.7 kB module | cached by content id, instant placeholder, keys never in the bundle; the public DiceBear API is free for non-commercial use only (`check` warns until you acknowledge it or self-host) |
 
 Measured with esbuild + gzip -9 on 2026-11-23 (`npm run measure`); third-party libraries are measured in `spikes/README.md`.

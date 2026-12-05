@@ -1,6 +1,7 @@
 /** `sigilsmith/identity`: colour difference, channel distance, maximin assignment, set reports, capacity. */
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { assign, assignAll, capacity, candidate, channelDistance, distance, salientDiffs, setReport, worstCaseDeltaE, type Channel, type Params } from '../src/identity/index.js';
+import { assign, assignAll, capacity, candidate, channelDistance, formatCode, distance, salientDiffs, setReport, worstCaseDeltaE, type Channel, type Params } from '../src/identity/index.js';
 
 const HAIR_COLOURS = ['#1f1a17', '#5a3a22', '#a8642c', '#e3c16f', '#b8b8b8', '#c2452d'];
 const TOPS = ['#2f6fdf', '#e0533d', '#2c9a5b', '#f2b134', '#7a4fc9', '#1d2b3a', '#ec6fa8', '#8b5a2b'];
@@ -120,12 +121,18 @@ describe('capacity', () => {
 });
 
 describe('frozen candidate sequence (maximin@1)', () => {
-  it('draws the same candidates as when released', () => {
-    const ch: Channel[] = [
+  it('draws the same candidates as when released (tests/golden/identity-candidates-v1.json)', async () => {
+    const { PEOPLE_CHANNELS } = await import('../src/extras/people/meta.js');
+    const { BUILDINGS_CHANNELS } = await import('../src/extras/buildings/meta.js');
+    const synthetic: Channel[] = [
       { name: 'a', kind: 'category', levels: ['x', 'y', 'z'], role: 'identity', weight: 1 },
+      { name: 's', kind: 'set', levels: ['p', 'q'], role: 'identity', weight: 1 },
       { name: 'b', kind: 'ordinal', levels: ['1', '2', '3', '4'], role: 'identity', weight: 1, prior: [1, 2, 3, 4] },
     ];
-    const seq = [0, 1, 2, 3].map((p) => candidate('agent-1', p, ch));
-    expect(seq).toMatchSnapshot();
+    const tables = { synthetic, people: PEOPLE_CHANNELS.filter((c) => c.role === 'identity'), buildings: BUILDINGS_CHANNELS.filter((c) => c.role === 'identity') };
+    const value = Object.fromEntries(Object.entries(tables).map(([name, ch]) => [name, ['agent-1', 'team-ops', 'é'].map((k) => [0, 1, 7, 63].map((p) => formatCode(candidate(k, p, ch), ch)))]));
+    const file = new URL('./golden/identity-candidates-v1.json', import.meta.url);
+    if (process.env.UPDATE_GOLDEN && !existsSync(file)) writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
+    expect(value).toEqual(JSON.parse(readFileSync(file, 'utf8')));
   });
 });

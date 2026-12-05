@@ -1,0 +1,426 @@
+{
+  "cases": [
+    [
+      {
+        "key": "m0",
+        "identity": "hair=crop;hairColour=black;top=navy;beard=full;glasses=none;face=oval;skin=s1;accessory=none",
+        "group": "blue",
+        "also": "",
+        "role": ""
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "m1",
+        "identity": "hair=crop;hairColour=brown;top=periwinkle;beard=none;glasses=bold;face=round;skin=s2;accessory=headphones",
+        "group": "gold",
+        "also": "gold",
+        "role": "star"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m2",
+        "identity": "hair=crop;hairColour=copper;top=olive;beard=none;glasses=none;face=square;skin=s3;accessory=earrings",
+        "group": "green",
+        "also": "green,pink",
+        "role": "shield"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m3",
+        "identity": "hair=bob;hairColour=blond;top=plum;beard=full;glasses=bold;face=oval;skin=s4;accessory=bowtie",
+        "group": "pink",
+        "also": "blue,gold,green,pink,purple",
+        "role": "diamond"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m4",
+        "identity": "hair=bob;hairColour=silver;top=chocolate;beard=none;glasses=none;face=round;skin=s5;accessory=none",
+        "group": "yellow",
+        "also": "",
+        "role": ""
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m5",
+        "identity": "hair=bob;hairColour=black;top=khaki;beard=none;glasses=bold;face=square;skin=s6;accessory=headphones",
+        "group": "purple",
+        "also": "gold",
+        "role": "star"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "m6",
+        "identity": "hair=afro;hairColour=brown;top=cream;beard=full;glasses=none;face=oval;skin=s7;accessory=earrings",
+        "group": "all",
+        "also": "green,pink",
+        "role": "shield"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m7",
+        "identity": "hair=afro;hairColour=copper;top=sky;beard=none;glasses=bold;face=round;skin=s8;accessory=bowtie",
+        "group": "none",
+        "also": "blue,gold,green,pink,purple",
+        "role": "diamond"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m8",
+        "identity": "hair=afro;hairColour=blond;top=navy;beard=none;glasses=none;face=square;skin=s1;accessory=none",
+        "group": "team-x",
+        "also": "",
+        "role": ""
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m9",
+        "identity": "hair=long;hairColour=silver;top=periwinkle;beard=full;glasses=bold;face=oval;skin=s2;accessory=headphones",
+        "group": "blue",
+        "also": "gold",
+        "role": "star"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m10",
+        "identity": "hair=long;hairColour=black;top=olive;beard=none;glasses=none;face=round;skin=s3;accessory=earrings",
+        "group": "gold",
+        "also": "green,pink",
+        "role": "shield"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "m11",
+        "identity": "hair=long;hairColour=brown;top=plum;beard=none;glasses=bold;face=square;skin=s4;accessory=bowtie",
+        "group": "green",
+        "also": "blue,gold,green,pink,purple",
+        "role": "diamond"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m12",
+        "identity": "hair=bun;hairColour=copper;top=chocolate;beard=full;glasses=none;face=oval;skin=s5;accessory=none",
+        "group": "pink",
+        "also": "",
+        "role": ""
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m13",
+        "identity": "hair=bun;hairColour=blond;top=khaki;beard=none;glasses=bold;face=round;skin=s6;accessory=headphones",
+        "group": "yellow",
+        "also": "gold",
+        "role": "star"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m14",
+        "identity": "hair=bun;hairColour=silver;top=cream;beard=none;glasses=none;face=square;skin=s7;accessory=earrings",
+        "group": "purple",
+        "also": "green,pink",
+        "role": "shield"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m15",
+        "identity": "hair=bald;hairColour=black;top=sky;beard=full;glasses=bold;face=oval;skin=s8;accessory=bowtie",
+        "group": "all",
+        "also": "blue,gold,green,pink,purple",
+        "role": "diamond"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "m16",
+        "identity": "hair=bald;hairColour=brown;top=navy;beard=none;glasses=none;face=round;skin=s1;accessory=none",
+        "group": "none",
+        "also": "",
+        "role": ""
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m17",
+        "identity": "hair=bald;hairColour=copper;top=periwinkle;beard=none;glasses=bold;face=square;skin=s2;accessory=headphones",
+        "group": "team-x",
+        "also": "gold",
+        "role": "star"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m18",
+        "identity": "hair=beanie;hairColour=blond;top=olive;beard=full;glasses=none;face=oval;skin=s3;accessory=earrings",
+        "group": "blue",
+        "also": "green,pink",
+        "role": "shield"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m19",
+        "identity": "hair=beanie;hairColour=silver;top=plum;beard=none;glasses=bold;face=round;skin=s4;accessory=bowtie",
+        "group": "gold",
+        "also": "blue,gold,green,pink,purple",
+        "role": "diamond"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m20",
+        "identity": "hair=beanie;hairColour=black;top=chocolate;beard=none;glasses=none;face=square;skin=s5;accessory=none",
+        "group": "green",
+        "also": "",
+        "role": ""
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "m21",
+        "identity": "hair=quiff;hairColour=brown;top=khaki;beard=full;glasses=bold;face=oval;skin=s6;accessory=headphones",
+        "group": "pink",
+        "also": "gold",
+        "role": "star"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m22",
+        "identity": "hair=quiff;hairColour=copper;top=cream;beard=none;glasses=none;face=round;skin=s7;accessory=earrings",
+        "group": "yellow",
+        "also": "green,pink",
+        "role": "shield"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m23",
+        "identity": "hair=quiff;hairColour=blond;top=sky;beard=none;glasses=bold;face=square;skin=s8;accessory=bowtie",
+        "group": "purple",
+        "also": "blue,gold,green,pink,purple",
+        "role": "diamond"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m24",
+        "identity": "hair=ponytail;hairColour=silver;top=navy;beard=full;glasses=none;face=oval;skin=s1;accessory=none",
+        "group": "all",
+        "also": "",
+        "role": ""
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m25",
+        "identity": "hair=ponytail;hairColour=black;top=periwinkle;beard=none;glasses=bold;face=round;skin=s2;accessory=headphones",
+        "group": "none",
+        "also": "gold",
+        "role": "star"
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "none"
+      }
+    ],
+    [
+      {
+        "key": "m26",
+        "identity": "hair=ponytail;hairColour=brown;top=olive;beard=none;glasses=none;face=square;skin=s3;accessory=earrings",
+        "group": "team-x",
+        "also": "green,pink",
+        "role": "shield"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m27",
+        "identity": "hair=headwrap;hairColour=copper;top=plum;beard=full;glasses=bold;face=oval;skin=s4;accessory=bowtie",
+        "group": "blue",
+        "also": "blue,gold,green,pink,purple",
+        "role": "diamond"
+      },
+      {
+        "detail": 1,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m28",
+        "identity": "hair=headwrap;hairColour=blond;top=chocolate;beard=none;glasses=none;face=round;skin=s5;accessory=none",
+        "group": "gold",
+        "also": "",
+        "role": ""
+      },
+      {
+        "detail": 2,
+        "emptyPlate": "neutral"
+      }
+    ],
+    [
+      {
+        "key": "m29",
+        "identity": "hair=headwrap;hairColour=silver;top=khaki;beard=none;glasses=bold;face=square;skin=s6;accessory=headphones",
+        "group": "green",
+        "also": "gold",
+        "role": "star"
+      },
+      {
+        "detail": 3,
+        "emptyPlate": "neutral"
+      }
+    ]
+  ],
+  "hashes": [
+    "add5fa69ef81c630a45f3286b57f0867f33b0116c6741b059358f0a9f82372fb",
+    "043f44c0f8d257d7cd20d2ea8f07f20d6e5920fd5c33c4f3793d7c80561736b2",
+    "fecb085122612e0483e101ae5e54c6214dbf97871a81a583a958f78463297cd6",
+    "4635377f0a108e75e8d31f9eeeced7a93f522fbf4ad7eeea9740ecfe2ea10927",
+    "3c25a8adfc7e9a942405c740f256d8de34acfa6a4a65a9639fdd58b005484ba2",
+    "8bc954bd627a85fb71839b7e6c57c6f1c69ef8cd20cbe30dc84d017e9336ae80",
+    "51debf7452bc9574c0cd0d860b8a653cfdba04998cf9ccc7aa6dfa82599600f7",
+    "240ec040a0c355f0a329e15d9c168bc3abaf7326060e62a0ff02b3a88074c961",
+    "07f6d8324db75015af1f8c786cff0e9308c7be45877907c26d821b75af522415",
+    "91e25f5658a2d49813b37cf2d391bb35de2397081b75d719e5aeee0f6a4834f0",
+    "29347a510e49dd0534f526eaf59de4e440f3fb095213cb94ee97cbcd53fbefe9",
+    "8b5e4f6c32ab35eab4b6fea4782c7d24bec7a476a10ab26012e5f195c4406a89",
+    "64da6450be4dace84408bad4395dc0f2362bdf39e88d74be234592535df15e42",
+    "6ef7d86c616061e30977f9e7821f2f064aa504d56674ab14fca62570e77947bb",
+    "96d8161ae39673a4059149536173439663a17cca2ccf9b3245aee8d5c50f04cd",
+    "807e27bcf173acec05f526a39d81d443f861c214f567bd070031e9e81faf49c3",
+    "18225032bff32ff40b74d6f41e64f5d58c6b3ec7f437b52738f1eb495cc1cd07",
+    "7054ee08b380efddb6a19fa8a4b7d52ff9ef21841a9bf98a65d1eb71ecddbc06",
+    "6760c934a7f2dd1f12876e8b611929c0d99bbf9895e81afc937fd5a26ae36550",
+    "68ad4424f8b9d3918775e76d7975666d711a5e006e315f0ee63ebe2497805e30",
+    "ebf0370711cc556ca69e32e3c131b9423b554a2c33dc0bb205b68b96ebb431c1",
+    "2cb07226aa923cd6f6f4777db340495028de85c2802f07746cd379f48c850699",
+    "ef292f17839ff39f044c2d8c75c854b5775edf6f94f714e7842404ed95bbbb1f",
+    "120567de8fcb03c2e8924818195b287a8cb2fda75229e6e3066bb7455fb1ecc4",
+    "b30a31ab892fab7a6f361a0a8e88488039741f1440d1b7a0bbc35a7699c224e1",
+    "64b8c82fa8c665c4e6e6ed6313118fe7bac83f0ca48288923c7a121b4dfdd80f",
+    "f43eab9885fb045941242566140c3811a39bed4d93fe632f17050053002d6341",
+    "1cf0e2efd5aaeb637d09198e727cae52d58603f4681f655146a1ea5db3efa3ed",
+    "5f9585d9e04da36e8b2ac9f181651c3e9a90cf2587150debe54c45863188ef25",
+    "5bfbc8ff099b88006cd9a95a941f49050fd444536bd31bb62915d6bb468b1bbe"
+  ]
+}

@@ -30,6 +30,7 @@ export default defineConfig({
     'generators/badge/v1': 'src/generators/badge/v1.ts',
     'extras/screenshot/v1': 'src/extras/screenshot/v1.ts',
     'extras/people/v1': 'src/extras/people/v1.ts',
+    'extras/buildings/v1': 'src/extras/buildings/v1.ts',
   },
   format: ['esm'],
   dts: true,

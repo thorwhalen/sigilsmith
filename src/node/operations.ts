@@ -168,13 +168,14 @@ export const OPERATIONS = [
   define({
     name: 'identity',
     title: 'Assign distinct illustrated identities',
-    description: `Give every item (from a JSON array) an identity for an illustrated generator (people@1) that differs from every other item in at least minSalientDiffs channels readable at atPx, and colours for its groups (first-seen order; an item in every group gets "all"). Existing entries in the registry (${DEFAULT_REGISTRY}) never change. Returns per item the fields to hand the generator (identity, group, groups, role), a distinctness report and the capacity of the space. With write=true, saves the registry.`,
+    description: `Give every item (from a JSON array) an identity for an illustrated generator (people@1 for members, buildings@1 for groups) that differs from every other item in at least minSalientDiffs channels readable at atPx, and colours for its groups (first-seen order; a member of every group gets "all"). One registry (${DEFAULT_REGISTRY}) serves every generator, so a group has one colour on its building and on its members; existing entries never change. Returns per item the fields to hand the generator, a distinctness report and the capacity of the space. With write=true, saves the registry.`,
     input: {
       items: z.string().describe('Items JSON file (array of objects).'),
-      generator: z.string().optional().describe('Default people@1.'),
+      generator: z.string().optional().describe('people@1 (default) or buildings@1.'),
       registry: z.string().optional().describe(`Registry path relative to the project (default ${DEFAULT_REGISTRY}).`),
       keyField: z.string().optional().describe('Field holding the item key (default id).'),
-      groupsField: z.string().optional().describe('Field holding the groups, primary first (array or comma-separated; default groups).'),
+      groupsField: z.string().optional().describe('people@1: field holding the groups, primary first unless homeField is given (array or comma-separated; default groups). buildings@1: field naming the group the building is (default: its key).'),
+      homeField: z.string().optional().describe('people@1: field naming the home group (the plate). With it, an item without a home gets a neutral plate and every group as a ring arc.'),
       roleField: z.string().optional().describe('Field holding the role badge: star, shield or diamond (default role).'),
       atPx: z.number().int().positive().optional().describe('Smallest size the app renders (default 24).'),
       minSalientDiffs: z.number().int().min(1).max(4).optional().describe('Channels that must clearly differ between any two items (default 2).'),
