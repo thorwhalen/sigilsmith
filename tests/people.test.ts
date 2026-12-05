@@ -157,8 +157,19 @@ describe('buildings@1', () => {
 });
 
 describe('objects@1', () => {
-  it('chooses an object from a tool kind, word by word, with simple word endings', () => {
-    expect(['search_docs', 'sendEmail', 'Web fetcher', 'queries', 'cron-schedule', 'globe', 'writes notes', 'deploying', 'frobnicate', ''].map((k) => objectFor(k))).toEqual(['magnifier', 'envelope', 'globe', 'magnifier', 'clock', 'globe', 'pen', 'gear', undefined, undefined]);
+  it('chooses an object from a tool kind: object names first, then listed words in order, with simple endings', () => {
+    const table: Array<[string, string | undefined]> = [
+      ['search_docs', 'magnifier'], ['sendEmail', 'envelope'], ['Web fetcher', 'globe'], ['queries', 'magnifier'], ['cron-schedule', 'clock'], ['globe', 'globe'], ['writes notes', 'pen'], ['deploying', 'gear'],
+      ['writing', 'pen'], ['writer', 'pen'], ['scheduler', 'clock'], ['scheduling', 'clock'], ['scheduled', 'clock'], ['stored', 'database'], ['storing', 'database'], ['saved', 'database'], ['caching', 'database'], ['browsing', 'magnifier'],
+      ['planner', 'bulb'], ['planning', 'bulb'], ['scanner', 'magnifier'], ['debugger', 'wrench'], ['chatting', 'chat'], ['messaging', 'chat'], ['noted', 'pen'], ['jobs', 'gear'], ['urls', 'globe'], ['dbs', 'database'], ['pens', 'pen'],
+      ['read_email', 'envelope'], ['readEmail', 'envelope'], ['search_book', 'book'], ['data-viz', 'chart'], ['run-sql', 'database'],
+      ['booking', undefined], ['booked', undefined], ['booking-api', undefined], ['tool', undefined], ['api', undefined], ['run', undefined], ['frobnicate', undefined], ['', undefined],
+    ];
+    expect(table.map(([k]) => [k, objectFor(k)])).toEqual(table);
+  });
+  it('draws no shadow without a plate', async () => {
+    expect(await render(objects, { group: 'none' }, { detail: 2, emptyPlate: 'none' })).not.toContain('opacity=".18"');
+    expect(await render(objects, { group: 'blue' }, { detail: 2 })).toContain('opacity=".18"');
   });
   it('draws the owner colour on a rounded-square plate, neutral or nothing without one', async () => {
     expect(await render(objects, { group: 'green', identity: 'object=book' })).toContain('fill="#009059"');
@@ -168,18 +179,19 @@ describe('objects@1', () => {
     expect(proto).not.toContain('undefined');
   });
   it('shows the tag only from detail 2', async () => {
-    const id = 'object=gear;body=teal;tilt=upright;tag=star';
+    const id = 'object=gear;body=sky;tilt=upright;tag=star';
     expect(await render(objects, { identity: id }, { detail: 1 })).not.toContain('#FFD23F');
     expect(await render(objects, { identity: id }, { detail: 2 })).toContain('#FFD23F');
+    expect(await render(objects, { identity: 'object=gear;tag=heart' }, { detail: 2 })).toContain('#FF5C8A');
   });
   it('freezes every object, body, tilt and tag at every tier (tests/golden/objects-v1-matrix.json)', async () => {
-    const bodies = ['coral', 'teal', 'sky', 'amber', 'violet', 'slate'];
+    const bodies = ['tomato', 'amber', 'sky', 'plum', 'snow', 'ink'];
     const cases: Array<[Record<string, string>, Record<string, unknown>]> = [];
     let i = 0;
     for (const object of OBJECTS)
       for (const tilt of ['upright', 'left', 'right'])
         for (const detail of [1, 2, 3]) {
-          const identity = `object=${object};body=${bodies[i % 6]};tilt=${tilt};tag=${['none', 'spark', 'dot', 'star'][i % 4]}`;
+          const identity = `object=${object};body=${bodies[i % 6]};tilt=${tilt};tag=${['none', 'dot', 'star', 'heart'][i % 4]}`;
           cases.push([{ key: `t${i}`, identity, group: ['blue', 'gold', 'green', 'pink', 'yellow', 'purple', 'none', 'team-y'][i % 8]! }, { detail, emptyPlate: i % 7 ? 'neutral' : 'none' }]);
           i++;
         }
@@ -215,6 +227,31 @@ describe('objects@1', () => {
     writeFileSync(join(dir, 'tools.json'), JSON.stringify([{ id: 'grep', kind: 'mail', owner: 'ops' }]));
     const again = await runOperation('identity', { items: 'tools.json', generator: 'objects@1', atPx: 48 }, { cwd: dir });
     expect(again.data.items[0].fields.identity).toBe(by.grep.identity);
+  });
+});
+
+describe('identity seams', () => {
+  it('drops fixed values that are not identity levels, so the registry still reads back', async () => {
+    const { assignIdentities, emptyRegistry, readRegistry } = await import('../src/identity/registry.js');
+    const { OBJECTS_KIND } = await import('../src/extras/objects/kind.js');
+    const { GROUPS } = await import('../src/extras/_shared/groups.js');
+    const bad = { ...OBJECTS_KIND, fixedOf: () => ({ object: 'Magnifier', nope: 'x' }) };
+    const res = assignIdentities(emptyRegistry(), [{ id: 't' }], 'objects@1', bad, { palette: GROUPS });
+    expect(res.problems.map((p) => p.code)).toEqual(['SGS0911', 'SGS0911']);
+    expect(readRegistry(JSON.parse(JSON.stringify(res.registry)), { palette: GROUPS, channelsOf: () => OBJECTS_KIND.channels }).registry).toBeDefined();
+  });
+  it('reads an owner only from text or a number, and warns on a kind that is not text', async () => {
+    const { OBJECTS_KIND } = await import('../src/extras/objects/kind.js');
+    const o = { keyField: 'id' };
+    expect([{ owner: { a: 1 } }, { owner: true }, { owner: ['', 'b'] }, { owner: 7 }].map((it) => OBJECTS_KIND.groupsOf(it, o).groups)).toEqual([[], [], ['b'], ['7']]);
+    const warned: string[] = [];
+    expect(OBJECTS_KIND.fixedOf!({ kind: ['search'] }, {}, (p) => warned.push(p.code))).toEqual({ object: 'magnifier' });
+    expect(OBJECTS_KIND.fixedOf!({ kind: 42 }, {}, (p) => warned.push(p.code))).toEqual({});
+    expect(warned).toEqual(['SGS0910']);
+  });
+  it('keeps clean() dropping noncharacters and lone surrogates (shared by released generators)', async () => {
+    const { clean } = await import('../src/extras/_shared/sticker.js');
+    expect(clean('a\uFFFEb\uFFFFc\uD800d\u0007')).toBe('abcd');
   });
 });
 

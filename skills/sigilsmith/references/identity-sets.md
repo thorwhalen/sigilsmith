@@ -34,7 +34,7 @@ npx sigilsmith identity tools.json --generator objects@1 --kind-field kind --at-
 
 - People: reads an array of items with a key (`--key-field`, default `id`), groups and an optional role. The plate is the first group, or, with `--home-field`, the item's home group; an item with no home gets a neutral plate and every group as an arc. An item in every known group gets `all`.
 - Buildings: one item per group, keyed by the group's name (the same names the people use), with `members` (a count or the member list) and `name` (the sign). Its plate is its own group colour.
-- Tools: one item per tool with its owner group (`--groups-field`, default `owner`) and its kind (`--kind-field`, default `kind`). The kind chooses the object when one of its words names one (`search_docs` → magnifier, `sendEmail` → envelope, `cron-schedule` → clock; SGS0910 when none does), and the search picks body colour, tilt and tag around it. A tool without an owner gets a neutral plate. The kind decides only for a new tool: a stored look never changes. Fixing the object costs a channel: at 24 px about 3 tools of one kind keep two clear differences (18 tools in all), from 48 px about 12 per kind (72 in all), so pass `--at-px` for the size the app really uses, and show names in lists.
+- Tools: one item per tool with its owner group (`--groups-field`, default `owner`) and its kind (`--kind-field`, default `kind`). The kind chooses the object when one of its words names one (`search_docs` → magnifier, `sendEmail` → envelope, `cron-schedule` → clock; SGS0910 when none does), and the search picks body colour, tilt and tag around it. A tool without an owner gets a neutral plate. The kind decides only for a new tool: a stored look never changes. Fixing the object costs a channel: at 24 px about 3 tools of one kind keep two clear differences (18 tools in all), from 48 px about 12 per kind (72 in all), so pass `--at-px` for the size the app really uses, and show names in lists. SGS0905 flags each crowded tool; the `capacity` figure covers the whole set, not one kind.
 - Writes `sigilsmith.identities.json` (commit it): each group's colour, first seen first, shared by every generator, and each item's identity code per generator. Run people first (or one file with both), so groups get their colours in the order members name them. Rerunning only adds: existing looks and group colours never change. Plates and arcs are meaning, so they follow membership: a member of every group loses `all` when a new group appears that it is not in.
 - Output per item: `fields` to hand the generator (`identity`, `group`, `groups`, `role`), whether it is new, and its nearest neighbour. `report` gives the minimum distance and the near-duplicate pairs; `capacity` says whether the population fits at that size at all.
 - Diagnostics: SGS0905 (crowded: no candidate kept two clear differences), SGS0907 (more items than the space holds at this size), SGS0903 (more groups than colours). The fixes: render larger, lower `--min-salient-diffs` to 1, or show the name beside the image.
@@ -62,6 +62,17 @@ const identityChannels = PEOPLE_CHANNELS.filter((c) => c.role === 'identity');
 const peers = existing.map((e) => parseCode(e.identity));
 const a = assign(newKey, identityChannels, { peers, atPx: 24, minSalientDiffs: 2 });
 const identity = formatCode(a.params, identityChannels); // persist it with the item
+```
+
+For a tool, let its kind fix the object (`objectFor` is in a light module without the drawing code):
+
+```ts
+import { objectFor } from 'sigilsmith/extras/objects/kind';
+import { OBJECTS_CHANNELS } from 'sigilsmith/extras/objects/v1';
+
+const object = objectFor(tool.kind); // 'magnifier' for 'search_docs', undefined if no word matches
+const channels = OBJECTS_CHANNELS.filter((c) => c.role === 'identity');
+const a = assign(tool.id, channels, { peers, atPx: 48, ...(object ? { fixed: { object } } : {}) });
 ```
 
 ## 4. Check what you get

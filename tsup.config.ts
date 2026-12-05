@@ -32,6 +32,7 @@ export default defineConfig({
     'extras/people/v1': 'src/extras/people/v1.ts',
     'extras/buildings/v1': 'src/extras/buildings/v1.ts',
     'extras/objects/v1': 'src/extras/objects/v1.ts',
+    'extras/objects/kind': 'src/extras/objects/kind.ts',
   },
   format: ['esm'],
   dts: true,

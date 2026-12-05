@@ -4,7 +4,7 @@
  * registry; turns problems into diagnostics with fixes.
  *
  * The generators that take part are the ones whose manifest declares `identity` (an
- * `IdentityKind`): `people@1` and `buildings@1` today. A new illustrated generator, built-in
+ * `IdentityKind`): `people@1`, `buildings@1` and `objects@1` today. A new illustrated generator, built-in
  * or extension, takes part by declaring it; nothing here changes.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';

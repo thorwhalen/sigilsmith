@@ -22,7 +22,7 @@ export const circle = (cx: number, cy: number, r: number, fill: string) => `<cir
 /** Round to 2 decimals for coordinates computed from inputs, so output never depends on float printing. */
 export const r2 = (x: number) => Math.round(x * 100) / 100;
 /** Characters XML forbids, and UTF-16 halves without their pair (a cut emoji), never reach the markup. */
-export const clean = (s: string) => s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F￾￿]/g, '').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
+export const clean = (s: string) => s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g, '').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** `v` when it is one of `list`, else `fallback`. */
 export const pickOf = <T extends string>(list: readonly T[], v: unknown, fallback: T): T => (typeof v === 'string' && (list as readonly string[]).includes(v) ? (v as T) : fallback);

@@ -245,7 +245,7 @@ export interface Nearest {
 
 export interface Assignment {
   params: Params;
-  /** Which candidate won; with `key` and `ASSIGNER` it reproduces `params`. */
+  /** Which candidate won; with `key`, `ASSIGNER` and the same `fixed` it reproduces `params`. */
   probe: number;
   assigner: typeof ASSIGNER;
   /** True when the thresholds were met; false when the space is crowded and this is the best found. */

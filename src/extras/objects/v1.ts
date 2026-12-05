@@ -6,8 +6,8 @@
  * so a tool never reads as a person (a circle) or a group (an arch).
  *
  * Identity: the object (wrench, gear, magnifier, pen, book, chart, chat, globe, database,
- * clock, envelope, bulb), its body colour, its tilt, and from detail 2 a small tag (spark,
- * dot, star). The identity tools can let the tool's kind choose the object.
+ * clock, envelope, bulb), its body colour, its tilt, and from detail 2 a small tag (dot,
+ * star, heart). The identity tools can let the tool's kind choose the object.
  *
  * Inputs: `identity` (a code from the builder; missing channels are drawn from the key),
  * `group` (the owner group's colour name, `none`, or any other name, hashed onto the palette).
@@ -28,13 +28,14 @@ export { BODIES, GROUPS, OBJECTS, OBJECTS_CHANNELS, OBJECT_WORDS, TAGS, TILTS } 
 
 type Group = keyof typeof GROUPS;
 /** Each body colour with OKLCH L − 0.12, for second parts and shading (precomputed). */
-const SHADE: Record<Body, string> = { coral: '#c64d36', teal: '#057c75', sky: '#2383c0', amber: '#cb8c07', violet: '#7855b8', slate: '#3c495d' };
+const SHADE: Record<Body, string> = { tomato: '#bd230d', amber: '#cb8c07', sky: '#2383c0', plum: '#571a69', snow: '#b3b7c1', ink: '#525463' };
 const METAL = '#9AA3B2';
 const WOOD = '#F0D2A8';
 const PAPER = '#FFFFFF';
 const STAR = '#FFD23F';
+const HEART = '#FF5C8A';
 const HALO = 4.4;
-const TILT_DEG = { upright: 0, left: -16, right: 16 } as const;
+const TILT_DEG = { upright: 0, left: -20, right: 20 } as const;
 const SQUARE = 'M14,2 H50 A12,12 0 0 1 62,14 V50 A12,12 0 0 1 50,62 H14 A12,12 0 0 1 2,50 V14 A12,12 0 0 1 14,2 Z';
 
 const GROUP_NAMES = Object.keys(GROUPS) as Group[];
@@ -55,9 +56,12 @@ function draw(o: ObjectName, body: string, shade: string, tier: number): string 
     case 'wrench':
       return `<g transform="rotate(45 32 32)">${rect(28.5, 26, 7, 27, body, 3.5)}${path('M28.5,11.71 A9,9 0 1 0 35.5,11.71 V19 H28.5 Z', body)}${fine ? rect(32, 28, 3.5, 23, shade, 1.75) + circle(32, 48.5, 1.6, INK) : ''}</g>`;
     case 'gear': {
+      // A large gear meshed with a small one: never symmetric, so a tilt shows.
       let s = '';
-      for (let k = 0; k < 8; k++) s += `<rect x="28.5" y="13" width="7" height="7" rx="1.2" fill="${body}" transform="rotate(${k * 45} 32 32)"/>`;
-      return s + circle(32, 32, 13.5, body) + circle(32, 32, 6.5, shade) + circle(32, 32, 3, WHITE);
+      for (let k = 0; k < 6; k++) s += `<rect x="44" y="8.5" width="4" height="4.5" rx="0.8" fill="${shade}" transform="rotate(${k * 60} 46 18)"/>`;
+      s += circle(46, 18, 6.5, shade) + circle(46, 18, 2.2, WHITE);
+      for (let k = 0; k < 8; k++) s += `<rect x="25" y="20" width="6" height="6.5" rx="1.2" fill="${body}" transform="rotate(${k * 45} 28 36)"/>`;
+      return s + circle(28, 36, 11.5, body) + circle(28, 36, 5, shade) + circle(28, 36, 2.2, WHITE);
     }
     case 'magnifier':
       return `<rect x="36.5" y="31" width="7" height="18" rx="3.5" fill="${shade}" transform="rotate(-45 40 40)"/>` + circle(28, 28, 12, body) + circle(28, 28, 8, GLASS) + (fine ? line('M22.5,25 A6,6 0 0 1 26,21.5', WHITE, 1.6) : '');
@@ -70,11 +74,12 @@ function draw(o: ObjectName, body: string, shade: string, tier: number): string 
     case 'chat':
       return path('M22,40 L18,51 L32,41 Z', body) + rect(12, 14, 40, 28, body, 10) + circle(23, 28, 2.8, WHITE) + circle(32, 28, 2.8, WHITE) + circle(41, 28, 2.8, WHITE) + (fine ? path('M12,36 A10,10 0 0 0 22,42 H42 A10,10 0 0 0 52,32 V36 A10,10 0 0 1 42,42 H22 A10,10 0 0 1 12,32 Z', shade) : '');
     case 'globe':
-      return circle(32, 32, 17, body) + (fine ? path('M22,20 C27,22 25,27 29,29 C33,31 30,36 25,37 C21,38 18,33 17,29 C17,25 19,21 22,20 Z M38,36 C42,34 46,36 46,40 C44,45 39,47 37,44 C36,41 36,38 38,36 Z', shade) : '') + `<ellipse cx="32" cy="32" rx="7.5" ry="17" fill="none" stroke="${WHITE}" stroke-width="1.8"/>` + line('M15,32 H49', WHITE, 1.8);
+      // A desk globe: the stand's half ring and foot make it asymmetric.
+      return rect(23, 49, 18, 4.5, shade, 2.25) + line('M32,44 V50', shade, 3) + line('M18.5,22 A15.5,15.5 0 0 0 40,42.5', shade, 2.6) + circle(32, 28, 14, body) + (fine ? path('M24,18.5 C28,20 26.5,24 29.5,26 C32.5,28 30,32 26,32.5 C22.5,33 20.5,29 19.5,26 C19.5,22.5 21.5,19 24,18.5 Z M37,31 C40.5,29.5 43.5,31 43.5,34.5 C42,38.5 38,40 36.5,37.5 C35.5,35 35.5,32.5 37,31 Z', shade) : '') + `<ellipse cx="32" cy="28" rx="6" ry="14" fill="none" stroke="${WHITE}" stroke-width="1.8"/>` + line('M18,28 H46', WHITE, 1.8);
     case 'database':
       return rect(17, 18, 30, 29, body) + `<ellipse cx="32" cy="47" rx="15" ry="5.5" fill="${body}"/><ellipse cx="32" cy="18" rx="15" ry="5.5" fill="${shade}"/>` + line('M17,28 A15,5.5 0 0 0 47,28', WHITE, 1.8) + line('M17,37.5 A15,5.5 0 0 0 47,37.5', WHITE, 1.8);
     case 'clock':
-      return (fine ? circle(21, 17, 5, shade) + circle(43, 17, 5, shade) : '') + circle(32, 33, 17, body) + circle(32, 33, 12.5, PAPER) + line('M32,33 V24.5 M32,33 H39', INK, 2.6) + (fine ? circle(32, 33, 1.6, INK) : '');
+      return circle(21, 17, 5, shade) + circle(43, 17, 5, shade) + line('M22,46 L18.5,51.5 M42,46 L45.5,51.5', shade, 3) + circle(32, 33, 17, body) + circle(32, 33, 12.5, PAPER) + line('M32,33 V24.5 M32,33 H39', INK, 2.6) + (fine ? circle(32, 33, 1.6, INK) : '');
     case 'envelope':
       return rect(12, 18, 40, 28, body, 3.5) + line('M14,20.5 L32,34 L50,20.5', shade, 3) + (fine ? line('M14,44 L26,32 M50,44 L38,32', shade, 1.8) : '');
     case 'bulb':
@@ -83,7 +88,7 @@ function draw(o: ObjectName, body: string, shade: string, tier: number): string 
 }
 
 function tagOf(tag: (typeof TAGS)[number]): string {
-  if (tag === 'spark') return path('M51,6 L53,11 L58,13 L53,15 L51,20 L49,15 L44,13 L49,11 Z', WHITE) + path('M51,9 L52.2,11.8 L55,13 L52.2,14.2 L51,17 L49.8,14.2 L47,13 L49.8,11.8 Z', STAR);
+  if (tag === 'heart') return path('M51,21 C44,16 42.5,12.5 44.5,9.5 C46.5,6.8 50,7.5 51,10 C52,7.5 55.5,6.8 57.5,9.5 C59.5,12.5 58,16 51,21 Z', WHITE) + path('M51,18.3 C46,14.6 45,12.3 46.3,10.4 C47.6,8.6 50,9.2 51,11.6 C52,9.2 54.4,8.6 55.7,10.4 C57,12.3 56,14.6 51,18.3 Z', HEART);
   if (tag === 'dot') return circle(51, 13, 6, WHITE) + circle(51, 13, 4, INK);
   if (tag === 'star') return path('M51,5.5 L53.2,10.6 L58.6,11 L54.5,14.6 L55.7,20 L51,17.2 L46.3,20 L47.5,14.6 L43.4,11 L48.8,10.6 Z', WHITE) + path('M51,8 L52.5,11.8 L56.4,12 L53.4,14.6 L54.3,18.4 L51,16.4 L47.7,18.4 L48.6,14.6 L45.6,12 L49.5,11.8 Z', STAR);
   return '';
@@ -97,7 +102,7 @@ const objects: GeneratorModule<ObjectsParams> = {
     const code = parseCode(fields.identity);
     const get = (k: string) => (typeof code[k] === 'string' ? code[k] : drawnId[k]);
     const object = pickOf(OBJECTS, get('object'), 'wrench');
-    const bodyKey = pickOf(Object.keys(BODIES) as Body[], get('body'), 'teal');
+    const bodyKey = pickOf(Object.keys(BODIES) as Body[], get('body'), 'sky');
     const tilt = pickOf(TILTS, get('tilt'), 'upright');
     const tag = pickOf(TAGS, get('tag'), 'none');
     const group = groupOf((fields.group ?? '').trim());
@@ -107,7 +112,7 @@ const objects: GeneratorModule<ObjectsParams> = {
     if (TILT_DEG[tilt]) fig = `<g transform="rotate(${TILT_DEG[tilt]} 32 34)">${fig}</g>`;
 
     let out = '';
-    if (tier >= 2) out += `<path d="${SQUARE}" transform="translate(0.8 1.4)" fill="${INK}" opacity=".18"/>`;
+    if (tier >= 2 && plateKey) out += `<path d="${SQUARE}" transform="translate(0.8 1.4)" fill="${INK}" opacity=".18"/>`;
     if (plateKey) {
       const fill = plateKey === 'neutral' ? NEUTRAL_PLATE : GROUPS[plateKey];
       out += `<path d="${SQUARE}" fill="none" stroke="${WHITE}" stroke-width="2.8"/><path d="${SQUARE}" fill="${fill}" stroke="${PLATE_EDGE[plateKey]}" stroke-width="1.2"/>`;

@@ -17,10 +17,16 @@ import { GROUPS } from '../_shared/groups.js';
 
 export { GROUPS };
 export const OBJECTS = ['wrench', 'gear', 'magnifier', 'pen', 'book', 'chart', 'chat', 'globe', 'database', 'clock', 'envelope', 'bulb'] as const;
-/** Object body colours: bright enough to read on every plate; the identity tools refuse one too close to the plate's colour. */
-export const BODIES = { coral: '#F0735A', teal: '#22A39A', sky: '#4FA8E8', amber: '#F5B13D', violet: '#9B79E0', slate: '#5D6B80' } as const;
+/**
+ * Object body colours, chosen like the group palette: every pair stays apart for colour-blind
+ * viewers (worst-case ΔEOK ≥ 0.168 across normal, deutan and protan vision), and each is close
+ * to at most one group colour (the identity tools then refuse it on that plate).
+ */
+export const BODIES = { tomato: '#E8503A', amber: '#F5B13D', sky: '#4FA8E8', plum: '#7A3E8E', snow: '#D9DEE8', ink: '#2B2D3A' } as const;
+/** Every object is drawn asymmetric, so a tilt shows on each. */
 export const TILTS = ['upright', 'left', 'right'] as const;
-export const TAGS = ['none', 'spark', 'dot', 'star'] as const;
+/** Small corner tags, each a different shape and colour: an ink dot, a yellow star, a pink heart. */
+export const TAGS = ['none', 'dot', 'star', 'heart'] as const;
 
 export type ObjectName = (typeof OBJECTS)[number];
 export type Body = keyof typeof BODIES;
@@ -28,23 +34,26 @@ export type Tilt = (typeof TILTS)[number];
 export type Tag = (typeof TAGS)[number];
 
 /**
- * Words that choose an object from a tool's kind (`sigilsmith identity --kind-field`). A kind
- * is matched word by word, first match wins, in this table's order. Used when assigning,
- * never when drawing, so it may grow within the major.
+ * Words that choose an object from a tool's kind (`sigilsmith identity --kind-field`). An
+ * object's own name anywhere in the kind wins; otherwise the kind's words are read in order
+ * (tool names usually start with their verb: `search_docs` → magnifier) and the first listed
+ * word wins. Words that only say "this is a tool" (tool, api, data, run, process) are left
+ * out, so a list typed `kind: 'tool'` is not all wrenches. Used when assigning, never when
+ * drawing, so it may grow within the major.
  */
 export const OBJECT_WORDS: Readonly<Record<ObjectName, readonly string[]>> = {
   magnifier: ['search', 'find', 'query', 'lookup', 'inspect', 'scan', 'browse', 'grep', 'discover'],
   pen: ['write', 'edit', 'draft', 'compose', 'note', 'annotate', 'author', 'rewrite'],
-  book: ['doc', 'docs', 'read', 'knowledge', 'wiki', 'learn', 'reference', 'library', 'manual', 'guide'],
-  chart: ['analytics', 'stat', 'stats', 'report', 'metric', 'metrics', 'dashboard', 'plot', 'chart', 'graph'],
+  book: ['doc', 'docs', 'knowledge', 'wiki', 'learn', 'reference', 'library', 'manual', 'guide'],
+  chart: ['analytics', 'stat', 'stats', 'report', 'metric', 'metrics', 'dashboard', 'plot', 'graph', 'viz', 'visualize'],
   chat: ['chat', 'message', 'talk', 'reply', 'comment', 'notify', 'slack', 'discuss'],
   envelope: ['mail', 'email', 'inbox', 'send', 'letter', 'newsletter'],
-  globe: ['web', 'http', 'fetch', 'internet', 'browser', 'url', 'api', 'site', 'online'],
-  database: ['store', 'storage', 'database', 'db', 'sql', 'memory', 'cache', 'save', 'data', 'index'],
+  globe: ['web', 'http', 'fetch', 'internet', 'browser', 'url', 'site', 'online'],
+  database: ['store', 'storage', 'db', 'sql', 'memory', 'cache', 'save', 'index'],
   clock: ['schedule', 'time', 'cron', 'calendar', 'remind', 'reminder', 'timer', 'deadline'],
   bulb: ['idea', 'suggest', 'think', 'brainstorm', 'plan', 'research', 'insight'],
-  gear: ['setting', 'settings', 'config', 'configure', 'automation', 'automate', 'run', 'process', 'workflow', 'job', 'deploy'],
-  wrench: ['fix', 'repair', 'build', 'maintain', 'tool', 'debug', 'admin', 'install'],
+  gear: ['setting', 'settings', 'config', 'configure', 'automation', 'automate', 'workflow', 'job', 'deploy'],
+  wrench: ['fix', 'repair', 'build', 'maintain', 'debug', 'admin', 'install'],
 };
 
 export interface ObjectsParams {
@@ -61,7 +70,7 @@ export const meta: GeneratorMeta<ObjectsParams> = {
   determinism: 'pure',
   regeneration: 'never',
   defaults: { detail: 1, emptyPlate: 'neutral' },
-  // `identity`: the code the builder assigned (`object=magnifier;body=teal;...`); missing
+  // `identity`: the code the builder assigned (`object=magnifier;body=sky;...`); missing
   // channels are drawn from the key. `group`: the owner group's colour name or `none`.
   defaultInputs: ['$key', { field: 'identity', as: 'identity' }, { field: 'group', as: 'group' }],
 };

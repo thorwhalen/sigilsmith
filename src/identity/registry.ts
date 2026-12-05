@@ -198,6 +198,16 @@ export function assignIdentities(registry: Registry, items: ReadonlyArray<Record
     });
   };
 
+  // Fixed values must be identity levels, or the registry written would not read back.
+  const fixedOf = (key: string, item: Record<string, unknown>): Params => {
+    const out: Record<string, string> = {};
+    for (const [name, v] of Object.entries(kind.fixedOf?.(item, o, warn) ?? {})) {
+      const c = identity.find((x) => x.name === name);
+      if (c && typeof v === 'string' && c.levels.includes(v)) out[name] = v;
+      else warn({ code: 'SGS0911', message: `\`${key}\`: \`${name}=${String(v)}\` is not an identity level of ${ref}; ignored`, where: { key, channel: name } });
+    }
+    return out;
+  };
   const peers: { key: string; params: Params }[] = Object.entries(entries).map(([key, e]) => ({ key, params: parseCode(e.identity) }));
   const out: AssignedItem[] = [];
   for (const row of rows) {
@@ -208,7 +218,7 @@ export function assignIdentities(registry: Registry, items: ReadonlyArray<Record
     const isNew = !entry;
     let nearest: AssignedItem['nearest'];
     if (!entry) {
-      const fixed = kind.fixedOf?.(row.item, o, warn) ?? {};
+      const fixed = fixedOf(row.key, row.item);
       const a = assign(row.key, identity, { peers: peers.map((p) => p.params), atPx, minSalientDiffs, fixed, accept: (p) => !clashes(p, placement.plate) });
       entry = { identity: formatCode(a.params, identity), probe: a.probe, ...(a.ok ? {} : { ok: false as const }) };
       entries[row.key] = entry;

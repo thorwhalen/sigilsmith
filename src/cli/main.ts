@@ -34,7 +34,7 @@ Commands
   adopt [--dirs src,app] [--samples f]   find the app's own thumbnail code and images;
                                     findings with call sites + a migration recipe
   identity <items.json> [--write]   distinct illustrated identities for a population (people@1;
-                                    buildings@1 with --generator), kept in sigilsmith.identities.json
+                                    buildings@1, objects@1 with --generator), kept in sigilsmith.identities.json
           [--generator ref] [--registry f] [--key-field f] [--groups-field f] [--home-field f]
           [--role-field f] [--kind-field f] [--at-px N] [--min-salient-diffs N]
   explain-code <SGSxxxx>            what a diagnostic means and how to fix it

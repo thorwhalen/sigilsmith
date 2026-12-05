@@ -29,10 +29,10 @@ export default defineGeneratorManifest(
     identity: OBJECTS_KIND,
     fixtures: [
       { fields: { key: 'tool-search' } },
-      { fields: { key: 'tool-mail', identity: 'object=envelope;body=coral;tilt=left;tag=spark', group: 'blue' }, params: { detail: 2 } },
+      { fields: { key: 'tool-mail', identity: 'object=envelope;body=tomato;tilt=left;tag=heart', group: 'blue' }, params: { detail: 2 } },
       { fields: { key: 'tool-clock', identity: 'object=clock;body=sky;tilt=upright;tag=star', group: 'gold' }, params: { detail: 3 } },
-      { fields: { key: 'tool-db', identity: 'object=database;body=violet;tilt=right', group: 'team-data' } },
-      { fields: { key: 'tool-free', identity: 'object=globe;body=teal', group: 'none' }, params: { emptyPlate: 'none' } },
+      { fields: { key: 'tool-db', identity: 'object=database;body=plum;tilt=right', group: 'team-data' } },
+      { fields: { key: 'tool-free', identity: 'object=globe;body=ink', group: 'none' }, params: { emptyPlate: 'none' } },
     ],
   },
 );
