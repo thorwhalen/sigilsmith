@@ -24,6 +24,7 @@ import { svgImage } from '../../svg.js';
 import type { GeneratorModule } from '../../types.js';
 import { BUILDINGS_CHANNELS, CLASSES, EXTRAS, GROUPS, ROOFS, WALLS, WIDTHS, meta, type BuildingClass, type BuildingsParams, type Roof, type Wall } from './meta.js';
 
+export { BUILDINGS_KIND } from './kind.js';
 export type { BuildingsParams };
 /** The channel table, for `sigilsmith/identity` (`assign`, `setReport`, `capacity`). */
 export { BUILDINGS_CHANNELS, CLASSES, EXTRAS, GROUPS, ROOFS, WALLS, WIDTHS } from './meta.js';
@@ -56,6 +57,8 @@ const path = (d: string, fill: string) => `<path d="${d}" fill="${fill}"/>`;
 const circle = (cx: number, cy: number, r: number, fill: string) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/>`;
 /** Round to 2 decimals for coordinates computed from inputs, so output never depends on float printing. */
 const r2 = (x: number) => Math.round(x * 100) / 100;
+/** Characters XML forbids, and UTF-16 halves without their pair (a cut emoji), never reach the markup. */
+const clean = (s: string) => s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g, '').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /**
  * The sign text: the whole name when it fits; else whole words that fit (detail 3) or the
@@ -81,15 +84,16 @@ const GROUP_NAMES = Object.keys(GROUPS) as Group[];
 /** Identity channels only: they come first in the table and draw in its order (see meta). */
 const IDENTITY_CHANNELS = BUILDINGS_CHANNELS.filter((c) => c.role === 'identity');
 function groupOf(name: string): Group | undefined {
-  if (name in GROUPS) return name as Group;
+  if (Object.prototype.hasOwnProperty.call(GROUPS, name)) return name as Group;
   if (!name || name === 'none' || name === 'all') return undefined;
   return GROUP_NAMES[hash32(`group\u0000${name}`) % GROUP_NAMES.length]!;
 }
 
 /** A count, a JSON list (how an array field arrives) or a comma-separated list. */
-export function memberCount(v: string | undefined): number {
+export function memberCount(raw: string | undefined): number {
+  const v = (raw ?? '').trim();
   if (!v) return 1;
-  if (/^\d+(\.\d+)?$/.test(v)) return Math.floor(Number(v));
+  if (/^[-+]?\d+(\.\d+)?(e[-+]?\d+)?$/i.test(v)) return Math.max(1, Math.floor(Number(v)));
   if (v.startsWith('[')) {
     try {
       const a: unknown = JSON.parse(v);
@@ -101,7 +105,10 @@ export function memberCount(v: string | undefined): number {
   return v.split(',').filter((x) => x.trim()).length;
 }
 
-export function sizeClass(members: number, p: Pick<BuildingsParams, 'shopFrom' | 'officeFrom' | 'towerFrom'>): { cls: BuildingClass; floors: number } {
+export function sizeClass(members: number, params: Pick<BuildingsParams, 'shopFrom' | 'officeFrom' | 'towerFrom'>): { cls: BuildingClass; floors: number } {
+  // Thresholds out of order are read in order: a class never skips a smaller one.
+  const officeFrom = Math.max(params.officeFrom, params.shopFrom);
+  const p = { shopFrom: params.shopFrom, officeFrom, towerFrom: Math.max(params.towerFrom, officeFrom) };
   if (members >= p.towerFrom) return { cls: 'tower', floors: Math.min(9, 5 + Math.floor((members - p.towerFrom) / 10)) };
   if (members >= p.officeFrom) return { cls: 'office', floors: Math.min(4, 2 + Math.floor(((members - p.officeFrom) * 3) / Math.max(1, p.towerFrom - p.officeFrom))) };
   if (members >= p.shopFrom) return { cls: 'shop', floors: 1 };
@@ -249,7 +256,7 @@ const buildings: GeneratorModule<BuildingsParams> = {
     }
     out += stickerize(fig, tier === 3 ? 5.2 : HALO);
 
-    const name = (fields.name ?? '').trim();
+    const name = clean(fields.name ?? '').trim();
     if (tier >= 2 && name && d.sign) {
       const text = signText(name, tier === 3 ? 10 : 4);
       const s = d.sign;

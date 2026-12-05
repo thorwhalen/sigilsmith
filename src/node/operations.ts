@@ -170,7 +170,7 @@ export const OPERATIONS = [
     title: 'Assign distinct illustrated identities',
     description: `Give every item (from a JSON array) an identity for an illustrated generator (people@1 for members, buildings@1 for groups) that differs from every other item in at least minSalientDiffs channels readable at atPx, and colours for its groups (first-seen order; a member of every group gets "all"). One registry (${DEFAULT_REGISTRY}) serves every generator, so a group has one colour on its building and on its members; existing entries never change. Returns per item the fields to hand the generator, a distinctness report and the capacity of the space. With write=true, saves the registry.`,
     input: {
-      items: z.string().describe('Items JSON file (array of objects).'),
+      items: z.union([z.string(), z.array(z.record(z.string(), z.unknown()))]).describe('Items: a JSON file (array of objects), or the array itself.'),
       generator: z.string().optional().describe('people@1 (default) or buildings@1.'),
       registry: z.string().optional().describe(`Registry path relative to the project (default ${DEFAULT_REGISTRY}).`),
       keyField: z.string().optional().describe('Field holding the item key (default id).'),
@@ -183,8 +183,12 @@ export const OPERATIONS = [
     },
     annotations: WRITE,
     run: async (i, ctx) => {
-      const { items, error } = loadSamples(ctx.cwd, i.items);
-      if (error) return envelope('identity', null, [{ code: 'SGS0702', severity: 'error', message: error }]);
+      let items: unknown[];
+      if (typeof i.items === 'string') {
+        const loaded = loadSamples(ctx.cwd, i.items);
+        if (loaded.error) return envelope('identity', null, [{ code: 'SGS0702', severity: 'error', message: loaded.error }]);
+        items = loaded.items;
+      } else items = i.items;
       const { items: _f, ...rest } = i;
       return identityCmd(ctx.cwd, items as Array<Record<string, unknown>>, Object.fromEntries(Object.entries(rest).filter(([, v]) => v !== undefined)));
     },

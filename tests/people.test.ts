@@ -66,6 +66,13 @@ describe('people@1', () => {
   it('reads groups given as a JSON list (how an array field arrives) like a comma list', async () => {
     expect(await draw({ group: 'blue', also: '["gold","green"]' })).toBe(await draw({ group: 'blue', also: 'gold,green' }));
   });
+  it('hashes a group named like an Object property onto the palette, like any other name', async () => {
+    for (const g of ['constructor', '__proto__', 'toString']) {
+      const svg = await draw({ group: g, also: 'toString,valueOf' });
+      expect(svg).not.toMatch(/function|\[object/);
+      expect(await render(buildings, { group: g })).not.toMatch(/function|\[object/);
+    }
+  });
   it('gives every drawing its own clip id', async () => {
     const id = (svg: string) => /clipPath id="([^"]+)"/.exec(svg)![1];
     expect(id(await draw({ key: 'a' }))).not.toBe(id(await draw({ key: 'b' })));
@@ -100,7 +107,8 @@ describe('buildings@1', () => {
     expect([1, 5, 10, 29, 30, 200].map((m) => sizeClass(m, p))).toEqual([
       { cls: 'house', floors: 1 }, { cls: 'shop', floors: 1 }, { cls: 'office', floors: 2 }, { cls: 'office', floors: 4 }, { cls: 'tower', floors: 5 }, { cls: 'tower', floors: 9 },
     ]);
-    expect([undefined, '7', '["a","b","c"]', 'a, b', 'x'].map((v) => memberCount(v))).toEqual([1, 7, 3, 2, 1]);
+    expect([undefined, '7', ' 12 ', '1e3', '-5', '["a","b","c"]', 'a, b', 'x'].map((v) => memberCount(v))).toEqual([1, 7, 12, 1000, 1, 3, 2, 1]);
+    expect(sizeClass(7, { shopFrom: 5, officeFrom: 10, towerFrom: 5 }).cls).toBe('shop');
   });
   it('shortens a sign by whole words or initials, never mid-word when it can help it', () => {
     expect(signText('Research Lab', 10)).toBe('RESEARCH');
@@ -115,6 +123,10 @@ describe('buildings@1', () => {
     const t3 = await render(buildings, { name: 'R&D <x>', members: '3' }, { detail: 3 });
     expect(t3).toContain('R&amp;D &lt;X&gt;');
     expect(t3).not.toContain('<x>');
+  });
+  it('drops characters XML forbids and cut surrogate pairs from the sign', async () => {
+    const svg = await render(buildings, { name: 'a\u0000b\u0007c\uD83D', members: '3' }, { detail: 3 });
+    expect(svg).toContain('>ABC</text>');
   });
   it('puts the group colour on the plate and a shade of it on the roof', async () => {
     const svg = await render(buildings, { group: 'green', members: '2', identity: 'roof=classic' });
@@ -225,7 +237,7 @@ describe('identity operation', () => {
   });
   it('refuses a malformed registry with a reason', async () => {
     const dir = makeProject({}, [{ id: 'a' }]);
-    for (const bad of ['{"assigner":"maximin@1","groups":{},"entries":null}', '[1,2]', '{"assigner":"maximin@1","groups":{"g":"teal"},"entries":{}}', '{"assigner":"maximin@1","groups":{},"entries":{"people@1":{"a":{"identity":"hair=zzz","probe":0}}}}', '{"assigner":"other@1","groups":{},"entries":{}}']) {
+    for (const bad of ['{"assigner":"maximin@1","groups":{},"entries":null}', '{"assigner":"maximin@1","groups":{},"entries":{"people@1":{"a":{"identity":"group=blue","probe":0}}}}', '[1,2]', '{"assigner":"maximin@1","groups":{"g":"teal"},"entries":{}}', '{"assigner":"maximin@1","groups":{},"entries":{"people@1":{"a":{"identity":"hair=zzz","probe":0}}}}', '{"assigner":"other@1","groups":{},"entries":{}}']) {
       writeFileSync(join(dir, 'sigilsmith.identities.json'), bad);
       const env = await runOperation('identity', { items: 'items.json' }, { cwd: dir });
       expect(env.ok).toBe(false);
@@ -237,6 +249,37 @@ describe('identity operation', () => {
     const env = await runOperation('identity', { items: 'items.json' }, { cwd: dir });
     expect(env.diagnostics.map((d: { code: string }) => d.code).sort()).toEqual(['SGS0904', 'SGS0908']);
     expect(env.data.items[0].fields.role).toBeUndefined();
+  });
+  it('keeps entries for a generator it does not know, with a warning', async () => {
+    const dir = makeProject({}, [{ id: 'a' }]);
+    writeFileSync(join(dir, 'sigilsmith.identities.json'), JSON.stringify({ assigner: 'maximin@1', groups: {}, entries: { 'objects@9': { hammer: { identity: 'x=y', probe: 0 } } } }));
+    const env = await runOperation('identity', { items: 'items.json', write: true }, { cwd: dir });
+    expect(env.ok).toBe(true);
+    expect(env.diagnostics.map((d: { code: string }) => d.code)).toContain('SGS0909');
+    expect(JSON.parse(readFileSync(join(dir, 'sigilsmith.identities.json'), 'utf8')).entries['objects@9']).toEqual({ hammer: { identity: 'x=y', probe: 0 } });
+  });
+  it('takes the items inline too (MCP clients hold them)', async () => {
+    const dir = makeProject({}, []);
+    const env = await runOperation('identity', { items: [{ id: 'a', groups: ['x'] }] }, { cwd: dir });
+    expect(env.data.items[0].fields.group).toBe('blue');
+  });
+  it('assigns in the browser too, as a pure function of the registry', async () => {
+    const { assignIdentities, emptyRegistry } = await import('../src/identity/registry.js');
+    const { PEOPLE_KIND } = await import('../src/extras/people/kind.js');
+    const { GROUPS } = await import('../src/extras/_shared/groups.js');
+    const r0 = emptyRegistry();
+    const r1 = assignIdentities(r0, [{ id: 'a', groups: ['x'] }], 'people@1', PEOPLE_KIND, { palette: GROUPS });
+    expect(Object.keys(r0.entries)).toEqual([]);
+    const r2 = assignIdentities(r1.registry, [{ id: 'a', groups: ['x'] }, { id: 'b', groups: ['y'] }], 'people@1', PEOPLE_KIND, { palette: GROUPS });
+    expect(r2.items[0]!.fields).toEqual(r1.items[0]!.fields);
+    expect(r2.items[1]!.isNew).toBe(true);
+  });
+  it('refuses a generator with no channel table, whatever it is called', async () => {
+    const dir = makeProject({}, [{ id: 'a' }]);
+    for (const generator of ['constructor', '__proto__']) {
+      const env = await runOperation('identity', { items: 'items.json', generator }, { cwd: dir });
+      expect(env.diagnostics[0]?.code).toBe('SGS0901');
+    }
   });
   it('refuses a generator with no channel table', async () => {
     const dir = makeProject({}, items);

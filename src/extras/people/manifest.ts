@@ -1,6 +1,7 @@
 /** Catalog manifest and params schema for the `people@1` extra (Node side). */
 import { z } from 'zod';
 import { defineGeneratorManifest } from '../../node/define.js';
+import { PEOPLE_KIND } from './kind.js';
 import { meta as mod } from './meta.js';
 
 export default defineGeneratorManifest(
@@ -25,6 +26,7 @@ export default defineGeneratorManifest(
   }).strict(),
   {
     tier: 'extra',
+    identity: PEOPLE_KIND,
     fixtures: [
       { fields: { key: 'agent-ada' } },
       { fields: { key: 'agent-bo', identity: 'hair=bob;hairColour=copper;top=plum;skin=s1;face=round;glasses=bold;beard=none', group: 'blue', also: 'green,pink', role: 'star' }, params: { detail: 3 } },

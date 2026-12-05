@@ -25,6 +25,7 @@ import { svgImage } from '../../svg.js';
 import type { GeneratorModule } from '../../types.js';
 import { ACCESSORIES, FACES, GROUPS, HAIRS, HAIR_COLOURS, PEOPLE_CHANNELS, ROLES, SKINS, TOPS, meta, type Face, type Group, type Hair, type PeopleParams, type Role } from './meta.js';
 
+export { PEOPLE_KIND } from './kind.js';
 export type { PeopleParams };
 /** The channel table, for `sigilsmith/identity` (`assign`, `setReport`, `capacity`). */
 export { PEOPLE_CHANNELS, ACCESSORIES, GROUPS, HAIRS, HAIR_COLOURS, TOPS, SKINS, FACES, ROLES } from './meta.js';
@@ -138,7 +139,7 @@ const pickOf = <T extends string>(list: readonly T[], v: unknown, fallback: T): 
 const GROUP_NAMES = Object.keys(GROUPS) as Group[];
 /** The palette entry for a group: its own name, or another name hashed onto the palette. */
 function groupOf(name: string): Group | undefined {
-  if (name in GROUPS) return name as Group;
+  if (Object.prototype.hasOwnProperty.call(GROUPS, name)) return name as Group;
   if (!name || name === 'none' || name === 'all') return undefined;
   return GROUP_NAMES[hash32(`group\u0000${name}`) % GROUP_NAMES.length]!;
 }

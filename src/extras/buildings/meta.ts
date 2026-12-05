@@ -12,7 +12,7 @@
  */
 import type { Channel } from '../../identity/index.js';
 import type { GeneratorMeta } from '../../types.js';
-import { GROUPS } from '../people/meta.js';
+import { GROUPS } from '../_shared/groups.js';
 
 export { GROUPS };
 /** Wall colours, muted, so the group colour on the roof stays the loudest thing. */

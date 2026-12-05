@@ -53,7 +53,7 @@ sigilsmith is a *builder* package. You (or, more often, your coding agent) use i
 | `minidenticons@1` | geometric × hash | 695 B | adapter over the MIT `minidenticons` (peer, pinned 4.2.1) |
 | `screenshot@1` (extra) | illustrative × metadata | 2.3 kB | the item's key screenshot, cropped to the region that identifies it (`screenshotFocus`), with a sigil when there is none; `sigilsmith/extras/screenshot/v1`, [details](skills/sigilsmith/references/screenshot.md) |
 | `people@1` (extra) | illustrative × metadata | 4.4 kB | friendly cartoon busts for people-like items (agents, members): group on the plate, other groups as ring arcs, a role badge; `sigilsmith identity` keeps a population distinct at 24 px and stable as it grows; [details](skills/sigilsmith/references/identity-sets.md) |
-| `buildings@1` (extra) | illustrative × metadata | 4.4 kB | a group as a cartoon building: house, shop, office or tower by member count, the group colour on its arch plate and roof, a name sign from 48 px; [details](skills/sigilsmith/references/identity-sets.md) |
+| `buildings@1` (extra) | illustrative × metadata | 4.1 kB | a group as a cartoon building: house, shop, office or tower by member count, the group colour on its arch plate and roof, a name sign from 48 px; [details](skills/sigilsmith/references/identity-sets.md) |
 | remote (`proxy`, `module`/BYOK, `dicebear`, `mock`) | any | 2.7 kB module | cached by content id, instant placeholder, keys never in the bundle; the public DiceBear API is free for non-commercial use only (`check` warns until you acknowledge it or self-host) |
 
 Measured with esbuild + gzip -9 on 2026-11-23 (`npm run measure`); third-party libraries are measured in `spikes/README.md`.

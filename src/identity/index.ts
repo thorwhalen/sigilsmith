@@ -21,6 +21,15 @@
  * Pure and dependency-free (browser and Node). The research behind the defaults is in
  * `docs/research/illustrated-identity/` (face perception: identity rides on few large
  * features at small sizes; visual encoding: the distance and the algorithm).
+ *
+ * Registries (`registry.ts`, re-exported here): `assignIdentities` assigns for a whole
+ * population against a registry value, as a pure function; the `identity` command is its
+ * file adapter.
+ *
+ * Extraction candidate: nothing here names sigilsmith (maximin categorical assignment,
+ * colour-blind-aware OKLab distance, Singleton capacity). It stays a module until a second
+ * consumer appears; an extraction must carry `src/hash.ts` with it, since `maximin@1` is
+ * frozen against its seeded RNG.
  */
 import { seededRng } from '../hash.js';
 import { DEFAULT_VISIONS, worstCaseDeltaE, type Vision } from './colour.js';
@@ -438,3 +447,5 @@ export function formatCode(params: Params, channels?: readonly Channel[]): strin
     })
     .join(';');
 }
+
+export { assignIdentities, emptyRegistry, readRegistry, type AssignIdentitiesOptions, type AssignResult, type AssignedItem, type IdentityKind, type IdentityProblem, type Placement, type Registry, type RegistryEntry } from './registry.js';

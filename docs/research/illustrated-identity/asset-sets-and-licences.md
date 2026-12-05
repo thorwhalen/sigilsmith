@@ -13,7 +13,7 @@ Research theme 1 for [thorwhalen/sigilsmith#27](https://github.com/thorwhalen/si
 
 ## What already exists (in-house)
 
-Two in-house packages were read (README, structure, selected modules). Facts here are from their own source; they are private projects, so this section describes mechanisms only.
+Two in-house packages were read (README, structure, selected modules). Facts here are from their own source (both are public in-house packages); this section describes their mechanisms.
 
 - **A cut-out character package (MIT, Python).** It wraps DiceBear avatars (default `lorelei`, chosen because it is the only CC0 human style shaped like a head-and-shoulders bust) as one head part and fills the rest of a rig from defaults. Reusable ideas, none of them assets:
   - A **per-style licence table as data** (style to licence, author, source URL, credit text) with a refusal rule: a style missing from the table is "unverified" and is refused, not assumed permissive. It encodes the same four-way split as the DiceBear licence page and a gate that stops a CC BY style being used without an acknowledged attribution duty. This is the mechanism sigilsmith's extra should copy (see Licence mechanics).

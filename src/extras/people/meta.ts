@@ -11,6 +11,7 @@
  */
 import type { Channel } from '../../identity/index.js';
 import type { GeneratorMeta } from '../../types.js';
+import { GROUPS } from '../_shared/groups.js';
 
 /** Hair or headwear silhouette: the strongest identity cue at small sizes. */
 export const HAIRS = ['crop', 'bob', 'afro', 'long', 'bun', 'bald', 'beanie', 'quiff', 'ponytail', 'headwrap'] as const;
@@ -20,13 +21,8 @@ export const TOPS = { navy: '#1F2A44', periwinkle: '#7486B7', olive: '#7D6C29', 
 /** Skin tones, light to dark (a cartoon compression of a 10-step scale). Representation, never meaning. */
 export const SKINS = { s1: '#F7DCCB', s2: '#EFC3A4', s3: '#E0A985', s4: '#C98E66', s5: '#AD7450', s6: '#8C5A3C', s7: '#6B432D', s8: '#4A2E21' } as const;
 export const FACES = ['oval', 'round', 'square'] as const;
-/**
- * Group colours, in prefix order: the builder gives them first seen first, so a new group never
- * recolours an earlier one. Frozen: a name not in this table is hashed onto it, and `all`
- * draws one arc per entry, so the table never changes within a major.
- * Worst-case ΔEOK 0.145 across normal, deutan and protan vision.
- */
-export const GROUPS = { blue: '#4A4AE0', gold: '#DCA828', green: '#009059', pink: '#F45FBA', yellow: '#FBE000', purple: '#633086' } as const;
+/** The shared group palette (`src/extras/_shared/groups.ts`). */
+export { GROUPS };
 export const ROLES = ['none', 'star', 'shield', 'diamond'] as const;
 /** Accessories: readable from about 48 px; they raise the space past 1,000 clearly distinct people at 64 px. */
 export const ACCESSORIES = ['none', 'headphones', 'earrings', 'bowtie'] as const;

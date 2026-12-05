@@ -1,6 +1,7 @@
 /** Catalog manifest and params schema for the `buildings@1` extra (Node side). */
 import { z } from 'zod';
 import { defineGeneratorManifest } from '../../node/define.js';
+import { BUILDINGS_KIND } from './kind.js';
 import { meta as mod } from './meta.js';
 
 export default defineGeneratorManifest(
@@ -28,6 +29,7 @@ export default defineGeneratorManifest(
   }).strict(),
   {
     tier: 'extra',
+    identity: BUILDINGS_KIND,
     fixtures: [
       { fields: { key: 'team-studio' } },
       { fields: { key: 'team-ops', identity: 'roof=classic;wall=sand;width=wide;extra=lamp', group: 'gold', members: '6', name: 'Ops' }, params: { detail: 2 } },
