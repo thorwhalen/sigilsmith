@@ -10,6 +10,7 @@ export default defineConfig({
     index: 'src/index.ts',
     remote: 'src/remote.ts',
     features: 'src/features.ts',
+    'identity/index': 'src/identity/index.ts',
     delivery: 'src/delivery.ts',
     'targets/index': 'src/targets/index.ts',
     'zodal/index': 'src/zodal/index.ts',

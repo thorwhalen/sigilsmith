@@ -28,7 +28,7 @@
 ## Things nobody asked that matter
 
 - **The kernel's hue-ring palette collapses for deuteranopes** (fixed lightness) [3]. It is frozen in released generators, so the new generators get their own CVD-checked palette; a separate issue should record it for a future palette major.
-- **Clones of one agent definition** (one definition, several team copies) share identity channels and differ only by the team mark: identity follows the definition, meaning follows the membership.
+- **One item in several groups keeps one face.** An item involved in several teams is drawn with the same identity everywhere; only the group marks differ (identity follows the item, meaning follows its memberships). No view should label the copies as copies.
 - **Diversity of the population is a product claim**: document the sampling and show it in `preview` [4].
 - **The "reads as a face" test** can reuse an open face detector on renders at each size as a crude machine check [2].
 
