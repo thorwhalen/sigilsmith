@@ -70,6 +70,11 @@ const SCHEMA_TOP_KEYS = new Set(['type', 'properties', '$schema', 'title', 'desc
  * Spell out what a param's default already says, so the converter enforces the rest: a rule
  * with no `type` (just `minimum`) would be ignored, and a nested object would let typos through.
  */
+/** The JSON type of a value: `integer` folds into `number`, so `[1, 2.5]` shares one. */
+function jsonKind(value: unknown): string {
+  return Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value;
+}
+
 function completeSchema(schema: Record<string, unknown>, value: unknown): Record<string, unknown> {
   if (['enum', 'const', 'anyOf', 'oneOf', 'allOf'].some((k) => k in schema)) return schema;
   const kind = Array.isArray(value) ? 'array' : value === null ? undefined : typeof value;
@@ -82,8 +87,15 @@ function completeSchema(schema: Record<string, unknown>, value: unknown): Record
   }
   if (type === 'array') {
     // without `items` the converter drops minItems/maxItems, and a rule on the items needs their type too
+    if (schema.items === undefined) {
+      // nothing declared: an item type only when every default element shares it, never a closed object
+      const kinds = new Set((Array.isArray(value) ? value : []).map(jsonKind));
+      const [only] = kinds;
+      const items = kinds.size === 1 && only !== 'object' && only !== 'array' && only !== 'null' ? { type: only } : {};
+      return { ...schema, type, items };
+    }
+    const items = schema.items as Record<string, unknown>;
     const first = Array.isArray(value) ? value[0] : undefined;
-    const items = (schema.items ?? {}) as Record<string, unknown>;
     return { ...schema, type, items: first === undefined ? items : completeSchema(items, first) };
   }
   return type === undefined ? schema : { ...schema, type };
