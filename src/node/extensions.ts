@@ -80,6 +80,12 @@ function completeSchema(schema: Record<string, unknown>, value: unknown): Record
     const properties = Object.fromEntries([...keys].map((k) => [k, completeSchema(declared[k] ?? {}, (value as Record<string, unknown>)[k])]));
     return { additionalProperties: false, ...schema, type, properties };
   }
+  if (type === 'array') {
+    // without `items` the converter drops minItems/maxItems, and a rule on the items needs their type too
+    const first = Array.isArray(value) ? value[0] : undefined;
+    const items = (schema.items ?? {}) as Record<string, unknown>;
+    return { ...schema, type, items: first === undefined ? items : completeSchema(items, first) };
+  }
   return type === undefined ? schema : { ...schema, type };
 }
 
@@ -98,11 +104,9 @@ export function extensionParamsSchema(defaults: Record<string, unknown>, declare
   const shape: Record<string, z.ZodType> = { ...(inferred.shape as Record<string, z.ZodType>) };
   for (const [k, property] of Object.entries(declared.properties!)) {
     if (!isObject(property)) throw new Error(`\`paramsSchema.properties.${k}\` is not a schema object`);
+    // a schema only narrows the defaults' params: a key they do not have (a typo of one) is refused
+    if (!(k in defaults)) throw new Error(`\`paramsSchema.properties.${k}\` names no param in the defaults (${Object.keys(defaults).join(', ') || 'none'})`);
     const narrow = z.fromJSONSchema(completeSchema(property as Record<string, unknown>, defaults[k]) as Parameters<typeof z.fromJSONSchema>[0]);
-    if (!(k in defaults)) {
-      shape[k] = narrow.optional();
-      continue;
-    }
     const base = shape[k]!;
     const both = narrow.superRefine((value, ctx) => {
       const r = base.safeParse(value);
