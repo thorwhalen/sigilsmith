@@ -18,7 +18,7 @@ import { auraField, cyrb53 } from '../src/generators/aura/v1.js';
 import { meta } from '../src/generators/aura/meta.js';
 import { runOperation } from '../src/node/operations.js';
 import { currentChoiceId, pickerChoices, resolveChoice, SigilPicker } from '../src/react/picker.js';
-import { mediaArtwork } from '../src/targets/index.js';
+import { browserProbe, mediaArtwork } from '../src/targets/index.js';
 import { fromDataProvider } from '../src/zodal/index.js';
 import { baseConfig, loaders } from './fixtures.js';
 import { makeProject } from './project.js';
@@ -135,6 +135,47 @@ describe('mediaArtwork (lock-screen art that matches the list)', () => {
     expect(art[0]).toMatchObject({ sizes: '512x512', type: 'image/png' });
     expect(toPng).toHaveBeenCalledWith(expect.stringContaining('<svg'), 512);
     expect(await mediaArtwork(auraSigil(), { id: 's' }, { toPng: async () => Promise.reject(new Error('no canvas')) })).toEqual([]);
+  });
+});
+
+describe('mediaArtwork with a custom picture that does not load', () => {
+  const toPng = async () => 'data:image/png;base64,AA';
+  const fallback = [{ src: 'data:image/png;base64,AA', sizes: '256x256', type: 'image/png' }];
+  const kept = [{ src: '/covers/1.png', sizes: '256x256', type: 'image/png' }];
+
+  it('falls back to the sigil when the probe says no, or throws', async () => {
+    const record = await adoptImage('/covers/1.png');
+    const probe = vi.fn(async () => false);
+    expect(await mediaArtwork(auraSigil(), { id: 's' }, { record, toPng, probe })).toEqual(fallback);
+    expect(probe).toHaveBeenCalledWith('/covers/1.png');
+    expect(await mediaArtwork(auraSigil(), { id: 's' }, { record, toPng, probe: () => Promise.reject(new Error('x')) })).toEqual(fallback);
+    const throws = () => {
+      throw new Error('sync');
+    };
+    expect(await mediaArtwork(auraSigil(), { id: 's' }, { record, toPng, probe: throws })).toEqual(fallback);
+    expect(await mediaArtwork(auraSigil(), { id: 's' }, { record, toPng, probe: false })).toEqual(kept);
+  });
+
+  it('asks the browser by default: load keeps the picture; error or silence gives the sigil', async () => {
+    const record = await adoptImage('/covers/1.png');
+    const stubImage = (event: 'onload' | 'onerror' | null) =>
+      vi.stubGlobal('Image', class {
+        onload: (() => void) | null = null;
+        onerror: (() => void) | null = null;
+        set src(_: string) {
+          if (event) queueMicrotask(() => this[event]?.());
+        }
+      });
+    try {
+      stubImage('onload');
+      expect(await mediaArtwork(auraSigil(), { id: 's' }, { record, toPng })).toEqual(kept);
+      stubImage('onerror');
+      expect(await mediaArtwork(auraSigil(), { id: 's' }, { record, toPng })).toEqual(fallback);
+      stubImage(null);
+      expect(await browserProbe('/covers/1.png', 5)).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

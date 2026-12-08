@@ -73,6 +73,27 @@ export function browserPng(svg: string, size: number): Promise<string> {
   });
 }
 
+/** How long `browserProbe` waits for a picture before giving up on it. */
+export const PROBE_TIMEOUT_MS = 5000;
+
+/** Whether an image URL loads in this browser within `timeoutMs`. True where there is no `Image` to ask. */
+export function browserProbe(url: string, timeoutMs: number = PROBE_TIMEOUT_MS): Promise<boolean> {
+  if (typeof Image === 'undefined') return Promise.resolve(true);
+  return new Promise((resolve) => {
+    const img = new Image();
+    const done = (ok: boolean) => {
+      clearTimeout(timer);
+      img.onload = img.onerror = null;
+      if (!ok) img.src = ''; // stop a download nobody is waiting for
+      resolve(ok);
+    };
+    const timer = setTimeout(() => done(false), timeoutMs);
+    img.onload = () => done(true);
+    img.onerror = () => done(false);
+    img.src = url;
+  });
+}
+
 /** The MIME type of an image URL when it can be told from the URL; undefined otherwise. */
 function typeOfUrl(url: string): string | undefined {
   const data = /^data:([^;,]+)/i.exec(url)?.[1];
@@ -93,22 +114,38 @@ async function blobToDataUrl(blob: Blob): Promise<string> {
  * (an upload or an adopted picture: raster by construction), else a PNG of the item's sigil
  * rendered in the browser (a stored generated image may be SVG, which lock screens refuse).
  * Replaces a hand-rolled canvas copy of an app's thumbnail, so the lock screen can never
- * drift from the list. Never throws: returns `[]` when nothing can be drawn.
+ * drift from the list. A custom URL that does not load (dead, expired, or slower than
+ * `PROBE_TIMEOUT_MS`) falls back to the sigil, as `<Sigil>` does; `probe` replaces the check,
+ * `probe: false` skips it (e.g. when the page's CSP `img-src` blocks a URL the OS can fetch).
+ * Never throws: returns `[]` when nothing can be drawn.
+ *
+ * Because of the check this can take seconds: set the title first, and drop a result that
+ * arrives after the track has changed.
  *
  * ```ts
- * navigator.mediaSession.metadata = new MediaMetadata({ title, artist, artwork: await mediaArtwork(sigil, song, { record: song.sigil }) });
+ * navigator.mediaSession.metadata = new MediaMetadata({ title, artist });
+ * const artwork = await mediaArtwork(sigil, song, { record: song.sigil });
+ * if (song === nowPlaying) navigator.mediaSession.metadata = new MediaMetadata({ title, artist, artwork });
  * ```
  */
 export async function mediaArtwork(
   sigil: { render(item: Item, o?: { size?: number }): Promise<SigilImage> },
   item: Item,
-  o: { record?: SigilRecord | null; size?: number; toPng?: (svg: string, size: number) => Promise<string> } = {},
+  o: {
+    record?: SigilRecord | null;
+    size?: number;
+    toPng?: (svg: string, size: number) => Promise<string>;
+    probe?: ((url: string) => Promise<boolean>) | false;
+  } = {},
 ): Promise<ArtworkImage[]> {
   const size = o.size ?? 256;
   const sizes = `${size}x${size}`;
   const entry = (src: string, type?: string): ArtworkImage[] => [{ src, sizes, ...(type ? { type } : {}) }];
-  if (o.record?.source === 'custom' && o.record.url) return entry(o.record.url, typeOfUrl(o.record.url));
+  const custom = o.record?.source === 'custom' ? o.record.url : undefined;
+  // Through a promise, so a probe that throws or answers synchronously still works.
+  const loads = (url: string) => Promise.resolve(url).then(o.probe || browserProbe).catch(() => false);
   try {
+    if (custom && (o.probe === false || (await loads(custom)))) return entry(custom, typeOfUrl(custom));
     const img = await sigil.render(item, { size });
     if (img.type === 'url') return entry(img.url, img.mime ?? typeOfUrl(img.url));
     if (img.type === 'blob') return entry(await blobToDataUrl(img.blob), img.mime); // a data URL: nothing to revoke
