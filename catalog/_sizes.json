@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-05",
+  "measuredAt": "2026-12-08",
   "method": "esbuild minify esm browser; generator = (kernel+generator) - kernel",
   "kernel": {
     "minBytes": 8927,
@@ -108,9 +108,9 @@
       "brotliBytes": 2497
     },
     "targets": {
-      "minBytes": 1637,
-      "gzipBytes": 937,
-      "brotliBytes": 816
+      "minBytes": 1953,
+      "gzipBytes": 1092,
+      "brotliBytes": 955
     },
     "features": {
       "minBytes": 2992,
