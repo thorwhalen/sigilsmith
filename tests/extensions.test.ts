@@ -97,6 +97,16 @@ describe('extensions', () => {
     expect(lists.safeParse({ list: [2], pal: ['#ffffff'] }).success).toBe(true);
     expect(extensionParamsSchema({ n: [1] }, { properties: { n: { type: 'array', maxItems: 1 } } }).partial().safeParse({ n: [1, 2] }).success).toBe(false);
   });
+  it('infer no more about array items than every default element shows (review of #34)', () => {
+    const lists = extensionParamsSchema({ shapes: [{ r: 1 }], mixed: [1, 'a'], nums: [1, 2.5] }, {
+      properties: { shapes: { maxItems: 3 }, mixed: { maxItems: 3 }, nums: { maxItems: 3 } },
+    }).partial();
+    expect(lists.safeParse({ shapes: [{ r: 1, fill: 'red' }, { side: 2 }] }).success).toBe(true); // items are not closed objects
+    expect(lists.safeParse({ mixed: ['b', 2] }).success).toBe(true);
+    expect(lists.safeParse({ nums: [3] }).success).toBe(true);
+    expect(lists.safeParse({ nums: ['3'] }).success).toBe(false);
+    expect(lists.safeParse({ shapes: [{}, {}, {}, {}] }).success).toBe(false); // the declared rule still holds
+  });
   it('say so when `paramsSchema` is exported where it is not read', async () => {
     const dir = project({});
     writeFileSync(join(dir, 'src', 'sigils', 'orb.mjs'), `${ORB}\nexport const paramsSchema = { properties: {} };`);
