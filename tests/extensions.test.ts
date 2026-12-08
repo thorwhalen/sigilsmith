@@ -87,6 +87,16 @@ describe('extensions', () => {
     expect(() => extensionParamsSchema(defaults, { properties: {}, required: ['blur'] } as never)).toThrow(/required/);
     expect(() => extensionParamsSchema(defaults, { properties: { blur: null } })).toThrow(/not a schema object/);
   });
+  it('refuse a declared param the defaults do not have, and enforce array rules (review of #33)', () => {
+    expect(() => extensionParamsSchema({ blur: 6 }, { properties: { blurr: { type: 'number', maximum: 3 } } })).toThrow(/blurr/);
+    const lists = extensionParamsSchema({ list: [1], pal: ['#000000'] }, {
+      properties: { list: { maxItems: 1 }, pal: { items: { pattern: '^#[0-9a-f]{6}$' } } },
+    }).partial();
+    expect(lists.safeParse({ list: [1, 2, 3] }).success).toBe(false);
+    expect(lists.safeParse({ pal: ['red'] }).success).toBe(false);
+    expect(lists.safeParse({ list: [2], pal: ['#ffffff'] }).success).toBe(true);
+    expect(extensionParamsSchema({ n: [1] }, { properties: { n: { type: 'array', maxItems: 1 } } }).partial().safeParse({ n: [1, 2] }).success).toBe(false);
+  });
   it('say so when `paramsSchema` is exported where it is not read', async () => {
     const dir = project({});
     writeFileSync(join(dir, 'src', 'sigils', 'orb.mjs'), `${ORB}\nexport const paramsSchema = { properties: {} };`);
