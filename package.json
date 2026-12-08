@@ -1,6 +1,6 @@
 {
   "name": "sigilsmith",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Agent-first builder for deterministic identity images (identicons, avatars, thumbnails, favicons): a catalog of generators behind one facade, an SSOT config, and a CLI that chooses, previews, explains and checks.",
   "author": "Thor Whalen",
   "license": "MIT",
@@ -111,7 +111,7 @@
     "prepack": "npm run build && npm run measure && npm run schema && npm run docs"
   },
   "dependencies": {
-    "zod": "^4.1.13"
+    "zod": "^4.2.0"
   },
   "peerDependencies": {
     "@resvg/resvg-js": "^2.6.2",

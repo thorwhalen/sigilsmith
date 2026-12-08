@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { registerExtensions } from '../src/node/builtins.js';
 import { loadConfig } from '../src/node/config.js';
+import { extensionParamsSchema } from '../src/node/extensions.js';
 import { runOperation } from '../src/node/operations.js';
 import { makeProject } from './project.js';
 
@@ -59,6 +60,47 @@ describe('extensions', () => {
     const dir = project({ generators: { 'app-orb@1': { params: { blur: 'soft' } } } });
     const loaded = await loadConfig(undefined, dir);
     expect(loaded.diagnostics.some((d) => d.severity === 'error' && d.code === 'SGS0302' && /blur/.test(String(d.where?.path)))).toBe(true);
+  });
+  it('may declare a JSON Schema for ranges and enums, checked against their own defaults', async () => {
+    const declare = (schema: string) => ORB.replace("defaultInputs: ['$key'],", `defaultInputs: ['$key'],\n  paramsSchema: ${schema},`);
+    const dir = project({ generators: { 'app-orb@1': { params: { blur: 99 } } } });
+    const file = join(dir, 'src', 'sigils', 'orb.mjs');
+    writeFileSync(file, declare("{ properties: { blur: { type: 'number', minimum: 0, maximum: 12 } } }"));
+    const errors = async () => (await loadConfig(undefined, dir)).diagnostics.filter((d) => d.severity === 'error');
+    expect((await errors()).map((d) => [d.code, String(d.where?.path)])).toEqual([['SGS0302', expect.stringContaining('blur')]]);
+    // a default outside the declared range is the author's mistake, said at load
+    registerExtensions([]);
+    writeFileSync(file, declare("{ properties: { blur: { type: 'number', maximum: 3 } } }"));
+    expect((await errors()).find((d) => d.code === 'SGS0112')?.message).toMatch(/default of `blur`/);
+  });
+  it('have a declared schema that only narrows, and refuses what it cannot enforce', () => {
+    const defaults = { blur: 6, c: { x: 1 } };
+    const s = extensionParamsSchema(defaults, { properties: { blur: { minimum: 0 }, c: { type: 'object', properties: { x: { type: 'number' } } } } }).partial();
+    expect(s.safeParse({ blur: 3, c: { x: 2 } }).success).toBe(true);
+    expect(s.safeParse({ blur: 'abc' }).success).toBe(false);
+    expect(s.safeParse({ blur: -1 }).success).toBe(false);
+    expect(s.safeParse({ c: { x: 1, typo: 3 } }).success).toBe(false);
+    // nested rules need no `type` either, and an object declared without properties keeps its keys
+    const nested = extensionParamsSchema(defaults, { properties: { c: { properties: { x: { maximum: 5 } } } } }).partial();
+    expect(nested.safeParse({ c: { x: 9 } }).success).toBe(false);
+    expect(extensionParamsSchema(defaults, { properties: { c: { type: 'object' } } }).partial().safeParse({ c: { x: 4 } }).success).toBe(true);
+    expect(() => extensionParamsSchema(defaults, { properties: {}, required: ['blur'] } as never)).toThrow(/required/);
+    expect(() => extensionParamsSchema(defaults, { properties: { blur: null } })).toThrow(/not a schema object/);
+  });
+  it('say so when `paramsSchema` is exported where it is not read', async () => {
+    const dir = project({});
+    writeFileSync(join(dir, 'src', 'sigils', 'orb.mjs'), `${ORB}\nexport const paramsSchema = { properties: {} };`);
+    expect((await loadConfig(undefined, dir)).diagnostics.find((d) => d.code === 'SGS0112')?.message).toMatch(/by name/);
+  });
+  it('are measured for the budget, and a declared size far from it is flagged', async () => {
+    const dir = project({});
+    mkdirSync(join(dir, 'node_modules'), { recursive: true });
+    symlinkSync(join(process.cwd(), 'node_modules', 'esbuild'), join(dir, 'node_modules', 'esbuild'));
+    writeFileSync(join(dir, 'src', 'sigils', 'orb.mjs'), ORB.replace('gzipBytes: 420', 'gzipBytes: 9000'));
+    await runOperation('build', {}, { cwd: dir });
+    const chk = await runOperation('check', { only: ['budget'] }, { cwd: dir });
+    expect(chk.data.budget.generators['app-orb@1']).toBeLessThan(1000);
+    expect(chk.diagnostics.map((d: { code: string }) => d.code)).toContain('SGS0403');
   });
   it('say what is wrong: missing, not a generator, or a ref already taken', async () => {
     const missing = await loadConfig(undefined, makeProject({ key: { field: 'id' }, extensions: ['./nope.mjs'], policy: { default: 'grid@1' } }));

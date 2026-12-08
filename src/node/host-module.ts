@@ -9,6 +9,7 @@
  * since each load is a new file. Without esbuild, Node imports the file itself (plain JS, or
  * erasable TypeScript with Node's type stripping, 22.18+); JS is cache-busted by its mtime.
  */
+import { PKG_NAME } from '../meta.js';
 import { mkdirSync, mkdtempSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -58,13 +59,13 @@ export async function importHostPackage(spec: string, hostDir: string): Promise<
 
 /**
  * The gzip size of a host module as the browser would ship it (bundled for the browser,
- * minified, the host's packages included), or null without esbuild.
+ * minified, the host's packages included, sigilsmith's own kernel not), or null without esbuild.
  */
 export async function measureHostModule(entry: { file?: string; spec?: string }, hostDir: string): Promise<number | null> {
   const esbuild = await hostEsbuild(entry.file ? dirname(entry.file) : hostDir);
   if (!esbuild) return null;
   const { gzipSync } = await import('node:zlib');
   const contents = entry.file ? `export { default } from ${JSON.stringify(entry.file)};` : `export { default } from ${JSON.stringify(entry.spec)};`;
-  const r = await esbuild.build({ stdin: { contents, resolveDir: hostDir, loader: 'js' }, bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, logLevel: 'silent', external: ['react', 'react/*', 'react-dom'] });
+  const r = await esbuild.build({ stdin: { contents, resolveDir: hostDir, loader: 'js' }, bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, logLevel: 'silent', external: ['react', 'react/*', 'react-dom', PKG_NAME] }); // the kernel is counted once, by the caller
   return gzipSync(r.outputFiles[0]!.contents, { level: 9 }).length;
 }

@@ -31,6 +31,10 @@ import type { Plan } from '../types.js';
 export type Section = 'config' | 'fresh' | 'data' | 'identity' | 'determinism' | 'budget' | 'peers' | 'bypass' | 'targets';
 export const SECTIONS: Section[] = ['config', 'fresh', 'data', 'identity', 'determinism', 'budget', 'peers', 'bypass', 'targets'];
 
+/** How far a declared extension size may sit from the measured one before `check` says so. */
+const SIZE_SLACK_BYTES = 256;
+const SIZE_SLACK_SHARE = 0.25;
+
 const fieldOf = (s: InputSpec) => (typeof s === 'string' ? s : s.field);
 
 function keyFields(loaded: LoadedConfig): string[] {
@@ -254,14 +258,19 @@ export async function check(loaded: LoadedConfig, opts: { only?: Section[] } = {
     const ds: Diagnostic[] = [];
     const sizes = readSizes();
     const refs = shippedRefs(cfg).filter((r) => BUILTIN_BY_REF[r]);
-    // An extension is not in the package's measurements: its declared size, else measured now.
+    // An extension is not in the package's measurements: measured now, else its declared size.
     const generators: Record<string, number | null> = {};
     for (const r of refs) {
       const b = BUILTIN_BY_REF[r]!;
       let size = sizes.generators[r]?.gzipBytes ?? b.manifest.bundleSize.minGzipBytes ?? null;
-      if (size === null && b.manifest.tier === 'extension') {
+      if (b.manifest.tier === 'extension') {
         const spec = b.manifest.importPath!;
-        size = await measureHostModule(isPathSpecifier(spec) ? { file: resolve(loaded.dir, spec) } : { spec }, loaded.dir).catch(() => null);
+        const declared = size;
+        const measured = await measureHostModule(isPathSpecifier(spec) ? { file: resolve(loaded.dir, spec) } : { spec }, loaded.dir).catch(() => null);
+        size = measured ?? declared;
+        if (measured !== null && declared !== null && Math.abs(measured - declared) > Math.max(SIZE_SLACK_BYTES, SIZE_SLACK_SHARE * measured)) {
+          ds.push(diag('SGS0403', 'warning', `the extension \`${r}\` declares \`catalog.gzipBytes: ${declared}\` but measures ${measured}; the budget counts the measured size`));
+        }
         if (size === null) ds.push(diag('SGS0401', 'error', `cannot size the extension \`${r}\`: install esbuild in the project, or declare \`catalog.gzipBytes\` in its module`, { fix: { summary: 'npm i -D esbuild', applicability: 'maybe-incorrect', commands: ['npm i -D esbuild'] } }));
       }
       generators[r] = size;
