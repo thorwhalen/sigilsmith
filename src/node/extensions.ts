@@ -21,7 +21,8 @@
  * targets) load them; catalog, detect-key and adopt never do.
  *
  * Params are validated against a schema inferred from the module's `defaults` (each key's
- * type; no unknown keys), since an extension carries no zod.
+ * type; no unknown keys). A `paramsSchema` property beside `defaults` (plain JSON Schema,
+ * since an extension carries no zod) narrows it further: ranges, enums, patterns.
  */
 import { existsSync } from 'node:fs';
 import { isAbsolute, resolve } from 'node:path';
@@ -43,7 +44,13 @@ export interface ExtensionCatalog {
   gzipBytes?: number;
 }
 
-type ExtensionModule = GeneratorModule<any> & { catalog?: ExtensionCatalog };
+/** A JSON Schema for a generator's params: an object schema with one entry per param. */
+export interface ParamsJsonSchema {
+  type?: 'object';
+  properties?: Record<string, unknown>;
+}
+
+type ExtensionModule = GeneratorModule<any> & { catalog?: ExtensionCatalog; paramsSchema?: ParamsJsonSchema };
 
 /** A zod schema from a module's defaults: each key keeps its type, no unknown keys. */
 export function schemaFromDefaults(defaults: Record<string, unknown>): z.ZodObject<any> {
@@ -53,6 +60,59 @@ export function schemaFromDefaults(defaults: Record<string, unknown>): z.ZodObje
       : z.unknown();
   const shape: Record<string, z.ZodType> = {};
   for (const [k, v] of Object.entries(defaults)) shape[k] = typeOf(v).default(v as never).describe(`(from the extension's defaults: ${JSON.stringify(v)})`);
+  return z.object(shape).strict();
+}
+
+/** What may stand beside `properties`: anything else (`required`, `$defs`…) would be silently unenforced. */
+const SCHEMA_TOP_KEYS = new Set(['type', 'properties', '$schema', 'title', 'description']);
+
+/**
+ * Spell out what a param's default already says, so the converter enforces the rest: a rule
+ * with no `type` (just `minimum`) would be ignored, and a nested object would let typos through.
+ */
+function completeSchema(schema: Record<string, unknown>, value: unknown): Record<string, unknown> {
+  if (['enum', 'const', 'anyOf', 'oneOf', 'allOf'].some((k) => k in schema)) return schema;
+  const kind = Array.isArray(value) ? 'array' : value === null ? undefined : typeof value;
+  const type = schema.type ?? (kind === 'undefined' ? undefined : kind);
+  if (type === 'object' && value && typeof value === 'object') {
+    const declared = (schema.properties ?? {}) as Record<string, Record<string, unknown>>;
+    const keys = new Set([...Object.keys(value), ...Object.keys(declared)]);
+    const properties = Object.fromEntries([...keys].map((k) => [k, completeSchema(declared[k] ?? {}, (value as Record<string, unknown>)[k])]));
+    return { additionalProperties: false, ...schema, type, properties };
+  }
+  return type === undefined ? schema : { ...schema, type };
+}
+
+/**
+ * The params schema of an extension: the types of its defaults, narrowed key by key by its
+ * declared JSON Schema (never widened). Throws when the declaration cannot be enforced as
+ * written, or when the module's own defaults do not satisfy it.
+ */
+export function extensionParamsSchema(defaults: Record<string, unknown>, declared?: ParamsJsonSchema): z.ZodObject<any> {
+  const inferred = schemaFromDefaults(defaults);
+  if (declared === undefined) return inferred;
+  const isObject = (v: unknown) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+  if (!isObject(declared.properties)) throw new Error('`paramsSchema` needs a `properties` object, one entry per param');
+  const extra = Object.keys(declared).filter((k) => !SCHEMA_TOP_KEYS.has(k));
+  if (extra.length) throw new Error(`\`paramsSchema\` is read property by property: \`${extra.join('`, `')}\` would not be enforced`);
+  const shape: Record<string, z.ZodType> = { ...(inferred.shape as Record<string, z.ZodType>) };
+  for (const [k, property] of Object.entries(declared.properties!)) {
+    if (!isObject(property)) throw new Error(`\`paramsSchema.properties.${k}\` is not a schema object`);
+    const narrow = z.fromJSONSchema(completeSchema(property as Record<string, unknown>, defaults[k]) as Parameters<typeof z.fromJSONSchema>[0]);
+    if (!(k in defaults)) {
+      shape[k] = narrow.optional();
+      continue;
+    }
+    const base = shape[k]!;
+    const both = narrow.superRefine((value, ctx) => {
+      const r = base.safeParse(value);
+      if (!r.success) ctx.addIssue({ code: 'custom', message: r.error.issues[0]?.message ?? 'wrong type' });
+    });
+    const own = both.safeParse(defaults[k]);
+    if (!own.success) throw new Error(`the default of \`${k}\` does not satisfy its own \`paramsSchema\`: ${own.error.issues[0]?.message}`);
+    const note = (property as { description?: string }).description ?? `(default: ${JSON.stringify(defaults[k])})`;
+    shape[k] = both.default(defaults[k] as never).describe(note);
+  }
   return z.object(shape).strict();
 }
 
@@ -78,7 +138,7 @@ export function extensionManifest(mod: ExtensionModule, importPath: string, load
       latency: { typicalMs: null, basis: 'estimate' },
       verdictReason: 'An extension named in the config.',
     },
-    schemaFromDefaults(mod.defaults as Record<string, unknown>),
+    extensionParamsSchema(mod.defaults as Record<string, unknown>, mod.paramsSchema),
   );
   b.manifest.importPath = importPath;
   b.manifest.tier = 'extension';
@@ -102,6 +162,7 @@ export async function loadExtensions(specs: string[], dir: string, taken: Set<st
   const fail = (code: 'SGS0112' | 'SGS0113', message: string) => diagnostics.push(diag(code, 'error', message, { where: { path: 'extensions' } }));
   for (const spec of [...new Set(specs)]) {
     let mod: unknown;
+    let namespace: { default?: unknown; paramsSchema?: unknown };
     try {
       if (isPathSpecifier(spec)) {
         const file = resolve(dir, spec);
@@ -109,8 +170,9 @@ export async function loadExtensions(specs: string[], dir: string, taken: Set<st
           fail('SGS0112', `extension \`${spec}\` not found (looked at ${file})`);
           continue;
         }
-        mod = ((await importHostModule(file, dir)) as { default?: unknown }).default;
-      } else mod = ((await importHostPackage(spec, dir)) as { default?: unknown }).default;
+        namespace = (await importHostModule(file, dir)) as typeof namespace;
+      } else namespace = (await importHostPackage(spec, dir)) as typeof namespace;
+      mod = namespace.default;
     } catch (e) {
       fail('SGS0112', `extension \`${spec}\` could not be loaded: ${(e as Error).message}`);
       continue;
@@ -131,9 +193,18 @@ export async function loadExtensions(specs: string[], dir: string, taken: Set<st
       fail('SGS0113', `extension \`${spec}\` declares \`${ref}\`, which is already a generator`);
       continue;
     }
-    taken.add(ref);
     const loaded = mod;
-    manifests.push(extensionManifest(loaded, spec, async () => loaded));
+    if (namespace.paramsSchema !== undefined && loaded.paramsSchema === undefined) {
+      fail('SGS0112', `extension \`${spec}\` exports \`paramsSchema\` by name, where it is not read: make it a property of the default export, beside \`defaults\``);
+      continue;
+    }
+    try {
+      manifests.push(extensionManifest(loaded, spec, async () => loaded));
+    } catch (e) {
+      fail('SGS0112', `extension \`${spec}\` (\`${ref}\`) could not be registered: ${(e as Error).message}`);
+      continue;
+    }
+    taken.add(ref);
   }
   return { manifests, diagnostics };
 }
