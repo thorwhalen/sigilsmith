@@ -122,6 +122,24 @@ describe('extensions', () => {
     expect(chk.data.budget.generators['app-orb@1']).toBeLessThan(1000);
     expect(chk.diagnostics.map((d: { code: string }) => d.code)).toContain('SGS0403');
   });
+  it('count code they share once, and what a sigilsmith subpath brings', async () => {
+    const dir = project({ extensions: ['./src/sigils/orb.mjs', './src/sigils/ring.mjs'], policy: { default: 'app-orb@1', rules: [{ when: { type: 'video' }, use: 'app-ring@1' }] } });
+    mkdirSync(join(dir, 'node_modules', 'sigilsmith'), { recursive: true });
+    symlinkSync(join(process.cwd(), 'node_modules', 'esbuild'), join(dir, 'node_modules', 'esbuild'));
+    // a stand-in for a non-kernel subpath: 4 kB that does not compress away
+    let n = 1;
+    const noise = Array.from({ length: 4000 }, () => String.fromCharCode(97 + ((n = (n * 48271) % 2147483647) % 26))).join('');
+    writeFileSync(join(dir, 'node_modules', 'sigilsmith', 'package.json'), JSON.stringify({ name: 'sigilsmith', type: 'module', exports: { './features': './features.js' } }));
+    writeFileSync(join(dir, 'node_modules', 'sigilsmith', 'features.js'), `export const noise = ${JSON.stringify(noise)};`);
+    const using = `import { noise } from 'sigilsmith/features';\n${ORB.replace('gzipBytes: 420, ', '').replace('const hue =', 'globalThis.n = noise; const hue =')}`;
+    writeFileSync(join(dir, 'src', 'sigils', 'orb.mjs'), using);
+    writeFileSync(join(dir, 'src', 'sigils', 'ring.mjs'), using.replace("id: 'app-orb'", "id: 'app-ring'"));
+    const chk = await runOperation('check', { only: ['budget'] }, { cwd: dir });
+    const { generators, totalGzip, kernelGzip, sharedGzip } = chk.data.budget;
+    expect(generators['app-orb@1']).toBeGreaterThan(1000); // the subpath's code is counted
+    expect(sharedGzip).toBeGreaterThan(1000); // and once in the total
+    expect(totalGzip).toBe(kernelGzip + Object.values(generators as Record<string, number>).reduce((a, b) => a + b, 0) - sharedGzip);
+  });
   it('say what is wrong: missing, not a generator, or a ref already taken', async () => {
     const missing = await loadConfig(undefined, makeProject({ key: { field: 'id' }, extensions: ['./nope.mjs'], policy: { default: 'grid@1' } }));
     expect(missing.diagnostics.map((d) => d.code)).toContain('SGS0112');

@@ -57,15 +57,33 @@ export async function importHostPackage(spec: string, hostDir: string): Promise<
   return import(pathToFileURL(stub).href);
 }
 
+/** A host module to size: a file of the project, or a package it depends on. */
+export type HostEntry = { file?: string; spec?: string };
+
 /**
- * The gzip size of a host module as the browser would ship it (bundled for the browser,
- * minified, the host's packages included, sigilsmith's own kernel not), or null without esbuild.
+ * The gzip size of host modules as the browser would ship them together (bundled for the
+ * browser, minified, the host's packages included and code they share counted once), or null
+ * without esbuild. React and sigilsmith's kernel entry (the bare package name) are left out:
+ * the kernel is counted once, by the caller. A `sigilsmith/*` subpath is not the kernel, so
+ * what it brings is counted here.
  */
-export async function measureHostModule(entry: { file?: string; spec?: string }, hostDir: string): Promise<number | null> {
-  const esbuild = await hostEsbuild(entry.file ? dirname(entry.file) : hostDir);
+export async function measureHostModules(entries: readonly HostEntry[], hostDir: string): Promise<number | null> {
+  const first = entries[0];
+  if (!first) return 0;
+  const esbuild = await hostEsbuild(first.file ? dirname(first.file) : hostDir);
   if (!esbuild) return null;
   const { gzipSync } = await import('node:zlib');
-  const contents = entry.file ? `export { default } from ${JSON.stringify(entry.file)};` : `export { default } from ${JSON.stringify(entry.spec)};`;
-  const r = await esbuild.build({ stdin: { contents, resolveDir: hostDir, loader: 'js' }, bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, logLevel: 'silent', external: ['react', 'react/*', 'react-dom', PKG_NAME] }); // the kernel is counted once, by the caller
+  const contents = entries.map((e, i) => `export { default as m${i} } from ${JSON.stringify(e.file ?? e.spec)};`).join('\n');
+  // `external: ['name']` would also take `name/*`, so the kernel entry is matched exactly
+  const kernelOnly: import('esbuild').Plugin = {
+    name: 'external-kernel',
+    setup: (build) => build.onResolve({ filter: new RegExp(`^${PKG_NAME}$`) }, (args) => ({ path: args.path, external: true })),
+  };
+  const r = await esbuild.build({ stdin: { contents, resolveDir: hostDir, loader: 'js' }, bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, logLevel: 'silent', external: ['react', 'react/*', 'react-dom'], plugins: [kernelOnly] });
   return gzipSync(r.outputFiles[0]!.contents, { level: 9 }).length;
+}
+
+/** {@link measureHostModules} for one module. */
+export function measureHostModule(entry: HostEntry, hostDir: string): Promise<number | null> {
+  return measureHostModules([entry], hostDir);
 }
