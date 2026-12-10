@@ -84,4 +84,4 @@ const a = assign(tool.id, channels, { peers, atPx: 48, ...(object ? { fixed: { o
 
 ## Not yet
 
-A user's upload always shows with a mark (a round upload badge, `mark@1`): show any record through `displaySrc(record)` (or `<Sigil>`, `deliver`, `mediaArtwork`, which do), never through `record.url`. An app's own pictures (`pictureRecord`, `adoptImage`) are not marked. Uploads stored before 0.9 show the generated sigil until `markRecord(record, { store })` gives them their marked copy (run it once per record and save the result).
+A non-removable mark for user-supplied images is designed (`docs/design/illustrated-identity.md`); its display choke point, `displaySrc(record)`, is in place, so show records through it rather than `record.url`.

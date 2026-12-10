@@ -41,7 +41,7 @@ When each item has a screenshot a user would recognise (a game's signature momen
 - Changing a rule, weights, `policy.salt`, the key or a generator's inputs changes images; `check identity` lists which items. Only `build --accept` after the user agrees.
 - Next to a name the image is decorative: `alt=""` (the default).
 - Renaming a data field: change the config only. Inputs are seeded by value, so `{ "field": "name", "as": "title" }` keeps both the image and the name the generator sees.
-- User uploads go through `storeCustom` (raster only, bytes sniffed, size-capped); never store user SVG without server-side sanitising. An upload is shown marked: put a record on screen through `displaySrc(record)` (or `<Sigil>` / `deliver`), never `record.url`.
+- User uploads go through `storeCustom` (raster only, bytes sniffed, size-capped); never store user SVG without server-side sanitising. To show a record in your own `<img>`, use `displaySrc(record)`, not `record.url` (user uploads will carry a mark there).
 - API keys never go in the config or the bundle: use `remote.<ref>.transport: "proxy"` (your server holds the key) or a BYOK module transport.
 - Crawler targets (og:image, favicons) need stored PNG files at stable URLs; `derived` (render-on-read) delivery cannot serve them.
 

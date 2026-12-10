@@ -11,14 +11,14 @@
  * default; `fromDataProvider` (in `sigilsmith/zodal`) adapts any zodal blob provider.
  */
 import { sha256Hex } from './hash.js';
+import { displaySrc } from './display.js';
 import { sniffMime } from './image-info.js';
 import { digestInputOf, idsOf, inputsDigestOf } from './ids.js';
-import { displaySrc, MARK, markCustom, needsMark, type MarkVersion } from './mark.js';
 import type { Sigil } from './sigil.js';
 import { toBytes, toDisplayUrl, svgToDataUrl } from './svg.js';
 import type { Item, Plan, SigilImage } from './types.js';
 
-export { displaySrc, MARK, markCustom, needsMark, type MarkVersion };
+export { displaySrc };
 
 export type Strategy = 'materialized' | 'derived' | 'hybrid';
 
@@ -70,10 +70,6 @@ export interface SigilRecord {
   declinedDigest?: string;
   /** For a custom image: uploaded by a user, or adopted from an image the app already had (`adoptImage`). */
   origin?: 'upload' | 'adopted';
-  /** For a user upload: the URL of its marked derivative, the only one `displaySrc` shows (the original stays at `url`). */
-  markedUrl?: string;
-  /** For a user upload: which mark `markedUrl` carries. */
-  mark?: MarkVersion;
   /** For a custom image picked among an app's candidates: that candidate's id (the picker matches on it). */
   from?: string;
 }
@@ -162,46 +158,8 @@ export async function storeCustom(data: Uint8Array, mime: string, o: { store?: I
   const isSvg = !sniffed && mime === 'image/svg+xml';
   if (!sniffed && !(isSvg && allowSvg)) throw new Error(`SGS0110: upload is not a PNG, JPEG, GIF or WebP image${isSvg ? ' (SVG needs allowSvg and server-side sanitising)' : ''}`);
   const contentId = `sg_${(await sha256Hex(data)).slice(0, 32)}`;
-  const store = o.store ?? defaultStore();
-  const storedMime = sniffed ?? 'image/svg+xml';
-  const url = await store.put(contentId, data, { mime: storedMime });
-  const record: SigilRecord = { source: 'custom', contentId, inputsDigest: '', url, frozen: true, origin: o.origin ?? 'upload' };
-  return needsMark(record) ? { ...record, ...(await storeMarked(store, contentId, data, storedMime)) } : record;
-}
-
-/** Store the marked derivative of an upload next to its original (`<contentId>_m1`). */
-async function storeMarked(store: ImageStore, contentId: string, data: Uint8Array, mime: string): Promise<Pick<SigilRecord, 'markedUrl' | 'mark'>> {
-  const svg = new TextEncoder().encode(markCustom(data, mime));
-  return { markedUrl: await store.put(`${contentId}_m1`, svg, { mime: 'image/svg+xml' }), mark: MARK };
-}
-
-/** Bytes and type of a `data:` URL (base64 or percent-encoded), or null for any other URL. */
-function fromDataUrl(url: string): { data: Uint8Array; mime: string } | null {
-  const m = /^data:([^;,]+)((?:;[^;,]*)*?)(;base64)?,(.*)$/s.exec(url);
-  if (!m) return null;
-  const body = m[4]!;
-  if (!m[3]) return { data: new TextEncoder().encode(decodeURIComponent(body)), mime: m[1]! };
-  const bin = atob(body);
-  const data = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) data[i] = bin.charCodeAt(i);
-  return { data, mime: m[1]! };
-}
-
-/**
- * Give a user upload stored before 0.9 (no `markedUrl`) its marked derivative, so
- * `displaySrc` shows it again: the migration for uploads on a remote store. Fetches the
- * original (a `data:` URL is read in place), stores the derivative and returns the
- * updated record for the app to save. Any other record is returned unchanged.
- */
-export async function markRecord(record: SigilRecord, o: { store: ImageStore; fetch?: typeof fetch }): Promise<SigilRecord> {
-  if (!needsMark(record) || (record.markedUrl && record.mark === MARK) || !record.url) return record;
-  let bytes = fromDataUrl(record.url);
-  if (!bytes) {
-    const res = await (o.fetch ?? fetch)(record.url);
-    if (!res.ok) throw new Error(`SGS0111: could not fetch ${record.url}: HTTP ${res.status}`);
-    bytes = { data: new Uint8Array(await res.arrayBuffer()), mime: res.headers.get('content-type') ?? 'image/png' };
-  }
-  return { ...record, ...(await storeMarked(o.store, record.contentId, bytes.data, bytes.mime)) };
+  const url = await (o.store ?? defaultStore()).put(contentId, data, { mime: sniffed ?? 'image/svg+xml' });
+  return { source: 'custom', contentId, inputsDigest: '', url, frozen: true, origin: o.origin ?? 'upload' };
 }
 
 /**

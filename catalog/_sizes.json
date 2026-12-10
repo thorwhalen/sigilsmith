@@ -17,7 +17,7 @@
       "minBytes": 2614,
       "gzipBytes": 1193,
       "brotliBytes": 1066,
-      "standaloneGzipBytes": 1966
+      "standaloneGzipBytes": 1969
     },
     "emoji@1": {
       "minBytes": 3381,
@@ -29,7 +29,7 @@
       "minBytes": 4826,
       "gzipBytes": 2137,
       "brotliBytes": 2008,
-      "standaloneGzipBytes": 2842
+      "standaloneGzipBytes": 2848
     },
     "grid@1": {
       "minBytes": 1293,
@@ -41,13 +41,13 @@
       "minBytes": 1549,
       "gzipBytes": 784,
       "brotliBytes": 694,
-      "standaloneGzipBytes": 1596
+      "standaloneGzipBytes": 1595
     },
     "minidenticons@1": {
       "minBytes": 1480,
       "gzipBytes": 697,
       "brotliBytes": 615,
-      "standaloneGzipBytes": 1058
+      "standaloneGzipBytes": 1060
     },
     "rings@1": {
       "minBytes": 1261,
@@ -89,28 +89,28 @@
   "modules": {
     "remote": {
       "minBytes": 5693,
-      "gzipBytes": 2821,
-      "brotliBytes": 2516
+      "gzipBytes": 2818,
+      "brotliBytes": 2511
     },
     "delivery": {
-      "minBytes": 3834,
-      "gzipBytes": 1715,
-      "brotliBytes": 1544
+      "minBytes": 3750,
+      "gzipBytes": 1679,
+      "brotliBytes": 1515
     },
     "react": {
-      "minBytes": 4448,
-      "gzipBytes": 2066,
-      "brotliBytes": 1859
+      "minBytes": 4363,
+      "gzipBytes": 2034,
+      "brotliBytes": 1837
     },
     "picker": {
-      "minBytes": 8752,
-      "gzipBytes": 3596,
-      "brotliBytes": 3304
+      "minBytes": 6767,
+      "gzipBytes": 2747,
+      "brotliBytes": 2499
     },
     "targets": {
-      "minBytes": 2190,
-      "gzipBytes": 1178,
-      "brotliBytes": 1039
+      "minBytes": 1999,
+      "gzipBytes": 1109,
+      "brotliBytes": 976
     },
     "features": {
       "minBytes": 2992,

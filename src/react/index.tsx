@@ -15,9 +15,9 @@
  */
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import type { SigilRecord } from '../delivery.js';
-import { displaySrc } from '../mark.js';
+import { displaySrc } from '../display.js';
 
-/** The `src` to show for a record outside `<Sigil>`: a user upload only ever marked (#27). */
+/** The `src` to show for a record outside `<Sigil>`: read a record's image through it, never `record.url`. */
 export { displaySrc };
 import type { Sigil as SigilApi } from '../sigil.js';
 import { toDisplayUrl } from '../svg.js';
