@@ -18,7 +18,7 @@ Vanilla: `const img = await sigil.render(item); el.src = toDisplayUrl(img);` (`t
 - `derived` (what `init` writes): nothing stored; `<Sigil>` renders on every view. Only for pure generators (`check` enforces it). Images follow their inputs: if a generator reads the title, renaming the item changes its image, with no prompt.
 - `hybrid`: shows a local render at once, stores in the background (`delivered.stored`).
 
-Storage is the `store` argument: `memoryStore()` by default; any zodal blob provider through `fromDataProvider(provider)` from `sigilsmith/zodal` (`createHttpBlobProvider` from `@zodal/store-http` for your API, `createIndexedDBBlobProvider` from `@zodal/store-localstorage` for offline). Custom uploads use `storeCustom(bytes, mime, { store })` and are never overwritten.
+Storage is the `store` argument: `memoryStore()` by default; any zodal blob provider through `fromDataProvider(provider)` from `sigilsmith/zodal` (`createHttpBlobProvider` from `@zodal/store-http` for your API, `createIndexedDBBlobProvider` from `@zodal/store-localstorage` for offline). Custom uploads use `storeCustom(bytes, mime, { store })` and are never overwritten. Show any record in your own `<img>` through `displaySrc(record)` (from `sigilsmith/delivery` or `sigilsmith/react`), not `record.url`: user uploads will be marked there.
 
 **The upload endpoint is yours.** Treat client images as untrusted: cap size, check the MIME and magic bytes, prefer PNG; if you accept SVG, sanitize it and serve with `Content-Security-Policy: sandbox` and `X-Content-Type-Options: nosniff`, or re-render it on the server from the item's inputs (sigilsmith's in-house generators run in Node too).
 

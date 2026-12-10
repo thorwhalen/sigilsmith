@@ -5,6 +5,7 @@
  * `sigilsmith/node` (`emitTargets`).
  */
 import type { SigilRecord } from '../delivery.js';
+import { displaySrc } from '../display.js';
 import type { Item, SigilImage } from '../types.js';
 import { TARGETS, type TargetSpec } from './registry.js';
 
@@ -40,7 +41,8 @@ export function setMediaSessionArtwork(
   nav: { mediaSession?: MediaSession } = typeof navigator === 'undefined' ? {} : navigator,
 ): boolean {
   if (!nav.mediaSession || typeof MediaMetadata === 'undefined') return false;
-  const artwork = Array.isArray(art) ? art : art.url ? [{ src: art.url, sizes: '512x512', type: art.url.includes('svg') ? 'image/svg+xml' : 'image/png' }] : [];
+  const src = Array.isArray(art) ? undefined : displaySrc(art);
+  const artwork = Array.isArray(art) ? art : src ? [{ src, sizes: '512x512', type: src.includes('svg') ? 'image/svg+xml' : 'image/png' }] : [];
   nav.mediaSession.metadata = new MediaMetadata({ ...meta, artwork });
   return true;
 }
@@ -141,7 +143,7 @@ export async function mediaArtwork(
   const size = o.size ?? 256;
   const sizes = `${size}x${size}`;
   const entry = (src: string, type?: string): ArtworkImage[] => [{ src, sizes, ...(type ? { type } : {}) }];
-  const custom = o.record?.source === 'custom' ? o.record.url : undefined;
+  const custom = o.record?.source === 'custom' ? displaySrc(o.record) : undefined;
   // Through a promise, so a probe that throws or answers synchronously still works.
   const loads = (url: string) => Promise.resolve(url).then(o.probe || browserProbe).catch(() => false);
   try {

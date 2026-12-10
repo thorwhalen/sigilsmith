@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-08",
+  "measuredAt": "2026-12-10",
   "method": "esbuild minify esm browser; generator = (kernel+generator) - kernel",
   "kernel": {
     "minBytes": 8927,
@@ -93,24 +93,24 @@
       "brotliBytes": 2511
     },
     "delivery": {
-      "minBytes": 3723,
-      "gzipBytes": 1669,
-      "brotliBytes": 1504
+      "minBytes": 3750,
+      "gzipBytes": 1679,
+      "brotliBytes": 1515
     },
     "react": {
-      "minBytes": 4331,
-      "gzipBytes": 2022,
-      "brotliBytes": 1830
+      "minBytes": 4363,
+      "gzipBytes": 2034,
+      "brotliBytes": 1837
     },
     "picker": {
       "minBytes": 6767,
-      "gzipBytes": 2745,
-      "brotliBytes": 2497
+      "gzipBytes": 2747,
+      "brotliBytes": 2499
     },
     "targets": {
-      "minBytes": 1953,
-      "gzipBytes": 1092,
-      "brotliBytes": 955
+      "minBytes": 1999,
+      "gzipBytes": 1109,
+      "brotliBytes": 976
     },
     "features": {
       "minBytes": 2992,

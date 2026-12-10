@@ -11,11 +11,14 @@
  * default; `fromDataProvider` (in `sigilsmith/zodal`) adapts any zodal blob provider.
  */
 import { sha256Hex } from './hash.js';
+import { displaySrc } from './display.js';
 import { sniffMime } from './image-info.js';
 import { digestInputOf, idsOf, inputsDigestOf } from './ids.js';
 import type { Sigil } from './sigil.js';
 import { toBytes, toDisplayUrl, svgToDataUrl } from './svg.js';
 import type { Item, Plan, SigilImage } from './types.js';
+
+export { displaySrc };
 
 export type Strategy = 'materialized' | 'derived' | 'hybrid';
 
@@ -114,7 +117,7 @@ async function encode(image: SigilImage, format: 'svg' | 'png', size: number, ra
  * generator) is never rendered or paid for again. A custom record passes through.
  */
 export async function deliver(sigil: Sigil, item: Item, o: DeliverOptions = {}): Promise<Delivered> {
-  if (o.record?.source === 'custom') return { record: o.record, display: o.record.url ?? '' };
+  if (o.record?.source === 'custom') return { record: o.record, display: displaySrc(o.record) ?? '' };
   const strategy = o.strategy ?? sigil.config.delivery.strategy;
   const format = o.format ?? sigil.config.delivery.format ?? 'svg';
   const size = o.size ?? (format === 'png' ? 256 : 64);

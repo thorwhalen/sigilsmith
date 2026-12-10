@@ -84,4 +84,4 @@ const a = assign(tool.id, channels, { peers, atPx: 48, ...(object ? { fixed: { o
 
 ## Not yet
 
-A non-removable mark for user-supplied images is designed (`docs/design/illustrated-identity.md`) and comes next.
+A non-removable mark for user-supplied images is designed (`docs/design/illustrated-identity.md`); its display choke point, `displaySrc(record)`, is in place, so show records through it rather than `record.url`.
