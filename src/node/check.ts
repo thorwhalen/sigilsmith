@@ -17,7 +17,7 @@ import type { InputSpec, Item } from '../types.js';
 import { computeLock, HEADER_HASH_RE, installedVersion, type Lock } from './build.js';
 import { BUILTIN_BY_REF } from './builtins.js';
 import { isPathSpecifier } from './extensions.js';
-import { measureHostModule } from './host-module.js';
+import { measureHostModule, measureHostModules, type HostEntry } from './host-module.js';
 import { readSizes } from './catalog.js';
 import { CONFIG_FILE } from '../meta.js';
 import { loadSamples, referencedRefs, shippedRefs, type LoadedConfig } from './config.js';
@@ -172,7 +172,8 @@ const usesPicker = (loaded: LoadedConfig) => sourcesUse(loaded, (t) => t.include
 
 export interface CheckData {
   sections: Record<Section, 'pass' | 'fail' | 'warn' | 'skip'>;
-  budget?: { kernelGzip: number | null; generators: Record<string, number | null>; totalGzip: number | null; maxGzipBytes: number | null };
+  /** `generators`: each one's own size; `sharedGzip`: what extensions share, taken off `totalGzip` once. */
+  budget?: { kernelGzip: number | null; generators: Record<string, number | null>; totalGzip: number | null; maxGzipBytes: number | null; sharedGzip?: number };
   identity?: { samples: number; changed: string[]; generatorsChanged: string[] };
 }
 
@@ -260,14 +261,17 @@ export async function check(loaded: LoadedConfig, opts: { only?: Section[] } = {
     const refs = shippedRefs(cfg).filter((r) => BUILTIN_BY_REF[r]);
     // An extension is not in the package's measurements: measured now, else its declared size.
     const generators: Record<string, number | null> = {};
+    const measuredExtensions: { entry: HostEntry; size: number }[] = [];
     for (const r of refs) {
       const b = BUILTIN_BY_REF[r]!;
       let size = sizes.generators[r]?.gzipBytes ?? b.manifest.bundleSize.minGzipBytes ?? null;
       if (b.manifest.tier === 'extension') {
         const spec = b.manifest.importPath!;
         const declared = size;
-        const measured = await measureHostModule(isPathSpecifier(spec) ? { file: resolve(loaded.dir, spec) } : { spec }, loaded.dir).catch(() => null);
+        const entry = isPathSpecifier(spec) ? { file: resolve(loaded.dir, spec) } : { spec };
+        const measured = await measureHostModule(entry, loaded.dir).catch(() => null);
         size = measured ?? declared;
+        if (measured !== null) measuredExtensions.push({ entry, size: measured });
         if (measured !== null && declared !== null && Math.abs(measured - declared) > Math.max(SIZE_SLACK_BYTES, SIZE_SLACK_SHARE * measured)) {
           ds.push(diag('SGS0403', 'warning', `the extension \`${r}\` declares \`catalog.gzipBytes: ${declared}\` but measures ${measured}; the budget counts the measured size`));
         }
@@ -287,9 +291,13 @@ export async function check(loaded: LoadedConfig, opts: { only?: Section[] } = {
     if (usesTargets(loaded)) generators['(targets module)'] = modules.targets?.gzipBytes ?? null;
     if (loaded.features.length) generators['(features module)'] = modules.features?.gzipBytes ?? null;
     const known = [kernelGzip, ...Object.values(generators)];
-    const totalGzip = known.every((x) => x !== null) ? (known as number[]).reduce((a, b) => a + b, 0) : null;
+    // Code two extensions share is shipped once: the total counts them bundled together.
+    const apart = measuredExtensions.reduce((a, e) => a + e.size, 0);
+    const together = measuredExtensions.length > 1 ? await measureHostModules(measuredExtensions.map((e) => e.entry), loaded.dir).catch(() => null) : null;
+    const shared = together === null ? 0 : Math.max(0, apart - together);
+    const totalGzip = known.every((x) => x !== null) ? (known as number[]).reduce((a, b) => a + b, 0) - shared : null;
     const max = cfg.budget.maxGzipBytes ?? null;
-    data.budget = { kernelGzip, generators, totalGzip, maxGzipBytes: max };
+    data.budget = { kernelGzip, generators, totalGzip, maxGzipBytes: max, ...(shared ? { sharedGzip: shared } : {}) };
     if (max !== null && totalGzip === null) ds.push(diag('SGS0401', 'warning', 'sizes not measured for this package build; cannot check the budget', { fix: { summary: 'run `npm run measure` in the sigilsmith package', applicability: 'unspecified' } }));
     if (max !== null && totalGzip !== null && totalGzip > max) {
       // Room for one generator in place of the largest: the budget minus everything else.
@@ -297,8 +305,10 @@ export async function check(loaded: LoadedConfig, opts: { only?: Section[] } = {
       // only fix is a larger budget, so no catalog command is offered.
       const gens = Object.entries(generators).filter(([r]) => !r.startsWith('('));
       const biggest = gens.sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))[0];
-      const fixed = totalGzip - gens.reduce((a, [, g]) => a + (g ?? 0), 0);
-      const room = max - (totalGzip - (biggest?.[1] ?? 0));
+      const fixed = totalGzip + shared - gens.reduce((a, [, g]) => a + (g ?? 0), 0);
+      // replacing an extension leaves what it shared with the others
+      const kept = BUILTIN_BY_REF[biggest?.[0] ?? '']?.manifest.tier === 'extension' ? shared : 0;
+      const room = max - (totalGzip + kept - (biggest?.[1] ?? 0));
       const fix =
         fixed >= max
           ? { summary: `the kernel and modules alone take ${fixed} B, over the ${max} B total; raise budget.maxGzipBytes to at least ${totalGzip}`, applicability: 'maybe-incorrect' as const, edits: [{ file: loaded.path, path: 'budget.maxGzipBytes', set: totalGzip }] }

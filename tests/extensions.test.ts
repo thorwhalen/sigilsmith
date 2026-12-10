@@ -4,6 +4,8 @@
  * hand-rolled thumbnail so moving to sigilsmith changes no image.
  */
 import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { measureHostModule } from '../src/node/host-module';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { registerExtensions } from '../src/node/builtins.js';
@@ -122,6 +124,24 @@ describe('extensions', () => {
     expect(chk.data.budget.generators['app-orb@1']).toBeLessThan(1000);
     expect(chk.diagnostics.map((d: { code: string }) => d.code)).toContain('SGS0403');
   });
+  it('count code they share once, and what a sigilsmith subpath brings', async () => {
+    const dir = project({ extensions: ['./src/sigils/orb.mjs', './src/sigils/ring.mjs'], policy: { default: 'app-orb@1', rules: [{ when: { type: 'video' }, use: 'app-ring@1' }] } });
+    mkdirSync(join(dir, 'node_modules', 'sigilsmith'), { recursive: true });
+    symlinkSync(join(process.cwd(), 'node_modules', 'esbuild'), join(dir, 'node_modules', 'esbuild'));
+    // a stand-in for a non-kernel subpath: 4 kB that does not compress away
+    let n = 1;
+    const noise = Array.from({ length: 4000 }, () => String.fromCharCode(97 + ((n = (n * 48271) % 2147483647) % 26))).join('');
+    writeFileSync(join(dir, 'node_modules', 'sigilsmith', 'package.json'), JSON.stringify({ name: 'sigilsmith', type: 'module', exports: { './features': './features.js' } }));
+    writeFileSync(join(dir, 'node_modules', 'sigilsmith', 'features.js'), `export const noise = ${JSON.stringify(noise)};`);
+    const using = `import { noise } from 'sigilsmith/features';\n${ORB.replace('gzipBytes: 420, ', '').replace('const hue =', 'globalThis.n = noise; const hue =')}`;
+    writeFileSync(join(dir, 'src', 'sigils', 'orb.mjs'), using);
+    writeFileSync(join(dir, 'src', 'sigils', 'ring.mjs'), using.replace("id: 'app-orb'", "id: 'app-ring'"));
+    const chk = await runOperation('check', { only: ['budget'] }, { cwd: dir });
+    const { generators, totalGzip, kernelGzip, sharedGzip } = chk.data.budget;
+    expect(generators['app-orb@1']).toBeGreaterThan(1000); // the subpath's code is counted
+    expect(sharedGzip).toBeGreaterThan(1000); // and once in the total
+    expect(totalGzip).toBe(kernelGzip + Object.values(generators as Record<string, number>).reduce((a, b) => a + b, 0) - sharedGzip);
+  });
   it('say what is wrong: missing, not a generator, or a ref already taken', async () => {
     const missing = await loadConfig(undefined, makeProject({ key: { field: 'id' }, extensions: ['./nope.mjs'], policy: { default: 'grid@1' } }));
     expect(missing.diagnostics.map((d) => d.code)).toContain('SGS0112');
@@ -187,4 +207,17 @@ describe('extensions', () => {
     const other = await loadConfig(undefined, makeProject({ key: { field: 'id' }, policy: { default: 'app-orb@1' } }));
     expect(other.diagnostics.map((d) => d.code)).toContain('SGS0104');
   });
+});
+
+it('counts a sigilsmith subpath only for what it adds to the kernel the app already has', async () => {
+  const dir = makeProject({ key: { field: 'id' }, policy: { default: 'grid@1' } });
+  mkdirSync(join(dir, 'node_modules'), { recursive: true });
+  symlinkSync(join(process.cwd(), 'node_modules', 'esbuild'), join(dir, 'node_modules', 'esbuild'));
+  symlinkSync(process.cwd(), join(dir, 'node_modules', 'sigilsmith')); // the built package
+  writeFileSync(join(dir, 'x.mjs'), `import { planFeatures } from 'sigilsmith/features';\nexport default planFeatures;`);
+  const esbuild = await import('esbuild');
+  const alone = await esbuild.build({ entryPoints: [join(dir, 'x.mjs')], bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, logLevel: 'silent' });
+  const counted = await measureHostModule({ file: join(dir, 'x.mjs') }, dir);
+  expect(counted).toBeGreaterThan(100);
+  expect(counted).toBeLessThan(gzipSync(alone.outputFiles[0]!.contents, { level: 9 }).length);
 });
