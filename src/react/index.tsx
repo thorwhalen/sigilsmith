@@ -15,6 +15,10 @@
  */
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import type { SigilRecord } from '../delivery.js';
+import { displaySrc } from '../mark.js';
+
+/** The `src` to show for a record outside `<Sigil>`: a user upload only ever marked (#27). */
+export { displaySrc };
 import type { Sigil as SigilApi } from '../sigil.js';
 import { toDisplayUrl } from '../svg.js';
 import type { Item, SigilImage } from '../types.js';
@@ -47,7 +51,7 @@ export interface UseSigilResult {
 export function useSigil(item: Item, opts: { size?: number; record?: SigilRecord | null; sigil?: SigilApi } = {}): UseSigilResult {
   const sigil = useSigilApi(opts.sigil);
   const user = useUserVersion(sigil) as { enabled?: boolean } | undefined;
-  const storedUrl = opts.record?.url;
+  const storedUrl = displaySrc(opts.record);
   const custom = opts.record?.source === 'custom';
   const recordRef = opts.record?.ref;
   const itemKey = JSON.stringify(item);
@@ -158,7 +162,8 @@ export function SigilFailure({ box, className, size, alt, retry, onRetry }: { bo
  * once its URL failed to load, unless `fallback` is off. Pure; `<Sigil>` keeps `failedUrl`.
  */
 export function shownRecord(record: SigilRecord | null | undefined, failedUrl: string | null, fallback = true): SigilRecord | null | undefined {
-  return fallback && record?.source === 'custom' && record.url !== undefined && record.url === failedUrl ? null : record;
+  const src = record?.source === 'custom' ? displaySrc(record) : undefined;
+  return fallback && src !== undefined && src === failedUrl ? null : record;
 }
 
 export function Sigil(props: SigilProps) {
@@ -166,8 +171,9 @@ export function Sigil(props: SigilProps) {
   const { record, fallback = true } = props;
   // The picture wins when it exists and loads; otherwise the generated sigil.
   const shown = shownRecord(record, failed, fallback);
-  const canFail = fallback && shown?.source === 'custom' && shown.url !== undefined;
-  return <SigilImage {...props} {...(shown !== undefined ? { record: shown } : {})} onFail={canFail ? () => setFailed(shown.url ?? null) : undefined} />;
+  const shownSrc = shown?.source === 'custom' ? displaySrc(shown) : undefined;
+  const canFail = fallback && shownSrc !== undefined;
+  return <SigilImage {...props} {...(shown !== undefined ? { record: shown } : {})} onFail={canFail ? () => setFailed(shownSrc) : undefined} />;
 }
 
 function SigilImage({ item, size = 40, height: boxHeight, objectPosition, record, alt = '', className, style, radius = '20%', sigil, retry: showRetry = true, onFail }: SigilProps & { onFail?: (() => void) | undefined }) {

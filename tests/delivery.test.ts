@@ -41,8 +41,8 @@ describe('delivery strategies (B18)', () => {
   it('custom images go through the same store', async () => {
     const s = countingStore();
     const rec = await storeCustom(new Uint8Array([137, 80, 78, 71]), 'image/png', { store: s.store });
-    expect(rec).toMatchObject({ source: 'custom', frozen: true });
-    expect(s.size()).toBe(1);
+    expect(rec).toMatchObject({ source: 'custom', frozen: true, origin: 'upload', mark: 'mark@1' });
+    expect(s.size()).toBe(2); // the original and its marked derivative (#27)
   });
 });
 

@@ -331,8 +331,9 @@ describe('fromDataProvider over an app API with root-relative URLs (found migrat
     expect(stored.has(rec.contentId)).toBe(true);
     expect(rec.url).toBe(`/api/app/sigils/${rec.contentId}`);
     expect(calls[0]).toBe(`HEAD /api/app/sigils/${rec.contentId}`);
+    expect(rec.markedUrl).toBe(`/api/app/sigils/${rec.contentId}_m1`); // an upload also stores its marked derivative (#27)
     await customFromFile(new Blob([PNG], { type: 'image/png' }), { store }); // present now: HEAD says so, no second PUT
-    expect(stored.size).toBe(1);
+    expect([...stored.keys()]).toEqual([rec.contentId, `${rec.contentId}_m1`]);
   });
 });
 

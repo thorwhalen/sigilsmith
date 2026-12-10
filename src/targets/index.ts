@@ -5,6 +5,7 @@
  * `sigilsmith/node` (`emitTargets`).
  */
 import type { SigilRecord } from '../delivery.js';
+import { displaySrc } from '../mark.js';
 import type { Item, SigilImage } from '../types.js';
 import { TARGETS, type TargetSpec } from './registry.js';
 
@@ -40,7 +41,8 @@ export function setMediaSessionArtwork(
   nav: { mediaSession?: MediaSession } = typeof navigator === 'undefined' ? {} : navigator,
 ): boolean {
   if (!nav.mediaSession || typeof MediaMetadata === 'undefined') return false;
-  const artwork = Array.isArray(art) ? art : art.url ? [{ src: art.url, sizes: '512x512', type: art.url.includes('svg') ? 'image/svg+xml' : 'image/png' }] : [];
+  const src = Array.isArray(art) ? undefined : displaySrc(art);
+  const artwork = Array.isArray(art) ? art : src ? [{ src, sizes: '512x512', type: src.includes('svg') ? 'image/svg+xml' : 'image/png' }] : [];
   nav.mediaSession.metadata = new MediaMetadata({ ...meta, artwork });
   return true;
 }
@@ -111,7 +113,8 @@ async function blobToDataUrl(blob: Blob): Promise<string> {
 
 /**
  * Artwork for the playing item, matching what `<Sigil>` shows: a custom image's stored URL
- * (an upload or an adopted picture: raster by construction), else a PNG of the item's sigil
+ * (an adopted picture: raster by construction; a user upload: its marked derivative, an
+ * SVG, drawn to a PNG like the sigil), else a PNG of the item's sigil
  * rendered in the browser (a stored generated image may be SVG, which lock screens refuse).
  * Replaces a hand-rolled canvas copy of an app's thumbnail, so the lock screen can never
  * drift from the list. A custom URL that does not load (dead, expired, or slower than
@@ -141,11 +144,15 @@ export async function mediaArtwork(
   const size = o.size ?? 256;
   const sizes = `${size}x${size}`;
   const entry = (src: string, type?: string): ArtworkImage[] => [{ src, sizes, ...(type ? { type } : {}) }];
-  const custom = o.record?.source === 'custom' ? o.record.url : undefined;
+  const custom = o.record?.source === 'custom' ? displaySrc(o.record) : undefined;
   // Through a promise, so a probe that throws or answers synchronously still works.
   const loads = (url: string) => Promise.resolve(url).then(o.probe || browserProbe).catch(() => false);
   try {
-    if (custom && (o.probe === false || (await loads(custom)))) return entry(custom, typeOfUrl(custom));
+    if (custom && (o.probe === false || (await loads(custom)))) {
+      if (typeOfUrl(custom) !== 'image/svg+xml') return entry(custom, typeOfUrl(custom));
+      const svg = await (await fetch(custom)).text();
+      return entry(await (o.toPng ?? browserPng)(svg, size), 'image/png');
+    }
     const img = await sigil.render(item, { size });
     if (img.type === 'url') return entry(img.url, img.mime ?? typeOfUrl(img.url));
     if (img.type === 'blob') return entry(await blobToDataUrl(img.blob), img.mime); // a data URL: nothing to revoke
