@@ -74,13 +74,29 @@ export async function measureHostModules(entries: readonly HostEntry[], hostDir:
   if (!esbuild) return null;
   const { gzipSync } = await import('node:zlib');
   const contents = entries.map((e, i) => `export { default as m${i} } from ${JSON.stringify(e.file ?? e.spec)};`).join('\n');
+  const size = async (source: string, plugins: import('esbuild').Plugin[] = []) => {
+    const r = await esbuild.build({ stdin: { contents: source, resolveDir: hostDir, loader: 'js' }, bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, logLevel: 'silent', external: ['react', 'react/*', 'react-dom'], plugins });
+    return gzipSync(r.outputFiles[0]!.contents, { level: 9 }).length;
+  };
   // `external: ['name']` would also take `name/*`, so the kernel entry is matched exactly
+  let subpath = false;
   const kernelOnly: import('esbuild').Plugin = {
     name: 'external-kernel',
-    setup: (build) => build.onResolve({ filter: new RegExp(`^${PKG_NAME}$`) }, (args) => ({ path: args.path, external: true })),
+    setup: (build) => {
+      build.onResolve({ filter: new RegExp(`^${PKG_NAME}$`) }, (args) => ({ path: args.path, external: true }));
+      build.onResolve({ filter: new RegExp(`^${PKG_NAME}/`) }, () => void (subpath = true));
+    },
   };
-  const r = await esbuild.build({ stdin: { contents, resolveDir: hostDir, loader: 'js' }, bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, logLevel: 'silent', external: ['react', 'react/*', 'react-dom'], plugins: [kernelOnly] });
-  return gzipSync(r.outputFiles[0]!.contents, { level: 9 }).length;
+  const alone = await size(contents, [kernelOnly]);
+  if (!subpath) return alone;
+  // A subpath shares chunks with the kernel, which the app already has: count what comes on
+  // top of it (as scripts/measure-sizes.mjs does). Without a resolvable kernel, keep `alone`.
+  const kernel = `import { createSigil } from ${JSON.stringify(PKG_NAME)};\nexport const kernel = createSigil({ config: globalThis.c, generators: {} });`;
+  try {
+    return (await size(`${kernel}\n${contents}`)) - (await size(kernel));
+  } catch {
+    return alone;
+  }
 }
 
 /** {@link measureHostModules} for one module. */

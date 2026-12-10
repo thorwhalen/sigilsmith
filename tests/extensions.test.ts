@@ -4,6 +4,8 @@
  * hand-rolled thumbnail so moving to sigilsmith changes no image.
  */
 import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { measureHostModule } from '../src/node/host-module';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { registerExtensions } from '../src/node/builtins.js';
@@ -205,4 +207,17 @@ describe('extensions', () => {
     const other = await loadConfig(undefined, makeProject({ key: { field: 'id' }, policy: { default: 'app-orb@1' } }));
     expect(other.diagnostics.map((d) => d.code)).toContain('SGS0104');
   });
+});
+
+it('counts a sigilsmith subpath only for what it adds to the kernel the app already has', async () => {
+  const dir = makeProject({ key: { field: 'id' }, policy: { default: 'grid@1' } });
+  mkdirSync(join(dir, 'node_modules'), { recursive: true });
+  symlinkSync(join(process.cwd(), 'node_modules', 'esbuild'), join(dir, 'node_modules', 'esbuild'));
+  symlinkSync(process.cwd(), join(dir, 'node_modules', 'sigilsmith')); // the built package
+  writeFileSync(join(dir, 'x.mjs'), `import { planFeatures } from 'sigilsmith/features';\nexport default planFeatures;`);
+  const esbuild = await import('esbuild');
+  const alone = await esbuild.build({ entryPoints: [join(dir, 'x.mjs')], bundle: true, minify: true, format: 'esm', platform: 'browser', write: false, logLevel: 'silent' });
+  const counted = await measureHostModule({ file: join(dir, 'x.mjs') }, dir);
+  expect(counted).toBeGreaterThan(100);
+  expect(counted).toBeLessThan(gzipSync(alone.outputFiles[0]!.contents, { level: 9 }).length);
 });

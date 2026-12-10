@@ -306,7 +306,9 @@ export async function check(loaded: LoadedConfig, opts: { only?: Section[] } = {
       const gens = Object.entries(generators).filter(([r]) => !r.startsWith('('));
       const biggest = gens.sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))[0];
       const fixed = totalGzip + shared - gens.reduce((a, [, g]) => a + (g ?? 0), 0);
-      const room = max - (totalGzip - (biggest?.[1] ?? 0));
+      // replacing an extension leaves what it shared with the others
+      const kept = BUILTIN_BY_REF[biggest?.[0] ?? '']?.manifest.tier === 'extension' ? shared : 0;
+      const room = max - (totalGzip + kept - (biggest?.[1] ?? 0));
       const fix =
         fixed >= max
           ? { summary: `the kernel and modules alone take ${fixed} B, over the ${max} B total; raise budget.maxGzipBytes to at least ${totalGzip}`, applicability: 'maybe-incorrect' as const, edits: [{ file: loaded.path, path: 'budget.maxGzipBytes', set: totalGzip }] }
