@@ -10,6 +10,7 @@ import rings from '../generators/rings/manifest.js';
 import shapes from '../generators/shapes/manifest.js';
 import initials from '../generators/initials/manifest.js';
 import emoji from '../generators/emoji/manifest.js';
+import emoji2 from '../generators/emoji/manifest2.js';
 import minidenticons from '../generators/minidenticons/manifest.js';
 import glyph from '../generators/glyph/manifest.js';
 import aura from '../generators/aura/manifest.js';
@@ -21,7 +22,7 @@ import people from '../extras/people/manifest.js';
 import type { BuiltinManifest } from './define.js';
 
 /** Generators, then extras (`tier: 'extra'`, under `src/extras/`). */
-export const BUILTINS: BuiltinManifest[] = [grid, rings, shapes, initials, emoji, minidenticons, glyph, aura, badge, screenshot, people, buildings, objects];
+export const BUILTINS: BuiltinManifest[] = [grid, rings, shapes, initials, emoji, emoji2, minidenticons, glyph, aura, badge, screenshot, people, buildings, objects];
 
 /**
  * Every generator the tools know: the built-ins, plus the extensions the loaded config names
