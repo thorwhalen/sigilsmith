@@ -32,12 +32,13 @@ export function agentsBlock(genPath: string): string {
 
 /**
  * Starter total budget, in gzip bytes, for everything sigilsmith adds to the app's
- * bundle: kernel (~4.2 kB) + React adapter (~1.9 kB) + the largest local generator
- * (glyph@1, ~2.1 kB) is ~8.2 kB, so the documented React path passes with any one
- * generator and leaves room for a second small one (re-measured 2026-11-23, 0.3.0). It is a total, not a per-generator cap (that is
- * `catalog --max-gzip`).
+ * bundle: kernel (~4.2 kB) + React adapter (~2.0 kB) + the largest local generator
+ * (emoji@2, ~2.8 kB, which carries a word table) is ~9.0 kB, so the documented React path passes
+ * with any one generator with room to spare (raised from 9000 on 2026-12-14 when emoji@2 came,
+ * which left 1 B; before that glyph@1, ~2.1 kB, was the largest). It is a total, not a
+ * per-generator cap (that is `catalog --max-gzip`).
  */
-export const STARTER_BUDGET_GZIP = 9000;
+export const STARTER_BUDGET_GZIP = 9500;
 
 /** Fewer real items than this and key and type detection are guesses (SKILL.md asks for 20–200). */
 export const MIN_SAMPLES = 20;

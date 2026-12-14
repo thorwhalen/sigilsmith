@@ -31,6 +31,16 @@ function matchGolden(name: string, value: unknown) {
   expect(value).toEqual(JSON.parse(readFileSync(file, 'utf8')));
 }
 
+/** `emoji@2`'s word table, stop words, stemming and neutral set are frozen entry by entry, not only through the golden seeds. */
+describe('emoji@2 table', () => {
+  it('matches the frozen table', async () => {
+    const { CORE, STOP_WORDS, isWeak } = await import('../src/generators/emoji/keywords2.js');
+    const { NEUTRAL, forms } = await import('../src/generators/emoji/v2.js');
+    const table = Object.fromEntries(Object.keys(CORE).sort().map((w) => [w, [CORE[w], isWeak(w), forms(`${w}s`), forms(`${w}es`), forms(`${w}ies`)]]));
+    matchGolden('emoji-v2-table', { table, stopWords: [...STOP_WORDS].sort(), neutral: NEUTRAL });
+  });
+});
+
 /** Non-default params per generator, so golden vectors cover more than the defaults. */
 const ALT_PARAMS: Record<string, Record<string, unknown>> = {
   'grid@1': { cells: 7, density: 0.35, shape: 'circle' },

@@ -52,8 +52,8 @@ export const KNOWN_LIBRARIES: Record<string, string> = {
   blockies: 'grid@1', 'ethereum-blockies': 'grid@1', 'ethereum-blockies-base64': 'grid@1', 'react-blockies': 'grid@1', '@download/blockies': 'grid@1',
   jazzicon: 'aura@1 or shapes@1', '@metamask/jazzicon': 'aura@1 or shapes@1', 'react-jazzicon': 'aura@1 or shapes@1',
   'identicon.js': 'grid@1', 'react-identicons': 'grid@1',
-  'react-avatar': 'initials@1', 'avvvatars-react': 'initials@1 or shapes@1', 'react-nice-avatar': 'emoji@1 or initials@1',
-  multiavatar: 'emoji@1 or shapes@1', '@multiavatar/multiavatar': 'emoji@1 or shapes@1',
+  'react-avatar': 'initials@1', 'avvvatars-react': 'initials@1 or shapes@1', 'react-nice-avatar': 'emoji@2 or initials@1',
+  multiavatar: 'emoji@2 or shapes@1', '@multiavatar/multiavatar': 'emoji@2 or shapes@1',
   'gradient-avatar': 'aura@1', 'random-gradient': 'aura@1',
 };
 
