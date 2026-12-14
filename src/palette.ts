@@ -45,19 +45,32 @@ export interface PaletteOptions {
   backgroundLightness?: number;
   /** Hue rotation, in degrees, between primary, secondary and accent. */
   spread?: number;
+  /**
+   * `v1` (default, frozen): one lightness, hue only. `cvd`: lightness also varies by hash over three
+   * levels, so keys that a colour-blind viewer cannot tell apart by hue differ in lightness.
+   */
+  scheme?: 'v1' | 'cvd';
 }
+
+/** The lightness levels of the `cvd` scheme, picked by the hash beyond its hue (`hash % 360`). */
+const CVD_LIGHTNESS = [0.52, 0.62, 0.72];
+/** In the `cvd` scheme the secondary and accent keep their offsets only within these bounds: kept apart from the pale background and from the dark ink. */
+const CVD_SECONDARY_MAX = 0.78;
+const CVD_ACCENT_MIN = 0.5;
 
 /** Build a palette from a 32-bit hash (normally `ctx.hash`). */
 export function paletteFromHash(hash: number, opts: PaletteOptions = {}): Palette {
-  const { chroma = 0.14, lightness = 0.62, backgroundLightness = 0.94, spread = 137 } = opts;
+  const { chroma = 0.14, lightness: fixedLightness = 0.62, backgroundLightness = 0.94, spread = 137, scheme = 'v1' } = opts;
   const hue = hash % 360;
+  const cvd = scheme === 'cvd';
+  const lightness = cvd ? CVD_LIGHTNESS[Math.floor(hash / 360) % CVD_LIGHTNESS.length]! : fixedLightness;
   const second = (hue + spread) % 360;
   const third = (hue + 2 * spread) % 360;
   return {
     hue,
     primary: oklchToHex(lightness, chroma, hue),
-    secondary: oklchToHex(lightness + 0.08, chroma, second),
-    accent: oklchToHex(lightness - 0.12, chroma, third),
+    secondary: oklchToHex(cvd ? Math.min(lightness + 0.08, CVD_SECONDARY_MAX) : lightness + 0.08, chroma, second),
+    accent: oklchToHex(cvd ? Math.max(lightness - 0.12, CVD_ACCENT_MIN) : lightness - 0.12, chroma, third),
     background: oklchToHex(backgroundLightness, chroma * 0.25, hue),
     ink: oklchToHex(0.32, chroma * 0.6, hue),
   };

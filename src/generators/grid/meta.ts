@@ -10,6 +10,8 @@ export interface GridParams {
   density: number;
   shape: 'square' | 'rounded' | 'circle';
   padding: number;
+  /** Opt-in colour scheme (`cvd`: colour-blind-safer lightness variation); absent means `v1`. */
+  palette?: { scheme?: 'v1' | 'cvd' };
 }
 
 export const meta: GeneratorMeta<GridParams> = {

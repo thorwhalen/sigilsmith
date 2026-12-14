@@ -53,8 +53,72 @@ export interface Metrics {
   minDistance: number;
   medianDistance: number;
   nearDuplicates: number;
+  /**
+   * Colour-level distances: each item's main colour (the most used fill besides the tile) compared in OKLab
+   * under normal vision and as a deuteranope and a protanope see it. `nearPairs` counts item pairs closer than
+   * 0.04; `minDelta` is the closest pair. Picture distances above mix colour with layout; this isolates colour.
+   */
+  colours?: Record<'normal' | 'deutan' | 'protan', { minDelta: number; nearPairs: number }>;
   /** Set when the generator draws text: pixels depend on this machine's fonts (Node has no colour-emoji font). */
   caveat?: string;
+}
+
+/** Viénot, Brettel and Mollon (1999): dichromat simulation on linear RGB (rows: output r, g, b). */
+const CVD_MATRIX = {
+  deutan: [0.29275, 0.70725, 0, 0.29275, 0.70725, 0, -0.02234, 0.02234, 1],
+  protan: [0.10889, 0.89111, 0, 0.10889, 0.89111, 0, 0.00447, -0.00447, 1],
+} as const;
+
+const toLinear = (v: number) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const toByte = (l: number) => Math.round(255 * Math.min(1, Math.max(0, l <= 0.0031308 ? 12.92 * l : 1.055 * l ** (1 / 2.4) - 0.055)));
+
+/** RGBA pixels as a dichromat sees them. */
+export function simulateCvd(pixels: Uint8Array, kind: keyof typeof CVD_MATRIX): Uint8Array {
+  const m = CVD_MATRIX[kind];
+  const out = new Uint8Array(pixels.length);
+  for (let k = 0; k < pixels.length; k += 4) {
+    const rgb = [toLinear(pixels[k]!), toLinear(pixels[k + 1]!), toLinear(pixels[k + 2]!)];
+    for (let c = 0; c < 3; c++) out[k + c] = toByte(m[c * 3]! * rgb[0]! + m[c * 3 + 1]! * rgb[1]! + m[c * 3 + 2]! * rgb[2]!);
+    out[k + 3] = pixels[k + 3]!;
+  }
+  return out;
+}
+
+/** sRGB bytes to OKLab. */
+function toOklab([r, g, b]: number[]): number[] {
+  const [lr, lg, lb] = [r!, g!, b!].map(toLinear) as [number, number, number];
+  const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+  const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+  const sc = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * sc, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * sc, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * sc];
+}
+
+/** The item's main colour: the most used hex in its SVG, skipping the first (the tile). */
+export function mainColour(svg: string): number[] | null {
+  const counts = new Map<string, number>();
+  const hexes = svg.match(/#[0-9a-fA-F]{6}\b/g) ?? [];
+  for (const h of hexes.slice(1)) counts.set(h.toLowerCase(), (counts.get(h.toLowerCase()) ?? 0) + 1);
+  const top = [...counts].sort((x, y) => y[1] - x[1])[0]?.[0];
+  return top ? [1, 3, 5].map((i) => parseInt(top.slice(i, i + 2), 16)) : null;
+}
+
+/** How apart the items' main colours stay, for normal vision and for dichromats. */
+export function colourMetrics(svgs: string[]): Metrics['colours'] | undefined {
+  const cols = svgs.map(mainColour).filter((c): c is number[] => c !== null);
+  if (cols.length < 2) return undefined;
+  const run = (kind?: keyof typeof CVD_MATRIX) => {
+    const labs = cols.map((c) => toOklab(kind ? Array.from(simulateCvd(new Uint8Array([...c, 255]), kind)).slice(0, 3) : c));
+    let min = Infinity;
+    let near = 0;
+    for (let i = 0; i < labs.length; i++)
+      for (let j = i + 1; j < labs.length; j++) {
+        const dl = Math.hypot(...labs[i]!.map((v, k) => v - labs[j]![k]!));
+        min = Math.min(min, dl);
+        if (dl < 0.04) near++;
+      }
+    return { minDelta: Math.round(min * 1000) / 1000, nearPairs: near };
+  };
+  return { normal: run(), deutan: run('deutan'), protan: run('protan') };
 }
 
 function distanceMetrics(pixels: Uint8Array[]): Metrics {
@@ -114,6 +178,7 @@ ${Object.entries(cells)
   writeFileSync(files.html!, html);
 
   const metrics: Record<string, Metrics> = {};
+  const svgsOf: Record<string, string[]> = {};
   if (loadResvg(loaded.dir)) {
     // PNG sheet: per generator two rows (light, dark); each cell 128+64+32+16 px side by side.
     const cellW = SIZES.reduce((s, z) => s + z + 4, 4);
@@ -145,9 +210,12 @@ ${Object.entries(cells)
         // A sample without a usable key is reported by `check`, not here; skip it.
         const img = await sigil.render(item, { ref }).catch(() => null);
         const p = img?.type === 'svg' ? svgPixels(img.svg, 32, '#808080') : null;
+        if (img?.type === 'svg') (svgsOf[ref] ??= []).push(img.svg);
         if (p) pix.push(p);
       }
       metrics[ref] = distanceMetrics(pix);
+      const colours = colourMetrics(svgsOf[ref] ?? []);
+      if (colours) metrics[ref]!.colours = colours;
       if (cells[ref]!.some((svg) => svg.includes('<text'))) metrics[ref]!.caveat = "draws <text>: measured with this machine's fonts; emoji render blank without a colour-emoji font, so judge them in a browser";
     }
   } else diagnostics.push(missingResvg());

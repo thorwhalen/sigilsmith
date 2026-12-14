@@ -9,6 +9,8 @@ export interface RingsParams {
   rings: number;
   shape: 'square' | 'rounded' | 'circle';
   stroke: number;
+  /** Opt-in colour scheme (`cvd`: colour-blind-safer lightness variation); absent means `v1`. */
+  palette?: { scheme?: 'v1' | 'cvd' };
 }
 
 export const meta: GeneratorMeta<RingsParams> = {

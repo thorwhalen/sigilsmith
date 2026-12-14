@@ -49,7 +49,7 @@ sigilsmith is a *builder* package. You (or, more often, your coding agent) use i
 | `badge@1` | geometric × metadata | 1.2 kB | an icon for the item's kind (film, music, doc, person, folder, image, video, book, mic, game) and an optional caption (a year, an extension): the typed placeholder apps hand-draw |
 | `initials@1` | geometric × metadata | 786 B | letters from the label, colour from the key |
 | `emoji@1` | illustrative × metadata | 1429 B | keyword match on title/tags, else hash |
-| `emoji@2` | illustrative × metadata | 2798 B | everyday words and verbs ("water", "walk"), the last word first, plurals stemmed, else a neutral shape |
+| `emoji@2` | illustrative × metadata | 2785 B | everyday words and verbs ("water", "walk"), the last word first, plurals stemmed, else a neutral shape |
 | `glyph@1` | geometric × metadata | ~2.1 kB | feature glyph: hue, shape, fill, rings, orbit, mark, tone and size are params a feature mapping drives |
 | `minidenticons@1` | geometric × hash | 695 B | adapter over the MIT `minidenticons` (peer, pinned 4.2.1) |
 | `screenshot@1` (extra) | illustrative × metadata | 2.3 kB | the item's key screenshot, cropped to the region that identifies it (`screenshotFocus`), with a sigil when there is none; `sigilsmith/extras/screenshot/v1`, [details](skills/sigilsmith/references/screenshot.md) |
@@ -57,6 +57,8 @@ sigilsmith is a *builder* package. You (or, more often, your coding agent) use i
 | `buildings@1` (extra) | illustrative × metadata | 4.1 kB | a group as a cartoon building: house, shop, office or tower by member count, the group colour on its arch plate and roof, a name sign from 48 px; [details](skills/sigilsmith/references/identity-sets.md) |
 | `objects@1` (extra) | illustrative × metadata | 3.1 kB | a tool as a flat object (wrench, gear, magnifier, pen, book, chart, chat, globe, database, clock, envelope, bulb) chosen from its kind, on a rounded-square plate in its owner group's colour; [details](skills/sigilsmith/references/identity-sets.md) |
 | remote (`proxy`, `module`/BYOK, `dicebear`, `mock`) | any | 2.7 kB module | cached by content id, instant placeholder, keys never in the bundle; the public DiceBear API is free for non-commercial use only (`check` warns until you acknowledge it or self-host) |
+
+`grid@1`, `rings@1` and `shapes@1` take `palette: { scheme: "cvd" }`, a colour-blind-safer palette (lightness varies too); the default is unchanged.
 
 Measured with esbuild + gzip -9 on 2026-11-23 (`npm run measure`); third-party libraries are measured in `spikes/README.md`.
 

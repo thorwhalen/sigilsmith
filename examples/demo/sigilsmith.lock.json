@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "package": "0.4.0",
-  "config": "47654e112cbe2010",
+  "package": "0.9.0",
+  "config": "e1f18bf88f2fdc66",
   "generators": {
     "emoji@1": {
       "fingerprint": "ac015b6a09e5ae7c5b67984e1b6c985f"

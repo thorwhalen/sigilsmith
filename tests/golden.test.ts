@@ -31,6 +31,16 @@ function matchGolden(name: string, value: unknown) {
   expect(value).toEqual(JSON.parse(readFileSync(file, 'utf8')));
 }
 
+/** The `cvd` palette scheme is frozen from its first release: the levels and the colours they give. */
+describe('palette cvd scheme', () => {
+  it('matches the frozen palettes', async () => {
+    const { paletteFromHash } = await import('../src/palette.js');
+    const { cyrb128 } = await import('../src/hash.js');
+    const out = Object.fromEntries(GOLDEN_SEEDS.map((s) => [s, paletteFromHash(cyrb128(s)[0]!, { scheme: 'cvd' })]));
+    matchGolden('palette-cvd', out);
+  });
+});
+
 /** `emoji@2`'s word table, stop words, stemming and neutral set are frozen entry by entry, not only through the golden seeds. */
 describe('emoji@2 table', () => {
   it('matches the frozen table', async () => {
