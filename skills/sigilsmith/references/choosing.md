@@ -7,7 +7,7 @@ Each catalog row carries the A4 criteria: `style` (abstract → geometric → il
 | Tiny, abstract, any list | `rings@1`, `shapes@1` |
 | GitHub-style identicon | `grid@1` (in-house) or `minidenticons@1` (MIT adapter; install `minidenticons@4.2.1` exactly) |
 | People | `initials@1` (or the `people` preset, which suggests it for `user`/`person`/`contact` items) |
-| Concrete, readable at 24 px, a hint of meaning | `emoji@1` (keyword match on title/tags, else hash) |
+| Concrete, readable at 24 px, a hint of meaning | `emoji@2` (everyday words and verbs on title/tags, a neutral shape when nothing matches; `emoji@1` picks a random emoji on a miss) |
 | Several looks mixed in one list | a weighted rule: `"use": { "rings@1": 2, "shapes@1": 1 }` (deterministic per item) |
 | AI or a hosted service | `remote` entries (proxy, BYOK module, DiceBear HTTP, mock for tests); the placeholder (`policy.placeholder`, default `grid@1`) shows while it works |
 

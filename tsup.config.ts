@@ -24,6 +24,7 @@ export default defineConfig({
     'generators/shapes/v1': 'src/generators/shapes/v1.ts',
     'generators/initials/v1': 'src/generators/initials/v1.ts',
     'generators/emoji/v1': 'src/generators/emoji/v1.ts',
+    'generators/emoji/v2': 'src/generators/emoji/v2.ts',
     'generators/minidenticons/v1': 'src/generators/minidenticons/v1.ts',
     'generators/glyph/v1': 'src/generators/glyph/v1.ts',
     'generators/aura/v1': 'src/generators/aura/v1.ts',

@@ -1,0 +1,28 @@
+{
+  "ref": "emoji@2",
+  "fingerprint": "4f7c624924dea4c27b55a2412801c9e0",
+  "hashes": {
+    "0": "260fbcea0ddaa74fe3adeeb3d988a958d1acff04eb50c46a17e8525b272b32bc",
+    "a": "9c3f9b4c7429361fe9d044f370698daec215560726590462cad14d0f74df0fac",
+    "sigil": "ac22399372c0fc2683daf26788ce1ce98eae193e488a33b41305ad13e4b4f0ee",
+    "Blue Monday": "a2a5990a072daf3c6d100977dd668871c6168cf3756b4fe7430f65a1060c533d",
+    "ada@example.com": "00cedfb3b097e4980091a86a240145b3034a1ef9cc85ad3575b99dd65c123bec",
+    "Ωμέγα": "6a19b344b8e1d41b58c565dbe7084a621bd2b7c688874bd588d2b9f725bbc55b",
+    "🎵 song": "e2ed1a81fde5a6f914436dcb7e29f59b81cff8bd0918a355bcc246702ddbb33d",
+    "f47ac10b-58cc-4372-a567-0e02b2c3d479": "fa76794b8644baf40d85cc15780e3825c03ceb52342983a97faf15eb02e3afee"
+  },
+  "altParams": {
+    "keywords": false,
+    "shape": "circle"
+  },
+  "alt": {
+    "0": "a0aabe18b1f943059d479e64f13c36177f98afa4ddaf4ae4c45acd42562a6654",
+    "a": "bc109eb94948d01cdb519876db79c6ab09976bee4c65d82f0ca2352a1e1d3199",
+    "sigil": "d8e487ff360d06ba86c31dbd2734ba439d1304bed35a8f011985570a2e9d66e2",
+    "Blue Monday": "3d53e987b48569d11c4b32d458197ad195014a3ac4361c10cf4a0b0853738472",
+    "ada@example.com": "6ecb2ebb2d83006ae099be91d354b13a321b7d7d0fee1b050e2adf78a536f8c5",
+    "Ωμέγα": "2837e3a25533ce21aeaa7faccfd55159d8d76dc550297bae51c05ac09087c83a",
+    "🎵 song": "c576f7a2056efdfe87dfdb75bb2f0531f5974cb0bc91e07051a282b1284627b8",
+    "f47ac10b-58cc-4372-a567-0e02b2c3d479": "a00247176d0cb4215647c22f1d4bebc55c51b602a218296e81d7ba0cda22fb35"
+  }
+}

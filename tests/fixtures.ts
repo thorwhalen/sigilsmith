@@ -24,6 +24,7 @@ export const loaders = {
   'shapes@1': () => import('../src/generators/shapes/v1.js'),
   'initials@1': () => import('../src/generators/initials/v1.js'),
   'emoji@1': () => import('../src/generators/emoji/v1.js'),
+  'emoji@2': () => import('../src/generators/emoji/v2.js'),
   'minidenticons@1': () => import('../src/generators/minidenticons/v1.js'),
 };
 

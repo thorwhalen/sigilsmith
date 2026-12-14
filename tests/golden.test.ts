@@ -38,6 +38,7 @@ const ALT_PARAMS: Record<string, Record<string, unknown>> = {
   'shapes@1': { count: 5, shape: 'circle' },
   'initials@1': { maxLetters: 3, tone: 'soft' },
   'emoji@1': { keywords: false, shape: 'circle' },
+  'emoji@2': { keywords: false, shape: 'circle' },
   'minidenticons@1': { saturation: 30, lightness: 60, background: 'none' },
   // No `screenshot` field in the golden harness: this freezes the fallback path (the crop path is frozen in screenshot.test.ts).
   'screenshot@1': { fallback: 'rings', shape: 'circle', ring: 3 },
