@@ -7,7 +7,8 @@ import type { GeneratorMeta } from '../../types.js';
 
 export interface ShapesParams {
   count: number;
-  shape: 'square' | 'rounded' | 'circle';  /** Opt-in colour scheme (`cvd`: colour-blind-safer lightness variation); absent means `v1`. */
+  shape: 'square' | 'rounded' | 'circle';
+  /** Opt-in colour scheme (`cvd`: colour-blind-safer lightness variation); absent means `v1`. */
   palette?: { scheme?: 'v1' | 'cvd' };
 }
 

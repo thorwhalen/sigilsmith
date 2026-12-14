@@ -9,17 +9,17 @@
   },
   "a": {
     "hue": 164,
-    "primary": "#43cd99",
-    "secondary": "#dab4ff",
-    "accent": "#ba7f00",
+    "primary": "#31c08d",
+    "secondary": "#c7a1ff",
+    "accent": "#ad7300",
     "background": "#d7f3e5",
     "ink": "#003f27"
   },
   "sigil": {
     "hue": 236,
-    "primary": "#43befd",
-    "secondary": "#ffa3b0",
-    "accent": "#40a35c",
+    "primary": "#32b1f0",
+    "secondary": "#ff8f9e",
+    "accent": "#319751",
     "background": "#d6efff",
     "ink": "#003857"
   },
@@ -33,9 +33,9 @@
   },
   "ada@example.com": {
     "hue": 306,
-    "primary": "#71449b",
-    "secondary": "#9c6a00",
-    "accent": "#00496f",
+    "primary": "#7d50a8",
+    "secondary": "#a87600",
+    "accent": "#00739a",
     "background": "#f1e6fe",
     "ink": "#3e2554"
   },
@@ -49,9 +49,9 @@
   },
   "🎵 song": {
     "hue": 81,
-    "primary": "#dea634",
-    "secondary": "#38e0ff",
-    "accent": "#cc6490",
+    "primary": "#d19a22",
+    "secondary": "#02ccf2",
+    "accent": "#bf5884",
     "background": "#f7e9d1",
     "ink": "#482d00"
   },

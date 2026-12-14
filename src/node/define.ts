@@ -18,7 +18,7 @@ export const paletteParam = z
   .object({ scheme: z.enum(['v1', 'cvd']).default('v1').describe('`v1`: one lightness, hue only (frozen). `cvd`: lightness varies by hash too, for colour-blind viewers.') })
   .strict()
   .optional()
-  .describe('Colour scheme of the hash palette; absent is `v1`.');
+  .describe('Colour scheme of the hash palette: `{ scheme: "v1" | "cvd" }`; absent is `v1`.');
 
 export interface BuiltinManifest {
   manifest: Manifest;

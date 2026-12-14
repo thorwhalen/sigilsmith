@@ -43,7 +43,7 @@ sigilsmith is a *builder* package. You (or, more often, your coding agent) use i
 | ref | style × semantics | gzip (incremental) | notes |
 |---|---|---|---|
 | `grid@1` | geometric × hash | 626 B | mirrored grid identicon, in-house |
-| `rings@1` | abstract × hash | 586 B | concentric arcs, in-house; `palette: { scheme: "cvd" }` for colour-blind viewers (also on `grid@1`, `shapes@1`) |
+| `rings@1` | abstract × hash | 586 B | concentric arcs, in-house |
 | `shapes@1` | abstract × hash | 699 B | Bauhaus shapes, in-house |
 | `aura@1` | abstract × hash | 1.4 kB | blurred colour fields on a dark base (a gradient "orb"); seeded with cyrb53 of the key, so an orb that hashed the same way keeps each item's colours ([tested](tests/migration.test.ts)) |
 | `badge@1` | geometric × metadata | 1.2 kB | an icon for the item's kind (film, music, doc, person, folder, image, video, book, mic, game) and an optional caption (a year, an extension): the typed placeholder apps hand-draw |
@@ -57,6 +57,8 @@ sigilsmith is a *builder* package. You (or, more often, your coding agent) use i
 | `buildings@1` (extra) | illustrative × metadata | 4.1 kB | a group as a cartoon building: house, shop, office or tower by member count, the group colour on its arch plate and roof, a name sign from 48 px; [details](skills/sigilsmith/references/identity-sets.md) |
 | `objects@1` (extra) | illustrative × metadata | 3.1 kB | a tool as a flat object (wrench, gear, magnifier, pen, book, chart, chat, globe, database, clock, envelope, bulb) chosen from its kind, on a rounded-square plate in its owner group's colour; [details](skills/sigilsmith/references/identity-sets.md) |
 | remote (`proxy`, `module`/BYOK, `dicebear`, `mock`) | any | 2.7 kB module | cached by content id, instant placeholder, keys never in the bundle; the public DiceBear API is free for non-commercial use only (`check` warns until you acknowledge it or self-host) |
+
+`grid@1`, `rings@1` and `shapes@1` take `palette: { scheme: "cvd" }`, a colour-blind-safer palette (lightness varies too); the default is unchanged.
 
 Measured with esbuild + gzip -9 on 2026-11-23 (`npm run measure`); third-party libraries are measured in `spikes/README.md`.
 
