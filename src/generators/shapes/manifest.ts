@@ -1,6 +1,6 @@
 /** Catalog manifest and params schema for `shapes@1` (Node side). */
 import { z } from 'zod';
-import { defineGeneratorManifest } from '../../node/define.js';
+import { defineGeneratorManifest, paletteParam } from '../../node/define.js';
 import { meta as mod } from './meta.js';
 
 export default defineGeneratorManifest(
@@ -20,5 +20,6 @@ export default defineGeneratorManifest(
   z.object({
     count: z.number().int().min(2).max(5).default(mod.defaults.count).describe('Number of shapes.'),
     shape: z.enum(['square', 'rounded', 'circle']).default(mod.defaults.shape).describe('Tile shape.'),
+    palette: paletteParam,
   }).strict(),
 );

@@ -1,6 +1,6 @@
 /** Catalog manifest and params schema for `rings@1` (Node side). */
 import { z } from 'zod';
-import { defineGeneratorManifest } from '../../node/define.js';
+import { defineGeneratorManifest, paletteParam } from '../../node/define.js';
 import { meta as mod } from './meta.js';
 
 export default defineGeneratorManifest(
@@ -21,5 +21,6 @@ export default defineGeneratorManifest(
     rings: z.number().int().min(2).max(6).default(mod.defaults.rings).describe('Number of rings.'),
     shape: z.enum(['square', 'rounded', 'circle']).default(mod.defaults.shape).describe('Tile shape.'),
     stroke: z.number().min(2).max(14).default(mod.defaults.stroke).describe('Maximum ring stroke width (viewBox units).'),
+    palette: paletteParam,
   }).strict(),
 );

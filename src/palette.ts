@@ -45,12 +45,21 @@ export interface PaletteOptions {
   backgroundLightness?: number;
   /** Hue rotation, in degrees, between primary, secondary and accent. */
   spread?: number;
+  /**
+   * `v1` (default, frozen): one lightness, hue only. `cvd`: lightness also varies by hash over three
+   * levels, so keys that a colour-blind viewer cannot tell apart by hue differ in lightness.
+   */
+  scheme?: 'v1' | 'cvd';
 }
+
+/** The lightness levels of the `cvd` scheme, picked by the hash beyond its hue (`hash % 360`). */
+const CVD_LIGHTNESS = [0.48, 0.62, 0.76];
 
 /** Build a palette from a 32-bit hash (normally `ctx.hash`). */
 export function paletteFromHash(hash: number, opts: PaletteOptions = {}): Palette {
-  const { chroma = 0.14, lightness = 0.62, backgroundLightness = 0.94, spread = 137 } = opts;
+  const { chroma = 0.14, backgroundLightness = 0.94, spread = 137, scheme = 'v1' } = opts;
   const hue = hash % 360;
+  const lightness = scheme === 'cvd' ? CVD_LIGHTNESS[Math.floor(hash / 360) % CVD_LIGHTNESS.length]! : (opts.lightness ?? 0.62);
   const second = (hue + spread) % 360;
   const third = (hue + 2 * spread) % 360;
   return {

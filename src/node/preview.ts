@@ -53,11 +53,34 @@ export interface Metrics {
   minDistance: number;
   medianDistance: number;
   nearDuplicates: number;
+  /** The same distances after simulating deuteranopia and protanopia: a set that is distinct to most eyes can collapse here. */
+  cvd?: Record<'deutan' | 'protan', { minDistance: number; nearDuplicates: number }>;
   /** Set when the generator draws text: pixels depend on this machine's fonts (Node has no colour-emoji font). */
   caveat?: string;
 }
 
-function distanceMetrics(pixels: Uint8Array[]): Metrics {
+/** Viénot, Brettel and Mollon (1999): dichromat simulation on linear RGB (rows: output r, g, b). */
+const CVD_MATRIX = {
+  deutan: [0.29275, 0.70725, 0, 0.29275, 0.70725, 0, -0.02234, 0.02234, 1],
+  protan: [0.10889, 0.89111, 0, 0.10889, 0.89111, 0, 0.00447, -0.00447, 1],
+} as const;
+
+const toLinear = (v: number) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const toByte = (l: number) => Math.round(255 * Math.min(1, Math.max(0, l <= 0.0031308 ? 12.92 * l : 1.055 * l ** (1 / 2.4) - 0.055)));
+
+/** RGBA pixels as a dichromat sees them. */
+export function simulateCvd(pixels: Uint8Array, kind: keyof typeof CVD_MATRIX): Uint8Array {
+  const m = CVD_MATRIX[kind];
+  const out = new Uint8Array(pixels.length);
+  for (let k = 0; k < pixels.length; k += 4) {
+    const rgb = [toLinear(pixels[k]!), toLinear(pixels[k + 1]!), toLinear(pixels[k + 2]!)];
+    for (let c = 0; c < 3; c++) out[k + c] = toByte(m[c * 3]! * rgb[0]! + m[c * 3 + 1]! * rgb[1]! + m[c * 3 + 2]! * rgb[2]!);
+    out[k + 3] = pixels[k + 3]!;
+  }
+  return out;
+}
+
+function distanceMetrics(pixels: Uint8Array[], withCvd = true): Metrics {
   const d: number[] = [];
   for (let i = 0; i < pixels.length; i++)
     for (let j = i + 1; j < pixels.length; j++) {
@@ -69,7 +92,13 @@ function distanceMetrics(pixels: Uint8Array[]): Metrics {
     }
   d.sort((x, y) => x - y);
   const r = (x: number) => Math.round(x * 1000) / 1000;
-  return { items: pixels.length, minDistance: r(d[0] ?? 0), medianDistance: r(d[Math.floor(d.length / 2)] ?? 0), nearDuplicates: d.filter((x) => x < 0.05).length };
+  const base: Metrics = { items: pixels.length, minDistance: r(d[0] ?? 0), medianDistance: r(d[Math.floor(d.length / 2)] ?? 0), nearDuplicates: d.filter((x) => x < 0.05).length };
+  if (!withCvd) return base;
+  const seen = (kind: keyof typeof CVD_MATRIX) => {
+    const m = distanceMetrics(pixels.map((p) => simulateCvd(p, kind)), false);
+    return { minDistance: m.minDistance, nearDuplicates: m.nearDuplicates };
+  };
+  return { ...base, cvd: { deutan: seen('deutan'), protan: seen('protan') } };
 }
 
 export async function preview(

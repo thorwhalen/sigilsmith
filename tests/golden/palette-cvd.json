@@ -1,0 +1,66 @@
+{
+  "0": {
+    "hue": 237,
+    "primary": "#0090cf",
+    "secondary": "#e87684",
+    "accent": "#007836",
+    "background": "#d6efff",
+    "ink": "#003858"
+  },
+  "a": {
+    "hue": 164,
+    "primary": "#43cd99",
+    "secondary": "#dab4ff",
+    "accent": "#ba7f00",
+    "background": "#d7f3e5",
+    "ink": "#003f27"
+  },
+  "sigil": {
+    "hue": 236,
+    "primary": "#43befd",
+    "secondary": "#ffa3b0",
+    "accent": "#40a35c",
+    "background": "#d6efff",
+    "ink": "#003857"
+  },
+  "Blue Monday": {
+    "hue": 8,
+    "primary": "#ca5d76",
+    "secondary": "#61b565",
+    "accent": "#5955b0",
+    "background": "#ffe2e7",
+    "ink": "#551d2b"
+  },
+  "ada@example.com": {
+    "hue": 306,
+    "primary": "#71449b",
+    "secondary": "#9c6a00",
+    "accent": "#00496f",
+    "background": "#f1e6fe",
+    "ink": "#3e2554"
+  },
+  "Ωμέγα": {
+    "hue": 245,
+    "primary": "#288dd4",
+    "secondary": "#e87876",
+    "accent": "#007a44",
+    "background": "#d9eeff",
+    "ink": "#00365a"
+  },
+  "🎵 song": {
+    "hue": 81,
+    "primary": "#dea634",
+    "secondary": "#38e0ff",
+    "accent": "#cc6490",
+    "background": "#f7e9d1",
+    "ink": "#482d00"
+  },
+  "f47ac10b-58cc-4372-a567-0e02b2c3d479": {
+    "hue": 222,
+    "primary": "#0097c2",
+    "secondary": "#e3769c",
+    "accent": "#3a7411",
+    "background": "#d3f1fc",
+    "ink": "#003b51"
+  }
+}

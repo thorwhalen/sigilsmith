@@ -1,6 +1,6 @@
 /** Catalog manifest and params schema for `grid@1` (Node side). */
 import { z } from 'zod';
-import { defineGeneratorManifest } from '../../node/define.js';
+import { defineGeneratorManifest, paletteParam } from '../../node/define.js';
 import { meta as mod } from './meta.js';
 
 export default defineGeneratorManifest(
@@ -22,5 +22,6 @@ export default defineGeneratorManifest(
     density: z.number().min(0.2).max(0.8).default(mod.defaults.density).describe('Share of cells switched on.'),
     shape: z.enum(['square', 'rounded', 'circle']).default(mod.defaults.shape).describe('Tile shape.'),
     padding: z.number().min(0).max(0.3).default(mod.defaults.padding).describe('Margin as a fraction of the tile.'),
+    palette: paletteParam,
   }).strict(),
 );

@@ -3,11 +3,22 @@
  * from its runtime module (the SSOT for id, major, kind, defaults and default inputs)
  * plus catalog metadata and a zod params schema whose defaults come from the module.
  */
-import type { z } from 'zod';
+import { z } from 'zod';
 import type { IdentityKind } from '../identity/registry.js';
 import type { GeneratorMeta, GeneratorModule } from '../types.js';
 import { ManifestSchema, type Manifest } from './schema.js';
 import { PKG_NAME } from '../meta.js';
+
+/**
+ * The opt-in colour scheme of the generators that draw from the hash palette (`grid`, `rings`,
+ * `shapes`): `cvd` varies lightness by hash over three levels, so keys a colour-blind viewer
+ * cannot tell apart by hue still differ. Absent means `v1`, the frozen palette.
+ */
+export const paletteParam = z
+  .object({ scheme: z.enum(['v1', 'cvd']).default('v1').describe('`v1`: one lightness, hue only (frozen). `cvd`: lightness varies by hash too, for colour-blind viewers.') })
+  .strict()
+  .optional()
+  .describe('Colour scheme of the hash palette; absent is `v1`.');
 
 export interface BuiltinManifest {
   manifest: Manifest;

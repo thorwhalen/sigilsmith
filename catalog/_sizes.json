@@ -2,101 +2,101 @@
   "measuredAt": "2026-12-14",
   "method": "esbuild minify esm browser; generator = (kernel+generator) - kernel",
   "kernel": {
-    "minBytes": 8927,
-    "gzipBytes": 4167,
-    "brotliBytes": 3786
+    "minBytes": 9006,
+    "gzipBytes": 4223,
+    "brotliBytes": 3849
   },
   "generators": {
     "aura@1": {
-      "minBytes": 3547,
-      "gzipBytes": 1530,
-      "brotliBytes": 1402,
+      "minBytes": 3548,
+      "gzipBytes": 1529,
+      "brotliBytes": 1394,
       "standaloneGzipBytes": 1713
     },
     "badge@1": {
       "minBytes": 2614,
-      "gzipBytes": 1193,
-      "brotliBytes": 1066,
-      "standaloneGzipBytes": 1969
+      "gzipBytes": 1196,
+      "brotliBytes": 1064,
+      "standaloneGzipBytes": 2025
     },
     "emoji@1": {
       "minBytes": 3381,
-      "gzipBytes": 1434,
-      "brotliBytes": 1254,
-      "standaloneGzipBytes": 2210
+      "gzipBytes": 1428,
+      "brotliBytes": 1229,
+      "standaloneGzipBytes": 2263
     },
     "emoji@2": {
       "minBytes": 6287,
       "gzipBytes": 2785,
-      "brotliBytes": 2375,
-      "standaloneGzipBytes": 3597
+      "brotliBytes": 2341,
+      "standaloneGzipBytes": 3652
     },
     "glyph@1": {
       "minBytes": 4826,
-      "gzipBytes": 2137,
-      "brotliBytes": 2008,
-      "standaloneGzipBytes": 2848
+      "gzipBytes": 2135,
+      "brotliBytes": 1982,
+      "standaloneGzipBytes": 2847
     },
     "grid@1": {
       "minBytes": 1293,
-      "gzipBytes": 626,
-      "brotliBytes": 567,
+      "gzipBytes": 620,
+      "brotliBytes": 553,
       "standaloneGzipBytes": 740
     },
     "initials@1": {
       "minBytes": 1549,
-      "gzipBytes": 784,
-      "brotliBytes": 694,
-      "standaloneGzipBytes": 1595
+      "gzipBytes": 786,
+      "brotliBytes": 680,
+      "standaloneGzipBytes": 1652
     },
     "minidenticons@1": {
       "minBytes": 1480,
       "gzipBytes": 697,
-      "brotliBytes": 615,
+      "brotliBytes": 617,
       "standaloneGzipBytes": 1060
     },
     "rings@1": {
       "minBytes": 1261,
-      "gzipBytes": 595,
-      "brotliBytes": 535,
+      "gzipBytes": 592,
+      "brotliBytes": 532,
       "standaloneGzipBytes": 719
     },
     "shapes@1": {
       "minBytes": 1557,
-      "gzipBytes": 697,
-      "brotliBytes": 624,
+      "gzipBytes": 695,
+      "brotliBytes": 614,
       "standaloneGzipBytes": 819
     },
     "buildings@1": {
-      "minBytes": 9451,
-      "gzipBytes": 4066,
-      "brotliBytes": 3705,
+      "minBytes": 9452,
+      "gzipBytes": 4054,
+      "brotliBytes": 3680,
       "standaloneGzipBytes": 4611
     },
     "objects@1": {
-      "minBytes": 7076,
-      "gzipBytes": 3053,
-      "brotliBytes": 2757,
+      "minBytes": 7077,
+      "gzipBytes": 3051,
+      "brotliBytes": 2719,
       "standaloneGzipBytes": 3557
     },
     "people@1": {
-      "minBytes": 10746,
-      "gzipBytes": 4417,
-      "brotliBytes": 3964,
+      "minBytes": 10747,
+      "gzipBytes": 4415,
+      "brotliBytes": 3955,
       "standaloneGzipBytes": 4957
     },
     "screenshot@1": {
-      "minBytes": 4992,
-      "gzipBytes": 2228,
-      "brotliBytes": 2046,
-      "standaloneGzipBytes": 3946
+      "minBytes": 4993,
+      "gzipBytes": 2224,
+      "brotliBytes": 2059,
+      "standaloneGzipBytes": 4001
     }
   },
   "modules": {
     "remote": {
-      "minBytes": 5693,
-      "gzipBytes": 2818,
-      "brotliBytes": 2511
+      "minBytes": 5770,
+      "gzipBytes": 2873,
+      "brotliBytes": 2561
     },
     "delivery": {
       "minBytes": 3750,
@@ -120,8 +120,8 @@
     },
     "features": {
       "minBytes": 2992,
-      "gzipBytes": 1090,
-      "brotliBytes": 976
+      "gzipBytes": 1089,
+      "brotliBytes": 977
     },
     "identity": {
       "minBytes": 6908,

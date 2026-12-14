@@ -43,13 +43,13 @@ sigilsmith is a *builder* package. You (or, more often, your coding agent) use i
 | ref | style × semantics | gzip (incremental) | notes |
 |---|---|---|---|
 | `grid@1` | geometric × hash | 626 B | mirrored grid identicon, in-house |
-| `rings@1` | abstract × hash | 586 B | concentric arcs, in-house |
+| `rings@1` | abstract × hash | 586 B | concentric arcs, in-house; `palette: { scheme: "cvd" }` for colour-blind viewers (also on `grid@1`, `shapes@1`) |
 | `shapes@1` | abstract × hash | 699 B | Bauhaus shapes, in-house |
 | `aura@1` | abstract × hash | 1.4 kB | blurred colour fields on a dark base (a gradient "orb"); seeded with cyrb53 of the key, so an orb that hashed the same way keeps each item's colours ([tested](tests/migration.test.ts)) |
 | `badge@1` | geometric × metadata | 1.2 kB | an icon for the item's kind (film, music, doc, person, folder, image, video, book, mic, game) and an optional caption (a year, an extension): the typed placeholder apps hand-draw |
 | `initials@1` | geometric × metadata | 786 B | letters from the label, colour from the key |
 | `emoji@1` | illustrative × metadata | 1429 B | keyword match on title/tags, else hash |
-| `emoji@2` | illustrative × metadata | 2798 B | everyday words and verbs ("water", "walk"), the last word first, plurals stemmed, else a neutral shape |
+| `emoji@2` | illustrative × metadata | 2785 B | everyday words and verbs ("water", "walk"), the last word first, plurals stemmed, else a neutral shape |
 | `glyph@1` | geometric × metadata | ~2.1 kB | feature glyph: hue, shape, fill, rings, orbit, mark, tone and size are params a feature mapping drives |
 | `minidenticons@1` | geometric × hash | 695 B | adapter over the MIT `minidenticons` (peer, pinned 4.2.1) |
 | `screenshot@1` (extra) | illustrative × metadata | 2.3 kB | the item's key screenshot, cropped to the region that identifies it (`screenshotFocus`), with a sigil when there is none; `sigilsmith/extras/screenshot/v1`, [details](skills/sigilsmith/references/screenshot.md) |
