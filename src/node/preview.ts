@@ -4,7 +4,9 @@
  *
  * Rows are generators; columns are sample items; each cell shows the item at 16, 32,
  * 64 and 128 px on a light and a dark background. Written as HTML (always) and PNG
- * (when resvg is installed). The sheet shows at most `SHEET_MAX_ITEMS` items.
+ * (when resvg is installed). The sheet shows at most `SHEET_MAX_ITEMS` items. A generator
+ * that cannot be loaded is left out and an item that cannot be drawn leaves its cell empty,
+ * each with a diagnostic, so one missing optional peer does not cost the whole sheet.
  *
  * Metrics: each generator rendered at 32 px, then the minimum and median pairwise RGB
  * distance and the number of near-duplicate pairs. They run on the app's own samples
@@ -17,6 +19,7 @@ import type { Item } from '../types.js';
 import { BUILTIN_BY_REF } from './builtins.js';
 import type { LoadedConfig } from './config.js';
 import { diag, envelope, type Diagnostic, type Envelope } from './diagnostics.js';
+import { undrawable, unloadable } from './failures.js';
 import { loadResvg, missingResvg, svgPixels, svgToPng } from './raster.js';
 import { nodeSigil } from './runtime.js';
 
@@ -154,15 +157,36 @@ export async function preview(
   const outDir = resolve(loaded.dir, opts.out ?? '.sigilsmith/preview');
   mkdirSync(outDir, { recursive: true });
   const cells: Record<string, string[]> = {};
+  const blank = new Map<string, string[]>();
   for (const ref of refs) {
     if (!BUILTIN_BY_REF[ref]) {
       diagnostics.push(diag('SGS0104', 'warning', `\`${ref}\` is not a local generator; skipped in the preview`));
       continue;
     }
+    try {
+      await sigil.load(ref);
+    } catch (e) {
+      diagnostics.push(unloadable(ref, e, 'warning'));
+      continue;
+    }
     cells[ref] = [];
-    for (const item of items) {
-      const img = await sigil.render(item, { ref });
-      cells[ref]!.push(img.type === 'svg' ? img.svg : '');
+    for (const [i, item] of items.entries()) {
+      let svg = '';
+      try {
+        const img = await sigil.render(item, { ref });
+        if (img.type === 'svg') svg = img.svg;
+      } catch (e) {
+        // An item without a key fails the same way in every row: say it once, naming the rows.
+        const same = `${i} ${(e as Error).message}`;
+        const known = blank.get(same);
+        if (known) known.push(ref);
+        else {
+          const refs = [ref];
+          blank.set(same, refs);
+          diagnostics.push(undrawable(e, { item, generators: refs }));
+        }
+      }
+      cells[ref]!.push(svg);
     }
   }
   const label = (it: Item) => String(it.title ?? it.name ?? it.id ?? '');
@@ -172,7 +196,7 @@ export async function preview(
 <style>body{font:12px system-ui;margin:16px}table{border-collapse:collapse}td,th{padding:6px;vertical-align:middle;text-align:center}th{font-weight:600;max-width:90px}.l{background:#fff}.d{background:#111;color:#eee}img{margin:2px;vertical-align:middle}</style>
 <table><tr><th>generator</th>${items.map((it) => `<th>${esc(label(it))}</th>`).join('')}</tr>
 ${Object.entries(cells)
-  .map(([ref, svgs]) => Object.entries(BGS).map(([name]) => `<tr class="${name[0]}"><th>${ref}<br>${name}</th>${svgs.map((s) => `<td>${SIZES.map((z) => `<img src="${uri(s)}" width="${z}" height="${z}" alt="">`).join('')}</td>`).join('')}</tr>`).join('\n'))
+  .map(([ref, svgs]) => Object.entries(BGS).map(([name]) => `<tr class="${name[0]}"><th>${ref}<br>${name}</th>${svgs.map((s) => `<td>${!s ? '' : SIZES.map((z) => `<img src="${uri(s)}" width="${z}" height="${z}" alt="">`).join('')}</td>`).join('')}</tr>`).join('\n'))
   .join('\n')}</table>`;
   const files: Record<string, string> = { html: resolve(outDir, 'sheet.html') };
   writeFileSync(files.html!, html);
