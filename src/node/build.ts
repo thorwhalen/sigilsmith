@@ -21,6 +21,7 @@ import type { Fixture } from './define.js';
 import { PACKAGE_ROOT } from './catalog.js';
 import { loadSamples, referencedRefs, shippedRefs, type LoadedConfig } from './config.js';
 import { diag, envelope, type Diagnostic, type Envelope } from './diagnostics.js';
+import { undrawable, unloadable } from './failures.js';
 import { nodeSigil } from './runtime.js';
 
 export function packageVersion(): string {
@@ -88,7 +89,7 @@ export async function computeLock(loaded: LoadedConfig): Promise<{ lock: Lock; d
     try {
       mod = await b.load({ dir: loaded.dir });
     } catch (e) {
-      diagnostics.push(diag('SGS0304', 'error', `cannot load \`${ref}\`: ${(e as Error).message.split('\n')[0]}`, { fix: { summary: peer ? `install ${peer.name}@${peer.version}` : 'reinstall sigilsmith', applicability: 'machine-applicable', ...(peer ? { commands: [`npm i -E ${peer.name}@${peer.version}`] } : {}) } }));
+      diagnostics.push(unloadable(ref, e, 'error'));
       continue;
     }
     generators[ref] = { fingerprint: await fingerprint(mod, b.fixtures), ...(peer ? { peer: { name: peer.name, version: installedVersion(loaded.dir, peer.name) } } : {}) };
@@ -105,8 +106,7 @@ export async function computeLock(loaded: LoadedConfig): Promise<{ lock: Lock; d
         if (!BUILTIN_BY_REF[plan.selection.ref]) continue;
         samples[plan.key] = { ref: plan.selection.ref, image: await imageHash(await sigil.renderPlan(plan)) };
       } catch (e) {
-        const msg = (e as Error).message;
-        diagnostics.push(diag(/^SGS\d{4}/.exec(msg)?.[0] ?? 'SGS0203', 'warning', msg, { where: { item } }));
+        diagnostics.push(undrawable(e, { item }));
       }
     }
   }
