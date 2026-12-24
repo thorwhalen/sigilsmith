@@ -6,7 +6,8 @@
  * 64 and 128 px on a light and a dark background. Written as HTML (always) and PNG
  * (when resvg is installed). The sheet shows at most `SHEET_MAX_ITEMS` items. A generator
  * that cannot be loaded is left out and an item that cannot be drawn leaves its cell empty,
- * each with a diagnostic, so one missing optional peer does not cost the whole sheet.
+ * each with a diagnostic, so one missing optional peer does not cost the whole sheet. A sheet
+ * with nothing drawn on it is an error.
  *
  * Metrics: each generator rendered at 32 px, then the minimum and median pairwise RGB
  * distance and the number of near-duplicate pairs. They run on the app's own samples
@@ -189,6 +190,8 @@ export async function preview(
       cells[ref]!.push(svg);
     }
   }
+  const drawn = Object.values(cells).some((row) => row.some(Boolean));
+  if (!drawn) for (const d of diagnostics) if (d.severity === 'warning') d.severity = 'error';
   const label = (it: Item) => String(it.title ?? it.name ?? it.id ?? '');
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const uri = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -231,12 +234,13 @@ ${Object.entries(cells)
     for (const ref of Object.keys(cells)) {
       const pix: Uint8Array[] = [];
       for (const item of metricItems) {
-        // A sample without a usable key is reported by `check`, not here; skip it.
+        // One that cannot be drawn is already reported when it is on the sheet, else by `check`.
         const img = await sigil.render(item, { ref }).catch(() => null);
         const p = img?.type === 'svg' ? svgPixels(img.svg, 32, '#808080') : null;
         if (img?.type === 'svg') (svgsOf[ref] ??= []).push(img.svg);
         if (p) pix.push(p);
       }
+      if (pix.length < 2) continue; // no pair to compare: zeros would read as a good score
       metrics[ref] = distanceMetrics(pix);
       const colours = colourMetrics(svgsOf[ref] ?? []);
       if (colours) metrics[ref]!.colours = colours;

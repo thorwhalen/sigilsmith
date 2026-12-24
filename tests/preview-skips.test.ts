@@ -34,4 +34,20 @@ describe('preview', () => {
     expect(html.match(/<td><\/td>/g)).toHaveLength(4); // two generators, light and dark
     expect(html).not.toContain('utf-8,"');
   });
+
+  it('gives no metrics for a generator that drew fewer than two items', async () => {
+    const config = { ...BASIC, key: { field: 'slug', onMissing: 'throw' } };
+    const items = Array.from({ length: 25 }, (_, i) => (i ? { id: `${i}` } : { id: '0', slug: 'only-one' }));
+    const env = await preview(await loadConfig(undefined, makeProject(config)), { generators: ['grid@1'], items });
+    expect(env.ok).toBe(true);
+    expect(env.data.metricsOn).toBe('samples');
+    expect(env.data.metrics).toEqual({});
+  });
+
+  it('is an error when nothing at all could be drawn', async () => {
+    vi.spyOn(BUILTIN_BY_REF['minidenticons@1']!, 'load').mockRejectedValue(new Error('not installed'));
+    const env = await preview(await loadConfig(undefined, makeProject(BASIC)), { generators: ['minidenticons@1'], items: SAMPLE_ITEMS, metricsN: 3 });
+    expect(env.ok).toBe(false);
+    expect(env.diagnostics).toEqual([expect.objectContaining({ code: 'SGS0304', severity: 'error' })]);
+  });
 });
